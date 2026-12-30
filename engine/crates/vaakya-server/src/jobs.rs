@@ -75,6 +75,20 @@ pub struct JobRequest {
     /// Per-user (language × task) → provider chain. None = built-in defaults.
     #[serde(default)]
     pub routing: Option<RoutingProfile>,
+    /// "Key stays on my device": the user's browser or desktop app called the provider itself
+    /// with a key this server never receives, and sends the provider's raw reply here. The job
+    /// skips speech recognition and builds captions, Roman text and Auto Trim from it.
+    #[serde(default)]
+    pub device_transcript: Option<DeviceTranscript>,
+}
+
+/// A transcript fetched on the user's device (see [`JobRequest::device_transcript`]).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DeviceTranscript {
+    /// Provider whose reply format `raw` is in: "elevenlabs" (Scribe).
+    pub provider: String,
+    /// The provider's JSON reply, unchanged.
+    pub raw: serde_json::Value,
 }
 
 impl JobRequest {

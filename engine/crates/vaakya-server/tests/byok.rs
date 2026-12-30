@@ -383,3 +383,57 @@ async fn web_shape_empty_routing_plus_own_key_uses_the_key_only() {
     assert_eq!(j["result"]["byok"], false);
     assert_eq!(j["result"]["asr_provider"], "builtin:indic_conformer");
 }
+
+/// "Key stays on my device": the browser called ElevenLabs Scribe itself and sends only the reply.
+#[tokio::test(flavor = "multi_thread")]
+async fn device_transcript_skips_asr_and_builds_roman_captions() {
+    let d = tempfile::tempdir().unwrap();
+    // the built-in ASR must not be used: its words would show up in the captions
+    let app = router(AppState::start(cfg(d.path()), fake("te", &["BUILTIN"])).unwrap());
+    let mp = media(&app, d.path()).await;
+    // shape of a real Scribe reply (words with spacing entries, ISO 639-3 language)
+    let scribe = json!({"language_code":"tel","language_probability":0.98,"text":"నమస్తే అందరికీ మొబైల్",
+        "words":[{"text":"నమస్తే","start":0.1,"end":0.5,"type":"word","logprob":-0.1},
+                 {"text":" ","start":0.5,"end":0.6,"type":"spacing"},
+                 {"text":"అందరికీ","start":0.6,"end":1.0,"type":"word"},
+                 {"text":" ","start":1.0,"end":1.1,"type":"spacing"},
+                 {"text":"మొబైల్","start":1.1,"end":1.6,"type":"word"}]});
+    let j = run_job(
+        &app,
+        json!({"account":"u1","media_path":mp,"language":"te","script":"both",
+               "quota":{"caption_seconds":60},"trim":{},
+               "device_transcript":{"provider":"elevenlabs","raw":scribe}}),
+    )
+    .await;
+    assert_eq!(j["status"], "done", "{j}");
+    let r = &j["result"];
+    assert_eq!(r["asr_provider"], "device:elevenlabs");
+    assert_eq!(r["byok"], true);
+    assert_eq!(r["transcript"]["language"], "te");
+    assert_eq!(r["transcript"]["words"].as_array().unwrap().len(), 3);
+    assert!(!j.to_string().contains("BUILTIN"));
+    let roman = r["srt_roman"].as_str().unwrap().to_lowercase();
+    assert!(roman.contains("mobile"), "{roman}");
+    assert!(
+        r["trim"].is_object(),
+        "auto trim still runs on the uploaded media"
+    );
+    assert_eq!(r["usage"][0]["detail"]["byok"], true);
+
+    // unsupported provider and empty replies fail clearly
+    let j = run_job(
+        &app,
+        json!({"account":"u1","media_path":mp,"language":"te",
+               "device_transcript":{"provider":"nope","raw":{}}}),
+    )
+    .await;
+    assert_eq!(j["status"], "failed");
+    assert_eq!(j["error_code"], "bad_device_transcript");
+    let j = run_job(
+        &app,
+        json!({"account":"u1","media_path":mp,"language":"te",
+               "device_transcript":{"provider":"elevenlabs","raw":{"words":[]}}}),
+    )
+    .await;
+    assert_eq!(j["error_code"], "bad_device_transcript");
+}

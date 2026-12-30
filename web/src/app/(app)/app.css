@@ -485,3 +485,5 @@ kbd { font-family: var(--mono); font-size: 10.5px; color: var(--faint); border: 
 .rail button { color: var(--faint); }
 .rail button:hover { background: transparent; color: var(--paper); }
 .rail button[aria-pressed='true'] { background: transparent; color: var(--paper); box-shadow: inset 2px 0 0 var(--turmeric); border-radius: 0; }
+.transport .btn.icon:not(.primary) { color: var(--paper); background: var(--ink-3); }
+.meter-pill { color: var(--muted); }

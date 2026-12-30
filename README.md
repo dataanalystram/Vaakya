@@ -1,0 +1,105 @@
+# Vaakya
+
+**Word-timed captions for Indian creators: Telugu, Hindi and 11 more Indian languages, in native script or the way people actually type (Telugish, Hinglish, Tanglish), plus Auto Trim, music, and captions that pass behind you.**
+
+Vaakya is a web app, an Android app (in progress) and a desktop app built on one Rust engine. It runs its own speech models, so a caption minute costs us almost nothing. That is why it's cheaper than the alternatives.
+
+> Status: pre-release (December 2026). Not deployed yet. Every claim below links to the run that proves it; anything without a run is marked **not tested**. Full list: [STATUS_AND_NOT_TESTED.md](STATUS_AND_NOT_TESTED.md).
+
+![Editor with Hindi captions](docs/images/editor-captions.png)
+
+## What it does
+
+| | |
+|---|---|
+| **Captions in 13 Indian languages** | Native script or Roman (Telugish/Hinglish). Built-in TinyASR engine, word-level timing. |
+| **English words stay English** | "video", "bus", "office" are kept in English spelling inside Roman captions. English recall in Roman Telugu captions 0.40 → 0.72, Hindi 0.39 → 0.67 on 1,200 held-out clips ([report](reports/CODEMIX_EVAL.md)). |
+| **Captions behind you** | A person matte (MODNet) puts the words behind the speaker. Tested on 6/6 real photos ([proof](reports/behind_speaker/)). |
+| **Auto Trim** | Cuts silences and fillers; one shared minute allowance with captions. |
+| **134 caption styles, 95 font families** | Including Indic fonts for every supported script. |
+| **Music with auto-ducking** | Five licensed tracks included; music dips under speech automatically. |
+| **Use your own AI key** | Bring an ElevenLabs, OpenAI, Sarvam or other key. Your ElevenLabs key can stay in your browser and never reach our servers. |
+| **Best accuracy (optional)** | ElevenLabs Scribe on Vaakya's key, at 2× minutes. Ready to switch on. |
+| **Multi-track editor** | Video, audio, music, text and caption lanes; transitions, keyframes, filters; MP4, MOV, WebM and audio-only exports. |
+
+<table>
+<tr>
+<td><img src="docs/images/behind-off.jpg" alt="Captions in front" width="360"></td>
+<td><img src="docs/images/behind-on.jpg" alt="Captions behind the speaker" width="360"></td>
+</tr>
+<tr><td align="center">Captions in front</td><td align="center">Captions behind the speaker</td></tr>
+</table>
+
+## Screenshots
+
+| Home | Styles |
+|---|---|
+| ![Home](docs/images/dashboard.png) | ![Styles](docs/images/editor-styles.png) |
+| **Auto Trim** | **Music** |
+| ![Auto Trim](docs/images/editor-trim.png) | ![Music](docs/images/editor-music.png) |
+| **Language & AI** | **Plans** |
+| ![Language and AI](docs/images/language-ai.png) | ![Plans](docs/images/plans.png) |
+
+<img src="docs/images/mobile-editor.png" alt="Mobile editor" width="300">
+
+## Pricing (planned, INR)
+
+| Plan | Price | Minutes |
+|---|---|---|
+| Free | ₹0 | 10 min, no watermark |
+| Starter | ₹15 once | 20 min |
+| Week Pass | ₹59 once | 45 min, 7 days |
+| Creator | ₹249 / month | 150 min |
+| Pro | ₹449 / month | 420 min |
+| Studio | ₹899 / month | 1,200 min |
+| Top-up | ₹49 | +120 min, never expire |
+
+Source of truth: [`deploy/plan_limits.json`](deploy/plan_limits.json). Competitor comparison (12 tools, vendor pages read 30 Dec 2026): [research/COMPETITORS_INDIA_2026-12-30.md](research/COMPETITORS_INDIA_2026-12-30.md).
+
+## How it's built
+
+```
+engine/        Rust workspace: core (captions, transliteration), asr (TinyASR, Whisper, IndicConformer),
+               render (ffmpeg pipeline, styles, behind-speaker), matte, providers (BYOK), server (HTTP API), mcp
+web/           Next.js 15 + Payload 3: site, editor, accounts, plans, billing (Razorpay/Stripe test mode)
+apps/tauri/    Tauri 2 shell: desktop (on-device export), Android (CI build), iOS (later)
+deploy/        Cloudflare Workers + D1 + R2 config, plan limits
+docs/          Architecture, deploy, apps, MCP, third-party licences, plans
+reports/       Benchmarks and test proof
+```
+
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/APPS.md](docs/APPS.md) · [docs/DEPLOY_CLOUDFLARE.md](docs/DEPLOY_CLOUDFLARE.md) · [docs/MCP.md](docs/MCP.md)
+
+## Run it locally
+
+```bash
+# engine (TinyASR + behind-speaker)
+cd engine
+cargo build --release -p vaakya-server --no-default-features --features tinyasr,matte
+VAAKYA_ASR=tiny ./target/release/vaakya-server
+
+# web
+cd web
+pnpm install
+cp .env.example .env   # then set PAYLOAD_SECRET, DATABASE_URL, VAAKYA_ENGINE_URL, VAAKYA_ENGINE_TOKEN
+pnpm dev
+```
+
+Optional: `VAAKYA_PREMIUM_ELEVENLABS_KEY` switches on Best accuracy. Models download with `scripts/fetch_modnet.sh` and `scripts/bench_tinyasr.sh` (TinyASR); they are never committed.
+
+## Tests
+
+```bash
+cd engine && cargo test --workspace            # core, providers, render, mcp, asr
+cd web && pnpm exec vitest run tests/int       # accounts, tiers, devices, minutes, BYOK, premium, export, trim
+```
+
+Latest results are recorded in `reports/` and the open draft pull requests. **Not tested yet:** the full Playwright run through every screen, the Android app on a device, iOS, a live ElevenLabs key, cloud deployment.
+
+## Third-party models and data
+
+TinyASR (Apache-2.0, trained on YODAS v3, CC BY 3.0), MODNet, IndicVoices (CC BY 4.0) and others. Attribution and licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+
+## Licence
+
+Not decided yet (MIT or proprietary). Until a licence file is added, all rights are reserved.

@@ -13,7 +13,13 @@ use vaakya_render::presets;
 use vaakya_render::video::{self, draw_frame, prepare, still_png, Aspect, Output, RenderRequest};
 use vaakya_render::Rgba;
 
-const PRESETS: &[&str] = &["plain-speak", "neon-mela", "thunder-block", "rangoli-pop", "typewriter-diary"];
+const PRESETS: &[&str] = &[
+    "plain-speak",
+    "neon-mela",
+    "thunder-block",
+    "rangoli-pop",
+    "typewriter-diary",
+];
 
 fn words() -> Vec<Word> {
     vec![
@@ -154,11 +160,15 @@ fn burn_in_mp4_is_unchanged() {
         assert!(raw.status.success());
         hashes.push(hex(Sha256::digest(&raw.stdout)));
     }
-    assert_eq!(hashes[0], hashes[1], "burn-in is not deterministic run to run");
+    assert_eq!(
+        hashes[0], hashes[1],
+        "burn-in is not deterministic run to run"
+    );
     check("burn_in_mp4_frames", &hashes[0], GOLDEN_MP4);
 }
 
-const GOLDEN_PRESETS_JSON: &str = "4bea4a2b9d166273ba8db2400b55a9133fbd609183c9e3a49d3ac75c78d32d45";
+const GOLDEN_PRESETS_JSON: &str =
+    "4bea4a2b9d166273ba8db2400b55a9133fbd609183c9e3a49d3ac75c78d32d45";
 const GOLDEN_STILLS: &str = "488f484982eb5dabf6fd4186309a1a2728cf182cad7c9eedccf80c359ff5ead3";
 const GOLDEN_FRAMES: &str = "edb7695dd5d882645a310497904f7f029eb50316faafffcc03e8c8e35265210b";
 const GOLDEN_MP4: &str = "97830bdb349ec88bdd6f0b8124629c42779a539a6fffd581835d8d7e52db69c8";

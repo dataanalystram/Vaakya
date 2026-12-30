@@ -20,7 +20,12 @@ pub enum MatteError {
     #[error("matte model: {0}")]
     Model(String),
     #[error("bad frame: expected {expected} bytes of RGB for {w}x{h}, got {got}")]
-    Frame { w: u32, h: u32, expected: usize, got: usize },
+    Frame {
+        w: u32,
+        h: u32,
+        expected: usize,
+        got: usize,
+    },
 }
 
 impl From<TractError> for MatteError {
@@ -73,7 +78,12 @@ impl Matte {
     pub fn alpha_small(&self, rgb: &[u8], w: u32, h: u32) -> Result<Vec<f32>, MatteError> {
         let expected = (w as usize) * (h as usize) * 3;
         if rgb.len() != expected || w == 0 || h == 0 {
-            return Err(MatteError::Frame { w, h, expected, got: rgb.len() });
+            return Err(MatteError::Frame {
+                w,
+                h,
+                expected,
+                got: rgb.len(),
+            });
         }
         let (iw, ih) = (self.iw as usize, self.ih as usize);
         let mut input = vec![0f32; 3 * iw * ih];
@@ -107,7 +117,10 @@ impl Matte {
         let a = out[0].to_plain_array_view::<f32>()?;
         let flat: Vec<f32> = a.iter().map(|v| v.clamp(0.0, 1.0)).collect();
         if flat.len() != plane {
-            return Err(MatteError::Model(format!("unexpected output size {} (want {plane})", flat.len())));
+            return Err(MatteError::Model(format!(
+                "unexpected output size {} (want {plane})",
+                flat.len()
+            )));
         }
         Ok(flat)
     }
@@ -155,13 +168,20 @@ pub struct Smoother {
 
 impl Default for Smoother {
     fn default() -> Self {
-        Self { prev: None, k: 0.6, cut: 0.25 }
+        Self {
+            prev: None,
+            k: 0.6,
+            cut: 0.25,
+        }
     }
 }
 
 impl Smoother {
     pub fn new(k: f32) -> Self {
-        Self { k: k.clamp(0.01, 1.0), ..Self::default() }
+        Self {
+            k: k.clamp(0.01, 1.0),
+            ..Self::default()
+        }
     }
 
     pub fn reset(&mut self) {
@@ -170,9 +190,11 @@ impl Smoother {
 
     pub fn push(&mut self, cur: Vec<f32>) -> Vec<f32> {
         let out = match self.prev.take() {
-            Some(p) if p.len() == cur.len() && mean_abs_diff(&p, &cur) < self.cut => {
-                p.iter().zip(&cur).map(|(a, b)| a + (b - a) * self.k).collect()
-            }
+            Some(p) if p.len() == cur.len() && mean_abs_diff(&p, &cur) < self.cut => p
+                .iter()
+                .zip(&cur)
+                .map(|(a, b)| a + (b - a) * self.k)
+                .collect(),
             _ => cur,
         };
         self.prev = Some(out.clone());
@@ -250,7 +272,12 @@ mod tests {
     #[test]
     fn rejects_wrong_frame_size() {
         // No model needed: the size check happens first, so build a dummy via the error path.
-        let e = MatteError::Frame { w: 2, h: 2, expected: 12, got: 3 };
+        let e = MatteError::Frame {
+            w: 2,
+            h: 2,
+            expected: 12,
+            got: 3,
+        };
         assert!(e.to_string().contains("12"));
     }
 }

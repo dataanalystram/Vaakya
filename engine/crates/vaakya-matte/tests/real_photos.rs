@@ -9,7 +9,9 @@ use std::time::Instant;
 use vaakya_matte::{infer_size, mask_overlay_premul, mean_abs_diff, upscale, Matte, Smoother};
 
 fn env_path(k: &str) -> Option<PathBuf> {
-    std::env::var_os(k).map(PathBuf::from).filter(|p| p.exists())
+    std::env::var_os(k)
+        .map(PathBuf::from)
+        .filter(|p| p.exists())
 }
 
 fn region_mean(a: &[u8], w: u32, h: u32, x0: f32, y0: f32, x1: f32, y1: f32) -> f32 {
@@ -37,7 +39,11 @@ fn matte_real_photos() {
     if let Some(o) = &out {
         std::fs::create_dir_all(o).unwrap();
     }
-    let mut files: Vec<_> = std::fs::read_dir(&photos).unwrap().filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.extension().is_some_and(|e| e == "jpg" || e == "png")).collect();
+    let mut files: Vec<_> = std::fs::read_dir(&photos)
+        .unwrap()
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|e| e == "jpg" || e == "png"))
+        .collect();
     files.sort();
     assert!(!files.is_empty(), "no photos in {photos:?}");
 
@@ -46,7 +52,20 @@ fn matte_real_photos() {
     for f in &files {
         let img = image::open(f).unwrap().to_rgb8();
         // Work at a 720-short-side frame like a real export preview.
-        let img = image::imageops::resize(&img, if img.width() <= img.height() { 720 } else { 720 * img.width() / img.height() }, if img.width() <= img.height() { 720 * img.height() / img.width() } else { 720 }, image::imageops::FilterType::Triangle);
+        let img = image::imageops::resize(
+            &img,
+            if img.width() <= img.height() {
+                720
+            } else {
+                720 * img.width() / img.height()
+            },
+            if img.width() <= img.height() {
+                720 * img.height() / img.width()
+            } else {
+                720
+            },
+            image::imageops::FilterType::Triangle,
+        );
         let (w, h) = img.dimensions();
         let (iw, ih) = infer_size(w, h, 512);
         let m = models.entry((iw, ih)).or_insert_with(|| {
@@ -66,13 +85,20 @@ fn matte_real_photos() {
         let alpha = upscale(&small, iw, ih, w, h);
         // Fast tier: short side 320 (what the renderer uses by default), same frame.
         let (fw, fh) = infer_size(w, h, 320);
-        let fast = models.entry((fw, fh)).or_insert_with(|| Matte::load(&model, fw, fh).expect("load model"));
+        let fast = models
+            .entry((fw, fh))
+            .or_insert_with(|| Matte::load(&model, fw, fh).expect("load model"));
         let _ = fast.alpha_small(img.as_raw(), w, h).unwrap();
         let t = Instant::now();
         let fsmall = fast.alpha_small(img.as_raw(), w, h).unwrap();
         let fast_ms = t.elapsed().as_secs_f32() * 1000.0;
         let falpha = upscale(&fsmall, fw, fh, w, h);
-        let agree = alpha.iter().zip(&falpha).filter(|(a, b)| (**a >= 128) == (**b >= 128)).count() as f32 / alpha.len() as f32;
+        let agree = alpha
+            .iter()
+            .zip(&falpha)
+            .filter(|(a, b)| (**a >= 128) == (**b >= 128))
+            .count() as f32
+            / alpha.len() as f32;
         let m = models.get(&(iw, ih)).unwrap();
         let name = f.file_stem().unwrap().to_string_lossy().to_string();
         // Hand-marked face/chest box per photo (fractions of the frame); centred box for the rest. Top corners are
@@ -123,7 +149,10 @@ fn matte_real_photos() {
             pass += 1;
         }
         if let Some(o) = &out {
-            image::GrayImage::from_raw(w, h, alpha.clone()).unwrap().save(o.join(format!("{name}-alpha.png"))).unwrap();
+            image::GrayImage::from_raw(w, h, alpha.clone())
+                .unwrap()
+                .save(o.join(format!("{name}-alpha.png")))
+                .unwrap();
             // Composite proof: a solid caption bar across the chest, hidden where the person is.
             let mut cap = vec![0u8; (w * h * 4) as usize];
             let (y0, y1) = ((h as f32 * 0.42) as u32, (h as f32 * 0.58) as u32);
@@ -139,11 +168,17 @@ fn matte_real_photos() {
                 let s = &img.as_raw()[i * 3..i * 3 + 3];
                 let c = &cap[i * 4..i * 4 + 4];
                 let inv = 255 - c[3] as u32;
-                *px = image::Rgb([0, 1, 2].map(|j| ((c[j] as u32 * 255 + s[j] as u32 * inv) / 255) as u8));
+                *px = image::Rgb(
+                    [0, 1, 2].map(|j| ((c[j] as u32 * 255 + s[j] as u32 * inv) / 255) as u8),
+                );
             }
             comp.save(o.join(format!("{name}-behind.png"))).unwrap();
         }
     }
     eprintln!("{pass}/{} photos pass", files.len());
-    assert!(pass * 10 >= files.len() * 8, "fewer than 80% of photos pass ({pass}/{})", files.len());
+    assert!(
+        pass * 10 >= files.len() * 8,
+        "fewer than 80% of photos pass ({pass}/{})",
+        files.len()
+    );
 }

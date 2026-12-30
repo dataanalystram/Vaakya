@@ -2492,6 +2492,7 @@ dependencies = [
  "thiserror",
  "tiny-skia",
  "vaakya-core",
+ "vaakya-matte",
 ]
 
 [[package]]

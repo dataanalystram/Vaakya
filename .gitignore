@@ -19,3 +19,7 @@ models/
 *.gguf
 *.bin
 data/fleurs_eval/
+
+# local test media (scripts/dev/make_fixtures.sh)
+benchmark_inputs/
+data/speech/*.wav

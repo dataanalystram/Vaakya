@@ -151,6 +151,14 @@ export function MinutesPill() {
   const { me } = useMe()
   const m = me?.minutes
   if (!m) return null
+  if (me?.user && !me.user.emailVerified && m.grantedSeconds === 0) {
+    return (
+      <a className="meter-pill" href="/dashboard" data-testid="minutes-pill" data-help="Confirm your email to unlock your free minutes.">
+        <span style={{ width: 8, height: 8, borderRadius: 9, background: 'var(--faint)' }} />
+        Confirm email<span className="hide-m"> to unlock minutes</span>
+      </a>
+    )
+  }
   const reset = m.nextExpiry ? new Date(m.nextExpiry).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : null
   return (
     <a className="meter-pill" href="/plans" data-testid="minutes-pill" data-help="Minutes left for captions and Auto Trim. One shared allowance.">
@@ -160,20 +168,30 @@ export function MinutesPill() {
   )
 }
 
-export function Meter({ label, used, total, unit = 'min', testid }: { label: string; used: number; total: number; unit?: 'min' | 'bytes'; testid?: string }) {
-  const pct = total > 0 ? Math.min(100, (used / total) * 100) : 0
-  const left = Math.max(0, total - used)
+export function Meter({ label, used, total, unit = 'min', show = 'left', empty, testid }: { label: string; used: number; total: number; unit?: 'min' | 'bytes'; show?: 'left' | 'used'; empty?: string; testid?: string }) {
+  const usedC = Math.max(0, Math.min(used, total))
+  const pct = total > 0 ? (usedC / total) * 100 : 0
+  const left = Math.max(0, total - usedC)
   const f = (v: number) => (unit === 'bytes' ? fmtBytes(v) : `${Math.floor(v / 60)} min`)
+  const value = show === 'used' ? usedC : left
   return (
     <div className="meter" data-testid={testid}>
       <div className="row">
         <span className="grow">{label}</span>
-        <b style={{ fontVariantNumeric: 'tabular-nums' }}>{f(left)}</b>
-        <span className="faint">of {f(total)}</span>
+        {total > 0 || !empty ? (
+          <>
+            <b style={{ fontVariantNumeric: 'tabular-nums' }}>{f(value)}</b>
+            <span className="faint">{show === 'used' ? 'used of' : 'left of'} {f(total)}</span>
+          </>
+        ) : null}
       </div>
-      <div className="bar">
-        <span style={{ width: total > 0 ? `${100 - pct}%` : '0%' }} />
-      </div>
+      {total > 0 || !empty ? (
+        <div className="bar" role="meter" aria-valuemin={0} aria-valuemax={total} aria-valuenow={show === 'used' ? usedC : left} aria-label={label}>
+          <span style={{ width: total > 0 ? `${show === 'used' ? pct : 100 - pct}%` : '0%' }} />
+        </div>
+      ) : (
+        <p className="meter-empty">{empty}</p>
+      )}
     </div>
   )
 }
@@ -181,7 +199,6 @@ export function Meter({ label, used, total, unit = 'min', testid }: { label: str
 // ------------------------------------------------------------------ shell
 const NAV = [
   { href: '/dashboard', label: 'Home', icon: I.home, help: 'Your projects, minutes and storage' },
-  { href: '/new', label: 'New', icon: I.plus, help: 'Start a project from a video or audio file' },
   { href: '/styles', label: 'Styles', icon: I.style, help: 'Browse and favourite caption styles' },
   { href: '/plans', label: 'Plans', icon: I.card, help: 'Minutes, plans and top-ups' },
   { href: '/settings', label: 'Settings', icon: I.gear, help: 'Account, devices, security, your own AI keys, API' },
@@ -208,30 +225,48 @@ export function Shell({ children, title, actions }: { children: React.ReactNode;
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [])
+  const { me } = useMe()
+  const u = me?.user
+  const isActive = (href: string) => path === href || (href !== '/dashboard' && path.startsWith(href))
   return (
     <div className="shell">
       <nav className="side" aria-label="Main">
-        <div style={{ padding: '4px 10px 18px' }}>
+        <div className="side-head">
           <Logo />
         </div>
-        {NAV.map((n) => (
-          <a key={n.href} className="nav" href={n.href} aria-current={path === n.href || (n.href !== '/dashboard' && path.startsWith(n.href)) ? 'page' : undefined} data-help={n.help}>
-            <n.icon width={18} height={18} /> {n.label}
-          </a>
-        ))}
-        <div className="spacer side-extra" />
-        <div className="side-extra card flat" style={{ padding: 12, fontSize: 12 }}>
-          <div className="muted">Tip</div>
-          Press <span className="vk-mono">Ctrl K</span> to search tools, styles and fonts.
+        <a className={`side-new${isActive('/new') ? ' on' : ''}`} href="/new" data-help="Start a project from a video or audio file" aria-current={isActive('/new') ? 'page' : undefined}>
+          <I.plus width={16} height={16} />
+          <span className="grow">New project</span>
+        </a>
+        <div className="side-group">
+          {NAV.map((n) => (
+            <a key={n.href} className="nav" href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} data-help={n.help}>
+              <n.icon width={16} height={16} />
+              <span>{n.label}</span>
+            </a>
+          ))}
         </div>
+        <div className="spacer side-extra" />
+        <button className="side-search side-extra" onClick={() => setSearch(true)} data-help="Search tools, styles, fonts and projects">
+          <I.search width={14} height={14} />
+          <span className="grow">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        {u && (
+          <a className="side-me side-extra" href="/settings" data-help="Account and devices">
+            <span className="avatar" aria-hidden="true">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>
+            <span className="grow" style={{ minWidth: 0 }}>
+              <span className="who">{u.name || u.email}</span>
+              <span className="plan">{u.plan.name} plan</span>
+            </span>
+          </a>
+        )}
       </nav>
       <div className="main">
         <header className="top">
-          <div className="grow vk-serif" style={{ fontSize: 22 }}>
-            {title}
-          </div>
+          <div className="grow top-title">{title}</div>
           {actions}
-          <button className="btn sm" onClick={() => setSearch(true)} data-testid="open-search" data-help="Search tools, styles, fonts and projects (Ctrl K)">
+          <button className="btn sm hide-d" onClick={() => setSearch(true)} data-testid="open-search" data-help="Search tools, styles, fonts and projects (Ctrl K)">
             <I.search width={16} height={16} /> <span className="hide-m">Search</span>
           </button>
           <MinutesPill />

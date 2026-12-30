@@ -10,6 +10,7 @@
 //! * `ass` — styled ASS export. SRT/VTT come from `vaakya_core::export`.
 
 pub mod ass;
+pub mod behind;
 pub mod color;
 pub mod fonts;
 pub mod layout;

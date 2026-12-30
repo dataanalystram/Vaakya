@@ -1,0 +1,13 @@
+[package]
+name = "vaakya-matte"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Person matte (MODNet, Apache-2.0) in pure Rust via tract-onnx, with temporal smoothing, for captions behind the speaker."
+
+[dependencies]
+tract-onnx = "0.23"
+thiserror = { workspace = true }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }

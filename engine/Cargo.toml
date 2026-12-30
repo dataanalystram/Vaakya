@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/vaakya-core", "crates/vaakya-asr", "crates/vaakya-cli", "crates/vaakya-server", "crates/vaakya-render", "crates/vaakya-mcp", "crates/vaakya-providers"]
+members = ["crates/vaakya-core", "crates/vaakya-asr", "crates/vaakya-cli", "crates/vaakya-server", "crates/vaakya-render", "crates/vaakya-mcp", "crates/vaakya-providers", "crates/vaakya-matte"]
 
 [workspace.package]
 version = "0.1.0"

@@ -1289,3 +1289,17 @@ Direct devDependencies: `@playwright/test`, `@testing-library/react`, `@types/no
 | zod | 4.6.7 | MIT |  |
 | zod-validation-error | 4.0.2 | MIT |  |
 | zwitch | 2.0.4 | MIT | yes |
+
+## MODNet portrait matting (captions behind the speaker)
+
+- Model: MODNet, Apache-2.0, https://github.com/ZHKKKe/MODNet (Ke et al., "MODNet: Real-Time Trimap-Free Portrait Matting via Objective Decomposition", AAAI 2022).
+- ONNX file: Hugging Face `Xenova/modnet`, revision 7aaa8a27c987ae9452a60443a7afeb6b2a52843a, `onnx/model.onnx`, 25,888,640 bytes,
+  sha256 07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9. Not committed; `scripts/fetch_modnet.sh` downloads and verifies it.
+- Runtime: tract-onnx (MIT OR Apache-2.0), pure Rust.
+
+## MODNet portrait matting (captions behind the speaker)
+
+- Model: MODNet, Apache-2.0, https://github.com/ZHKKKe/MODNet (Ke et al., "MODNet: Real-Time Trimap-Free Portrait Matting via Objective Decomposition", AAAI 2022).
+- ONNX file: Hugging Face `Xenova/modnet`, revision 7aaa8a27c987ae9452a60443a7afeb6b2a52843a, `onnx/model.onnx`, 25,888,640 bytes,
+  sha256 07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9. Not committed; `scripts/fetch_modnet.sh` downloads and verifies it.
+- Runtime: tract-onnx (MIT OR Apache-2.0), pure Rust.

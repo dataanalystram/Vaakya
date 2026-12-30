@@ -2,6 +2,7 @@
 //! apply Auto Trim, then stream our RGBA caption frames into ffmpeg (`overlay` for burn-in, or encode
 //! the caption layer alone on a colour / with alpha).
 
+use crate::behind;
 use crate::color::Rgba;
 use crate::fonts::FontDb;
 use crate::layout::{layout_cue, CueLayout, Frame};
@@ -126,6 +127,12 @@ pub struct RenderRequest {
     pub entitlements: Entitlements,
     /// Only used when `input` is None.
     pub duration: Option<f64>,
+    /// Captions behind the speaker: hide caption pixels where a person is in front (MP4 burn-in with video only).
+    /// Needs the `matte` feature and a MODNet model (`matte_model`, else env `VAAKYA_MATTE_MODEL`).
+    pub behind_subject: bool,
+    pub matte_model: Option<PathBuf>,
+    /// Run the matte on every Nth captioned frame and reuse it in between (1 = every frame). Default 2.
+    pub matte_every: u32,
 }
 
 impl Default for RenderRequest {
@@ -150,6 +157,9 @@ impl Default for RenderRequest {
             trim: None,
             entitlements: Entitlements::default(),
             duration: None,
+            behind_subject: false,
+            matte_model: None,
+            matte_every: 2,
         }
     }
 }
@@ -169,6 +179,9 @@ pub struct RenderReport {
     pub tofu: bool,
     pub render_secs: f64,
     pub clamped: Vec<String>,
+    /// Frames where the person matte ran (captions behind the speaker); 0 when off.
+    #[serde(default)]
+    pub frames_matted: u64,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -479,13 +492,7 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
                 audio_map = Some("0:a:0".into());
             }
             if pr.has_video {
-                let fit = match req.fit {
-                    Fit::Contain => format!(
-                        "scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color={}",
-                        ff_color(req.background)
-                    ),
-                    Fit::Cover => format!("scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"),
-                };
+                let fit = fit_filter(req.fit, w, h, req.background);
                 filter.push_str(&format!(
                     "[0:v]{fit},setsar=1,fps={fps},format=yuv420p[base];"
                 ));
@@ -610,6 +617,12 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
         .ok_or_else(|| RenderError::Ffmpeg("no stdin".into()))?;
 
     let frames = (duration * fps as f64).ceil() as u64;
+    let mut behind = match (&req.output, &src) {
+        (Output::Mp4, Some((path, pr))) if req.behind_subject && pr.has_video => {
+            Some(behind::Behind::start(req, path, w, h, fps, duration)?)
+        }
+        _ => None,
+    };
     let mut pm = Pixmap::new(w, h).ok_or_else(|| RenderError::Bad("frame too large".into()))?;
     let mut buf = vec![0u8; (w * h * 4) as usize];
     let mut drawn = 0u64;
@@ -621,8 +634,15 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
         if ent.watermark {
             draw_watermark(&mut pm, &wm_chain);
         }
+        let person = match behind.as_mut() {
+            Some(b) => b.next_frame(any)?,
+            None => None,
+        };
         if any || ent.watermark {
             demultiply_into(&pm, &mut buf);
+            if let Some(a) = person {
+                behind::mask_straight(&mut buf, a);
+            }
             drawn += 1;
             prev_blank = false;
         } else if !prev_blank {
@@ -635,6 +655,9 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
         }
     }
     drop(stdin);
+    let matted = behind.as_ref().map(|b| b.matted).unwrap_or(0);
+    #[allow(clippy::drop_non_drop)]
+    drop(behind); // stops the matte decoder before waiting on the encoder
     let status = child.wait()?;
     let log = std::fs::read_to_string(&log_path).unwrap_or_default();
     if !status.success() || write_err.is_some() {
@@ -663,7 +686,23 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
         tofu: prep.tofu,
         render_secs: t0.elapsed().as_secs_f64(),
         clamped,
+        frames_matted: matted,
     })
+}
+
+#[cfg(feature = "matte")]
+pub(crate) fn fit_filter_pub(fit: Fit, w: u32, h: u32, bg: Rgba) -> String {
+    fit_filter(fit, w, h, bg)
+}
+
+fn fit_filter(fit: Fit, w: u32, h: u32, bg: Rgba) -> String {
+    match fit {
+        Fit::Contain => format!(
+            "scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color={}",
+            ff_color(bg)
+        ),
+        Fit::Cover => format!("scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"),
+    }
 }
 
 fn tempdir_in(parent: &Path) -> std::io::Result<PathBuf> {

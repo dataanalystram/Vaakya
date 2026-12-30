@@ -477,10 +477,87 @@ fn lookup_stem(word: &str, lang: Lang) -> Option<&'static str> {
 fn is_native_homograph(word: &str, lang: Lang) -> bool {
     match lang {
         Lang::Hi | Lang::Mr | Lang::Ne => {
-            matches!(word, "बस" | "पास" | "सर" | "कम" | "काफी" | "काफ़ी" | "शेर")
+            matches!(
+                word,
+                "बस" | "पास"
+                    | "सर"
+                    | "कम"
+                    | "काफी"
+                    | "काफ़ी"
+                    | "शेर"
+                    | "ब्याज"
+                    | "ब्याज़"
+            )
         }
         _ => false,
     }
+}
+
+/// Code-mixed lexicon mined from human tags in IndicVoices train transcripts (ai4bharat/IndicVoices, CC BY 4.0):
+/// native spelling -> English spelling, with the share of the word's occurrences annotators tagged as English.
+/// Built by scripts/cm_build_lexicon.py; evaluated on the held-out IndicVoices valid split (reports/CODEMIX_EVAL.md).
+static MINED_HI: &str = include_str!("mined/hi.tsv");
+static MINED_TE: &str = include_str!("mined/te.tsv");
+/// Frequent words annotators (almost) never tagged as English: they veto loose matches of the hand lexicon.
+static NATIVE_HI: &str = include_str!("mined/hi_native.txt");
+static NATIVE_TE: &str = include_str!("mined/te_native.txt");
+
+fn is_frequent_native(word: &str, lang: Lang) -> bool {
+    static HI: OnceLock<std::collections::HashSet<&'static str>> = OnceLock::new();
+    static TE: OnceLock<std::collections::HashSet<&'static str>> = OnceLock::new();
+    let (cell, src) = match lang {
+        Lang::Hi => (&HI, NATIVE_HI),
+        Lang::Te => (&TE, NATIVE_TE),
+        _ => return false,
+    };
+    let set = cell.get_or_init(|| src.lines().filter(|l| !l.starts_with('#')).collect());
+    let key: String = word
+        .chars()
+        .filter(|c| !matches!(c, '\u{200c}' | '\u{200d}'))
+        .collect();
+    set.contains(key.as_str())
+}
+
+fn mined_table(lang: Lang) -> Option<&'static HashMap<&'static str, (&'static str, f32)>> {
+    static HI: OnceLock<HashMap<&'static str, (&'static str, f32)>> = OnceLock::new();
+    static TE: OnceLock<HashMap<&'static str, (&'static str, f32)>> = OnceLock::new();
+    let (cell, src) = match lang {
+        Lang::Hi => (&HI, MINED_HI),
+        Lang::Te => (&TE, MINED_TE),
+        _ => return None,
+    };
+    Some(cell.get_or_init(|| {
+        src.lines()
+            .filter(|l| !l.starts_with('#'))
+            .filter_map(|l| {
+                let mut f = l.split('\t');
+                let (w, e, t) = (f.next()?, f.next()?, f.next()?.parse().ok()?);
+                Some((w, (e, t)))
+            })
+            .collect()
+    }))
+}
+
+/// Mined English spelling for `word` (exact native spelling, zero-width joiners ignored).
+fn mined(word: &str, lang: Lang) -> Option<(String, f32)> {
+    let t = mined_table(lang)?;
+    let key: String = word
+        .chars()
+        .filter(|c| !matches!(c, '\u{200c}' | '\u{200d}'))
+        .collect();
+    let (e, share) = t.get(key.as_str())?;
+    // spelled-out letters (सी टी वी, ఏ బి సి) read best as capitals: C T V
+    let e = if e.len() == 1 {
+        e.to_ascii_uppercase()
+    } else {
+        e.to_string()
+    };
+    Some((e, *share))
+}
+
+/// Number of mined code-mixed entries for a language (0 when none ship).
+pub fn mined_lexicon_size(lang: Lang) -> usize {
+    mined_table(lang).map_or(0, |t| t.len())
 }
 
 /// English spelling for a native-script word that is an English loanword
@@ -491,7 +568,17 @@ pub(crate) fn english_for(
     lang: Lang,
     romanize_suffix: impl Fn(&str) -> String,
 ) -> Option<String> {
-    if is_native_homograph(word, lang) || matches!(lang, Lang::Ur | Lang::Sd) {
+    if matches!(lang, Lang::Ur | Lang::Sd) {
+        return None;
+    }
+    // Mined data wins, except over a hand-listed native homograph unless annotators tagged it English >= 90 % of
+    // the time (सर is "sir" 96 % of the time in IndicVoices; बस "just" never reaches the mined list).
+    if let Some((e, share)) = mined(word, lang) {
+        if share >= 0.9 || !is_native_homograph(word, lang) {
+            return Some(e);
+        }
+    }
+    if is_native_homograph(word, lang) || is_frequent_native(word, lang) {
         return None;
     }
     if let Some(e) = lookup_stem(word, lang) {
@@ -499,10 +586,18 @@ pub(crate) fn english_for(
     }
     for (suf, roman) in suffixes(lang) {
         if let Some(stem) = word.strip_suffix(suf) {
-            if stem.chars().count() < 3 || is_native_homograph(stem, lang) {
+            if stem.chars().count() < 3
+                || is_native_homograph(stem, lang)
+                || is_frequent_native(stem, lang)
+            {
                 continue;
             }
-            if let Some(e) = lookup_stem(stem, lang) {
+            let e = lookup_stem(stem, lang).map(str::to_string).or_else(|| {
+                mined(stem, lang)
+                    .filter(|(e, s)| *s >= 0.8 && e.len() > 1)
+                    .map(|(e, _)| e)
+            });
+            if let Some(e) = e {
                 let tail = if roman.is_empty() {
                     romanize_suffix(suf)
                 } else {
@@ -571,12 +666,15 @@ mod tests {
             english_loanwords: false,
             ..Default::default()
         };
-        // बस = "just/enough", पास = "near", सारी = "all": never English
-        for w in ["बस", "पास", "सर", "सारी", "काफी", "फूल", "क्या", "नमस्ते"]
+        // बस = "just/enough", पास = "near", सारी = "all": never English. (सर is "sir" in 96 % of its IndicVoices
+        // occurrences, so the mined lexicon now spells it "sir"; see mined_tests.)
+        for w in ["बस", "पास", "सारी", "काफी", "फूल", "क्या", "नमस्ते", "ब्याज़"]
         {
             assert_eq!(r(w, Lang::Hi), romanize(w, Lang::Hi, &off), "{w}");
         }
-        for w in ["నేను", "ఏం", "చేస్తున్నావ్"] {
+        // లేక "or" / లేవు "are not" loosely look like "like" / "live"; the frequent-native veto keeps them native
+        for w in ["నేను", "ఏం", "చేస్తున్నావ్", "లేక", "లేవు", "ఎన్ని"]
+        {
             assert_eq!(r(w, Lang::Te), romanize(w, Lang::Te, &off), "{w}");
         }
         for w in ["நான்", "வீட்டுக்கு", "போறேன்"] {
@@ -592,5 +690,34 @@ mod tests {
         };
         assert_ne!(romanize("వీడియో", Lang::Te, &off), "video");
         assert!(super::english_lexicon_size() > 150);
+    }
+}
+
+#[cfg(test)]
+mod mined_tests {
+    use super::super::{romanize, Lang, RomanOptions};
+
+    fn r(s: &str, l: Lang) -> String {
+        romanize(s, l, &RomanOptions::default())
+    }
+
+    #[test]
+    fn mined_code_mixed_words_spell_english() {
+        assert!(super::mined_lexicon_size(Lang::Hi) > 5000);
+        assert!(super::mined_lexicon_size(Lang::Te) > 5000);
+        assert_eq!(r("सर", Lang::Hi), "sir");
+        assert_eq!(r("मैम", Lang::Hi), "ma'am");
+        assert_eq!(r("मोबाइल", Lang::Hi), "mobile");
+        assert_eq!(r("మేడం", Lang::Te), "madam");
+        assert_eq!(r("వన్", Lang::Te), "one");
+        assert_eq!(r("సార్", Lang::Te), "sir");
+    }
+
+    #[test]
+    fn native_words_stay_native() {
+        assert_ne!(r("बस", Lang::Hi), "bus");
+        assert_ne!(r("पास", Lang::Hi), "pass");
+        assert_eq!(r("నేను", Lang::Te), r("నేను", Lang::Te)); // smoke: no panic on plain Telugu
+        assert!(!r("नमस्ते दोस्तों", Lang::Hi).contains("sir"));
     }
 }

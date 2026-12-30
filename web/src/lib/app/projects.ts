@@ -10,7 +10,7 @@ import type { PayloadRequest } from 'payload'
 import { EngineClient, type EngineWord } from '../engine'
 import { CLOUD_EXPORT_MAX, limitsFor } from '../storage'
 import { debitExport, poolLeft } from '../minutes'
-import { InsufficientMinutes, startTranscription, syncProject } from '../transcribe'
+import { checkDeviceTranscript, InsufficientMinutes, startTranscription, syncProject } from '../transcribe'
 import { readBody, reply } from '../auth/endpoints'
 import { wrap } from './http'
 import { presign, r2Config } from '../s3'
@@ -127,8 +127,17 @@ export const projectEndpoints = [
 
   wrap('post', '/engine/projects/:id/transcribe', async (req) => {
     const p = await ownedProject(req)
+    const b = await readBody(req).catch(() => ({}) as Record<string, unknown>)
+    let device
+    if (b && (b as Record<string, unknown>).device_transcript) {
+      try {
+        device = checkDeviceTranscript((b as Record<string, unknown>).device_transcript)
+      } catch (e) {
+        throw new HttpError(400, (e as Error).message)
+      }
+    }
     try {
-      const jobId = await startTranscription(req.payload, p.id)
+      const jobId = await startTranscription(req.payload, p.id, undefined, device)
       return reply(202, { jobId })
     } catch (e) {
       if (e instanceof InsufficientMinutes) return reply(402, { error: "You're out of minutes. Top up or upgrade to keep going.", upgrade: true })

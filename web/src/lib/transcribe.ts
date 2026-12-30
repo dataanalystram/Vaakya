@@ -14,7 +14,24 @@ function mediaFile(payload: Payload, filename: string) {
 }
 
 /** Upload the project's media to the engine and queue a job. */
-export async function startTranscription(payload: Payload, projectId: string | number, engine = new EngineClient()) {
+/** Scribe reply fetched in the user's browser with a key that never reaches us (lib/device-key.ts). */
+export type DeviceTranscript = { provider: 'elevenlabs'; raw: { words: unknown[]; language_code?: string; text?: string } }
+
+/** Light shape check before the engine sees it; the engine validates the words again. */
+export function checkDeviceTranscript(v: unknown): DeviceTranscript {
+  const d = v as DeviceTranscript | null
+  if (!d || d.provider !== 'elevenlabs' || !d.raw || !Array.isArray(d.raw.words) || d.raw.words.length === 0)
+    throw new Error('device transcript: expected {provider: "elevenlabs", raw: {words: [...]}}')
+  if (d.raw.words.length > 200_000) throw new Error('device transcript: too many words')
+  // keep only what captions need, so nothing else from the client is stored
+  const words = d.raw.words.map((w) => {
+    const x = w as Record<string, unknown>
+    return { text: String(x.text ?? ''), start: Number(x.start), end: Number(x.end), type: String(x.type ?? 'word'), ...(typeof x.logprob === 'number' ? { logprob: x.logprob } : {}) }
+  })
+  return { provider: 'elevenlabs', raw: { words, language_code: typeof d.raw.language_code === 'string' ? d.raw.language_code.slice(0, 8) : undefined } }
+}
+
+export async function startTranscription(payload: Payload, projectId: string | number, engine = new EngineClient(), device?: DeviceTranscript) {
   const project = await payload.findByID({ collection: 'projects', id: projectId, depth: 1, overrideAccess: true })
   const media = project.media as { filename?: string } | null
   const upload = project.upload as { enginePath?: string; status?: string } | null
@@ -24,13 +41,15 @@ export async function startTranscription(payload: Payload, projectId: string | n
   // Language & AI switcher: the user's per-language choice decides which own key transcribes.
   const routing = await routingOf(payload, ownerId)
   const routed = byokProviderFor(routing, (project.language as string) || null, 'transcribe')
-  const own = project.useOwnKey || routed ? await userAsrProvider({ payload }, ownerId, routed) : null
-  if ((project.useOwnKey || routed) && !own) throw new Error('No working transcription key saved. Add one under “Use your own AI”.')
+  // A device transcript already used the user's own key in their browser: no server key needed.
+  const own = !device && (project.useOwnKey || routed) ? await userAsrProvider({ payload }, ownerId, routed) : null
+  if (!device && (project.useOwnKey || routed) && !own) throw new Error('No working transcription key saved. Add one under “Use your own AI”.')
   // all saved keys go along so routing can send transliterate / translate to a different provider
   // than transcription (engine JobRequest.providers; matched by name/kind)
   const providers = await userProviders({ payload }, ownerId)
-  const left = own ? await poolLeft(payload, ownerId, 'byok') : await minutesLeft(payload, ownerId)
-  if (left.seconds <= 0) throw new InsufficientMinutes(own ? 'own-key fair-use limit reached this month' : 'no minutes left')
+  const byok = Boolean(own || device)
+  const left = byok ? await poolLeft(payload, ownerId, 'byok') : await minutesLeft(payload, ownerId)
+  if (left.seconds <= 0) throw new InsufficientMinutes(byok ? 'own-key fair-use limit reached this month' : 'no minutes left')
 
   let mediaPath = project.engineMediaPath as string | null
   if (!mediaPath && audio?.enginePath && audio.status === 'complete') mediaPath = audio.enginePath
@@ -47,15 +66,16 @@ export async function startTranscription(payload: Payload, projectId: string | n
     trim: project.autoTrim ? {} : null,
     // one shared pool: captions and trim of the same job are charged once (lib/minutes.ts debitJob)
     quota: { caption_seconds: left.seconds, trim_seconds: left.seconds, translit_seconds: left.seconds },
-    idempotency_key: `project:${projectId}:${project.updatedAt}`,
+    idempotency_key: `project:${projectId}:${project.updatedAt}${device ? ':device' : ''}`,
     routing, // engine RoutingProfile (vaakya-providers routing.rs); ignored by engines that predate it
     providers,
     ...(own ? { provider: { kind: own.provider, base_url: own.baseUrl, api_key: own.key, model: own.model } } : {}),
+    ...(device ? { device_transcript: device } : {}),
   } as never)
   await payload.update({
     collection: 'projects',
     id: projectId,
-    data: { status: 'queued', engineJobId: job.id, engineMediaPath: mediaPath, error: null, asrProvider: own ? own.provider : 'vaakya' },
+    data: { status: 'queued', engineJobId: job.id, engineMediaPath: mediaPath, error: null, asrProvider: device ? 'device:elevenlabs' : own ? own.provider : 'vaakya' },
     overrideAccess: true,
   })
   return job.id

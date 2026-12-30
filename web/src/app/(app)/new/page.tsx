@@ -5,6 +5,7 @@ import { api, fmtBytes } from '../_ui/api'
 import { I, Modal, RequireAuth, Shell, TourHost, useMe, useToast } from '../_ui/kit'
 import { effective, LanguageAI, useRouting } from '../_ui/language-ai'
 import { extractAudio, resumableUpload } from '../_ui/upload'
+import { deviceKeyInfo, transcribeOnDevice } from '@/lib/device-key'
 import { langByCode } from '@/lib/languages'
 import { LanguagePicker } from '../_ui/lang-picker'
 
@@ -33,16 +34,24 @@ function NewProject() {
   const abort = useRef<AbortController | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [summary, setSummary] = useState<any>(null)
+  const [deviceKey, setDeviceKey] = useState<string | null>(null)
+  const [useDevice, setUseDevice] = useState(false)
   useEffect(() => {
     api('me/summary').then(setSummary).catch(() => {})
+    deviceKeyInfo('elevenlabs')
+      .then((i) => {
+        setDeviceKey(i?.masked ?? null)
+        setUseDevice(Boolean(i))
+      })
+      .catch(() => {})
   }, [])
 
   const l = langByCode(lang)
   const engine = view ? effective(view, lang || '*', 'transcribe') : null
-  const engineName = engine?.choice && engine.choice !== 'builtin' ? view?.providers.find((p) => p.id === engine.choice)?.name : view?.builtin[lang || '*']?.transcribe.label ?? 'Vaakya built-in'
+  const engineName = useDevice ? 'ElevenLabs (this device)' : engine?.choice && engine.choice !== 'builtin' ? view?.providers.find((p) => p.id === engine.choice)?.name : view?.builtin[lang || '*']?.transcribe.label ?? 'Vaakya built-in'
   const romanChoice = view ? effective(view, lang || '*', 'transliterate_roman') : null
   const romanOk = !lang || l?.roman || (romanChoice && romanChoice.choice !== 'builtin')
-  const ownKey = Boolean(engine && engine.choice !== 'builtin')
+  const ownKey = useDevice || Boolean(engine && engine.choice !== 'builtin')
   const minutesLeft = summary?.minutes?.seconds ?? null
   const short = !ownKey && duration && minutesLeft !== null && duration > minutesLeft
 
@@ -76,7 +85,7 @@ function NewProject() {
       let id = pid
       if (!id) {
         setMsg('Creating your project…')
-        const r = await api('projects', { body: { title: title.trim() || 'Untitled', language: lang || null, script, autoTrim: trim, aspect, useOwnKey: ownKey, status: 'draft' } })
+        const r = await api('projects', { body: { title: title.trim() || 'Untitled', language: lang || null, script, autoTrim: trim, aspect, useOwnKey: ownKey && !useDevice, status: 'draft' } })
         id = r.doc.id
         setPid(id)
       }
@@ -84,18 +93,27 @@ function NewProject() {
       // 1) light audio copy first → captions can start right away
       const audio = await extractAudio(file, setMsg)
       const videoUp = resumableUpload(file, { kind: 'video', signal, onProgress: (p) => setVideoPct(Math.round((p.sent / p.total) * 100)) })
+      // Key on this device: the browser asks ElevenLabs itself; only the words go to Vaakya.
+      let device: unknown = null
+      if (useDevice) {
+        setMsg('Transcribing with your ElevenLabs key, from this device…')
+        const raw = await transcribeOnDevice(audio ?? file, (audio ?? file).name, lang || null, signal)
+        device = { provider: 'elevenlabs', raw }
+      }
+      const transcribe = () =>
+        api(`engine/projects/${id}/transcribe`, { method: 'POST', ...(device ? { body: { device_transcript: device } } : {}) }).catch((e) => toast(`Captions: ${(e as Error).message}`, 'error'))
       if (audio) {
         setMsg('Uploading the audio for captions…')
         const a = await resumableUpload(audio, { kind: 'audio', signal, onProgress: (p) => setAudioPct(Math.round((p.sent / p.total) * 100)) })
         await api(`projects/${id}`, { method: 'PATCH', body: { audioUpload: a.id } })
         setMsg('Captioning has started. Finishing the video upload…')
-        await api(`engine/projects/${id}/transcribe`, { method: 'POST' }).catch((e) => toast(`Captions: ${(e as Error).message}`, 'error'))
+        await transcribe()
       } else setMsg('Uploading your video…')
       const v = await videoUp
       await api(`projects/${id}`, { method: 'PATCH', body: { upload: v.id } })
       if (!audio) {
         setMsg('Starting captions…')
-        await api(`engine/projects/${id}/transcribe`, { method: 'POST' }).catch((e) => toast(`Captions: ${(e as Error).message}`, 'error'))
+        await transcribe()
       }
       setStage('done')
       setMsg('All uploaded. Opening the editor…')
@@ -198,6 +216,12 @@ function NewProject() {
                 </button>
               </div>
               <span className="hint">{ownKey ? 'Runs on your own key — no Vaakya minutes used.' : 'Uses your minutes. One shared allowance for captions and Auto Trim.'}</span>
+              {deviceKey && (
+                <label className="row" style={{ gap: 8, marginTop: 8, fontSize: 14 }} data-testid="use-device-key">
+                  <input type="checkbox" checked={useDevice} onChange={(e) => setUseDevice(e.target.checked)} />
+                  Use my ElevenLabs key on this device ({deviceKey}). The key never leaves this browser.
+                </label>
+              )}
             </div>
             <label className="check">
               <input type="checkbox" checked={trim} onChange={(e) => setTrim(e.target.checked)} data-testid="auto-trim" />

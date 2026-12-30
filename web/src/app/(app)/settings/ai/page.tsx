@@ -3,6 +3,7 @@ import React, { Suspense, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { api } from '../../_ui/api'
 import { RequireAuth, Shell, TourHost, useAction } from '../../_ui/kit'
+import { DeviceKeyCard } from '../../_ui/device-key-card'
 
 type Provider = { id: string; name: string; kinds: string[]; oneLiner: string; freeTier: boolean; local?: boolean; keyUrl: string; steps: string[]; needsKey: boolean; needsBaseUrl?: boolean; defaultBaseUrl?: string; testable: boolean }
 type Saved = { provider: string; masked: string | null; baseUrl: string | null; status: string; lastTestedAt: string | null; lastError: string | null; useFor: string[] }
@@ -133,6 +134,17 @@ function ByokPage() {
         <div className="card flat" style={{ margin: '16px 0 24px', fontSize: 14 }}>
           <b>Privacy:</b> keys are encrypted (envelope encryption) and never shown again in full. They are used only for your own jobs, never shared, and you can delete them any time. Audio you transcribe this way is sent to that provider under their terms.
         </div>
+        <section style={{ marginBottom: 28 }}>
+          <h2 className="vk-serif" style={{ fontSize: 30, margin: '0 0 4px' }}>
+            Key that never leaves your device
+          </h2>
+          <p className="muted" style={{ marginTop: 0 }}>
+            The most private way to bring your own key. Works in this browser; add it again on another device.
+          </p>
+          <div className="grid c2">
+            <DeviceKeyCard />
+          </div>
+        </section>
         {!data ? (
           <p className="muted">Loading…</p>
         ) : (

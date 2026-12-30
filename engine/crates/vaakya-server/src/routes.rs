@@ -201,8 +201,26 @@ impl AppState {
                 .zip(plan.llm_roman.as_ref())
                 .map(|(f, (_, label))| (f as &pipeline::Romanizer, label.clone())),
         };
+        let device = match r.device_transcript.as_ref() {
+            Some(d) => match crate::byok::DeviceAsr::from_request(d, r.language.as_deref()) {
+                Ok(a) => Some(a),
+                Err(e) => {
+                    self.update(id, |j| {
+                        j.status = JobStatus::Failed;
+                        j.error = Some(e);
+                        j.error_code = Some("bad_device_transcript".into());
+                    });
+                    return;
+                }
+            },
+            None => None,
+        };
+        let asr: &dyn vaakya_asr::Asr = match &device {
+            Some(d) => d,
+            None => &plan.asr,
+        };
         let out = pipeline::run_with(
-            &plan.asr,
+            asr,
             &media,
             id,
             &r.account,
@@ -216,7 +234,16 @@ impl AppState {
             now_unix(),
             &ext,
         );
-        let served = plan.asr.served();
+        let served = match &device {
+            // the user's own key on their device: their provider bills them, never our pool
+            Some(d) => vaakya_providers::chain::Served {
+                by: d.label().to_string(),
+                byok: true,
+                needs_alignment: d.needs_alignment,
+                ..Default::default()
+            },
+            None => plan.asr.served(),
+        };
         match out {
             Ok(mut res) => {
                 res.asr_provider = Some(served.by.clone());

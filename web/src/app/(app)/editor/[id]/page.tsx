@@ -1157,6 +1157,7 @@ function ExportDialog({ p, words, onClose }: { p: Project; words: Word[]; onClos
   const [res, setRes] = useState(1080)
   const [fps, setFps] = useState(30)
   const [quality, setQuality] = useState('standard')
+  const [behind, setBehind] = useState(false)
   const [subFmt, setSubFmt] = useState('srt')
   const [script, setScript] = useState<'native' | 'roman'>('native')
   const [job, setJob] = useState<{ id: string; status: string; error?: string | null; report?: any } | null>(null)
@@ -1232,6 +1233,15 @@ function ExportDialog({ p, words, onClose }: { p: Project; words: Word[]; onClos
               ))}
             </div>
           </div>
+          {!audioOnly && (
+            <label className="card flat row" style={{ padding: 12, gap: 10, cursor: f.container === 'mp4' && f.codec === 'h264' ? 'pointer' : 'not-allowed', opacity: f.container === 'mp4' && f.codec === 'h264' ? 1 : 0.5 }} data-testid="behind-subject">
+              <input type="checkbox" checked={behind && f.container === 'mp4' && f.codec === 'h264'} disabled={!(f.container === 'mp4' && f.codec === 'h264')} onChange={(e) => setBehind(e.target.checked)} />
+              <span className="grow" style={{ fontSize: 13 }}>
+                <b>Captions behind me</b> — words pass behind the person on screen.
+                <span className="faint"> MP4 (H.264) only; exports take longer.</span>
+              </span>
+            </label>
+          )}
           <div className="card flat row wrap" style={{ padding: 12 }}>
             <span className="grow" style={{ fontSize: 13 }}>
               Cloud export minutes left: <b>{Math.floor(cloudLeft / 60)}</b>
@@ -1261,7 +1271,7 @@ function ExportDialog({ p, words, onClose }: { p: Project; words: Word[]; onClos
               title={cloudLeft <= 0 ? 'No cloud export minutes on your plan' : !hasMedia && !words.length ? 'Add a video or captions first' : undefined}
               onClick={() =>
                 run('render', async () => {
-                  const r = await api(`engine/projects/${p.id}/render`, { body: { export: { container: f.container, codec: f.codec, resolution: res, fps, quality }, idempotencyKey: crypto.randomUUID() } })
+                  const r = await api(`engine/projects/${p.id}/render`, { body: { export: { container: f.container, codec: f.codec, resolution: res, fps, quality }, behindSubject: behind && !audioOnly && f.container === 'mp4' && f.codec === 'h264', idempotencyKey: crypto.randomUUID() } })
                   setJob(r)
                 })
               }

@@ -76,7 +76,7 @@ function sanitizeTimeline(p: Proj, tl: any) {
     for (const c of tr.clips ?? []) {
       if (c.src != null && (typeof c.src !== 'string' || c.src.includes('..'))) throw new HttpError(400, 'Bad clip source.')
     }
-    if (tr.kind === 'caption') tr.caption = { ...(tr.caption ?? {}), words: projectWords(p), preset: p.stylePreset || tr.caption?.preset || 'plain-speak', overrides: p.styleOverrides ?? tr.caption?.overrides ?? null }
+    if (tr.kind === 'caption') tr.caption = { ...(tr.caption ?? {}), words: projectWords(p), preset: p.stylePreset || tr.caption?.preset || 'plain-speak', overrides: p.styleOverrides ?? tr.caption?.overrides ?? null, behind_subject: tr.caption?.behind_subject === true }
   }
   return t
 }
@@ -227,6 +227,8 @@ export const projectEndpoints = [
     const timeline = sanitizeTimeline(p, (b.timeline ?? p.timeline) as never)
     // Auto Trim: active cuts of the project's trimPlan are applied to the rendered copy only (the saved
     // timeline stays in source time so toggling cuts later still works). `applyTrim: false` skips it.
+    // "Captions behind me" (editor export): the engine renders the timeline, then burns captions with the person in front
+    if (typeof b.behindSubject === 'boolean') for (const tr of timeline.tracks as any[]) if (tr.kind === 'caption' && tr.caption) tr.caption.behind_subject = b.behindSubject
     const trimmed = b.applyTrim === false ? { timeline, applied: false, outputDuration: null } : applyTrimToTimeline(timeline, planOf(p.trimPlan), enginePathOf(p))
     const hasMedia = timeline.tracks.some((t: any) => (t.clips ?? []).some((c: any) => c.src))
     if (!hasMedia && !projectWords(p).length) throw new HttpError(409, 'Add a video or captions before exporting.')

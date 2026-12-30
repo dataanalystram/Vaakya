@@ -445,22 +445,25 @@ pub fn render_timeline(
     req: &TimelineRequest,
     output: &Path,
 ) -> Result<TimelineReport, RenderError> {
-    let lane = req
-        .timeline
-        .tracks
-        .iter()
-        .position(|t| {
-            t.kind == TrackKind::Caption
-                && !t.hidden
-                && t.caption.as_ref().is_some_and(|c| c.behind_subject && !c.words.is_empty())
-        });
+    let lane = req.timeline.tracks.iter().position(|t| {
+        t.kind == TrackKind::Caption
+            && !t.hidden
+            && t.caption
+                .as_ref()
+                .is_some_and(|c| c.behind_subject && !c.words.is_empty())
+    });
     let Some(lane) = lane else {
         return render_timeline_inner(db, req, output);
     };
-    if req.export.audio_only() || req.export.container != Container::Mp4 || req.export.codec != VideoCodec::H264 {
+    if req.export.audio_only()
+        || req.export.container != Container::Mp4
+        || req.export.codec != VideoCodec::H264
+    {
         let mut rep = render_timeline_inner(db, req, output)?;
-        rep.warnings
-            .push("captions behind the speaker work only for MP4 (H.264) exports; drawn in front instead".into());
+        rep.warnings.push(
+            "captions behind the speaker work only for MP4 (H.264) exports; drawn in front instead"
+                .into(),
+        );
         return Ok(rep);
     }
     behind_subject_pass(db, req, output, lane)
@@ -474,7 +477,10 @@ fn behind_subject_pass(
     lane: usize,
 ) -> Result<TimelineReport, RenderError> {
     let t0 = std::time::Instant::now();
-    let cap = req.timeline.tracks[lane].caption.clone().unwrap_or_default();
+    let cap = req.timeline.tracks[lane]
+        .caption
+        .clone()
+        .unwrap_or_default();
     let mut base_req = req.clone();
     base_req.timeline.tracks[lane].hidden = true;
     // the second pass adds the watermark, so the first one never draws it twice

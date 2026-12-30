@@ -189,12 +189,35 @@ fn timeline_export_puts_captions_behind_the_person() {
     let dir = tempfile::tempdir().unwrap();
     let clip = dir.path().join("talk.mp4");
     ffmpeg(&[
-        "-loop", "1", "-i", photo.to_str().unwrap(), "-f", "lavfi", "-i", "sine=f=330:d=2",
-        "-vf", "scale=720:-2,crop=iw-16:ih:8+6*sin(t*2):0,fps=30,format=yuv420p",
-        "-t", "2", "-c:v", "libx264", "-threads", "1", "-c:a", "aac", "-shortest", clip.to_str().unwrap(),
+        "-loop",
+        "1",
+        "-i",
+        photo.to_str().unwrap(),
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=f=330:d=2",
+        "-vf",
+        "scale=720:-2,crop=iw-16:ih:8+6*sin(t*2):0,fps=30,format=yuv420p",
+        "-t",
+        "2",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "1",
+        "-c:a",
+        "aac",
+        "-shortest",
+        clip.to_str().unwrap(),
     ]);
     let music = dir.path().join("m.wav");
-    ffmpeg(&["-f", "lavfi", "-i", "sine=frequency=220:sample_rate=44100:duration=2", music.to_str().unwrap()]);
+    ffmpeg(&[
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=220:sample_rate=44100:duration=2",
+        music.to_str().unwrap(),
+    ]);
     let db = FontDb::open_default().expect("font pack");
     let mut outs = vec![];
     for (k, on) in [false, true].into_iter().enumerate() {
@@ -215,19 +238,42 @@ fn timeline_export_puts_captions_behind_the_person() {
         .unwrap();
         let out = dir.path().join(format!("tl{k}.mp4"));
         let r = render_timeline(&db, &req, &out).unwrap();
-        eprintln!("timeline behind={on}: {}x{} warnings {:?}", r.width, r.height, r.warnings);
-        assert!(!r.warnings.iter().any(|w| w.contains("no frame needed")), "{:?}", r.warnings);
+        eprintln!(
+            "timeline behind={on}: {}x{} warnings {:?}",
+            r.width, r.height, r.warnings
+        );
+        assert!(
+            !r.warnings.iter().any(|w| w.contains("no frame needed")),
+            "{:?}",
+            r.warnings
+        );
         outs.push(out);
     }
     let a = frame_at(&outs[0], 1.0, None);
     let b = frame_at(&outs[1], 1.0, None);
     assert_eq!(a.len(), b.len());
-    let changed = a.chunks(3).zip(b.chunks(3)).filter(|(x, y)| x.iter().zip(y.iter()).any(|(p, q)| p.abs_diff(*q) > 40)).count();
+    let changed = a
+        .chunks(3)
+        .zip(b.chunks(3))
+        .filter(|(x, y)| x.iter().zip(y.iter()).any(|(p, q)| p.abs_diff(*q) > 40))
+        .count();
     eprintln!("pixels changed by behind-subject: {changed}");
-    assert!(changed > 500, "behind-subject made no visible difference ({changed} px)");
+    assert!(
+        changed > 500,
+        "behind-subject made no visible difference ({changed} px)"
+    );
     // audio survived both passes
     let probe = Command::new("ffprobe")
-        .args(["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0"])
+        .args([
+            "-v",
+            "error",
+            "-select_streams",
+            "a",
+            "-show_entries",
+            "stream=codec_type",
+            "-of",
+            "csv=p=0",
+        ])
         .arg(&outs[1])
         .output()
         .unwrap();

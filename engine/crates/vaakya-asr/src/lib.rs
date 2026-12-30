@@ -103,6 +103,11 @@ pub mod indic;
 #[cfg(feature = "indic-onnx")]
 pub use indic::{Decoding, IndicConformerAsr};
 
+#[cfg(feature = "tinyasr")]
+pub mod tiny;
+#[cfg(feature = "tinyasr")]
+pub use tiny::TinyAsr;
+
 #[cfg(feature = "whisper")]
 mod whisper;
 #[cfg(feature = "whisper")]

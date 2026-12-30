@@ -1,0 +1,16 @@
+# Known non-secret test fixtures (local integration-test PAYLOAD_SECRET and a fake Razorpay webhook secret).
+# git-history fingerprints (commit:file:rule:line) and working-tree fingerprints (file:rule:line).
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:scripts/int_local.sh:generic-api-key:4
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/scripts/test-int.sh:generic-api-key:7
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/tests/int/export-trim.int.spec.ts:generic-api-key:19
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/tests/int/routing.int.spec.ts:generic-api-key:14
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/tests/int/app.int.spec.ts:generic-api-key:20
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/tests/int/auth.int.spec.ts:generic-api-key:21
+de01d0f5e29d89a54445c2bcbb596253ee9964e2:web/tests/int/engine.int.spec.ts:generic-api-key:19
+scripts/int_local.sh:generic-api-key:4
+web/scripts/test-int.sh:generic-api-key:7
+web/tests/int/export-trim.int.spec.ts:generic-api-key:19
+web/tests/int/routing.int.spec.ts:generic-api-key:14
+web/tests/int/app.int.spec.ts:generic-api-key:20
+web/tests/int/auth.int.spec.ts:generic-api-key:21
+web/tests/int/engine.int.spec.ts:generic-api-key:19

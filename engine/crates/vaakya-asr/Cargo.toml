@@ -12,11 +12,15 @@ whisper = ["dep:whisper-rs"]
 # at libonnxruntime.so (tested: official 1.32.0 aarch64; 1.22.0 lacks the ConvInteger kernel the int8 encoder needs) or put it in <model dir>/../onnxruntime/lib.
 # Off by default; enable with `--features indic-onnx`.
 indic-onnx = ["dep:ort"]
+# Telegram TinyASR (Apache-2.0, pure Rust, no C/C++ build). Default Indic backend by measurement
+# (reports/ASR_TINYASR_VS_INDICCONFORMER.md). Packs are downloaded separately (docs/THIRD_PARTY.md).
+tinyasr = ["dep:tinyasr"]
 
 [dependencies]
 vaakya-core = { path = "../vaakya-core" }
 whisper-rs = { workspace = true, optional = true }
 ort = { version = "=2.0.0-rc.10", optional = true, default-features = false, features = ["std", "load-dynamic"] }
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "c2e03f26442ab2e4b9e14c3919a85eede2f86d84", optional = true }  # pinned: the commit benchmarked 2026-12-30
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
@@ -32,3 +36,7 @@ required-features = ["indic-onnx"]
 [[example]]
 name = "st_eval"
 required-features = ["indic-onnx", "whisper"]
+
+[[example]]
+name = "tinyasr_bench"
+required-features = ["tinyasr"]

@@ -40,7 +40,7 @@ const LEXICON: &[(&str, &[&str])] = &[
     ("comments", &["कमेंट्स", "कॉमेंट्स"]),
     ("link", &["लिंक"]),
     ("description", &["डिस्क्रिप्शन"]),
-        ("icon", &["आइकन", "आइकॉन"]),
+    ("icon", &["आइकन", "आइकॉन"]),
     ("button", &["बटन", "बटन्"]),
     ("notification", &["नोटिफिकेशन"]),
     ("views", &["व्यूज़", "व्यूज", "व्यूस"]),
@@ -129,7 +129,7 @@ const LEXICON: &[(&str, &[&str])] = &[
     ("list", &["लिस्ट"]),
     ("type", &["टाइप"]),
     ("free", &["फ्री"]),
-        ("first", &["फर्स्ट"]),
+    ("first", &["फर्स्ट"]),
     ("second", &["सेकंड", "सेकेंड"]),
     ("next", &["नेक्स्ट"]),
     ("last", &["लास्ट"]),
@@ -245,14 +245,17 @@ const EXTRA: &[(Lang, &str, &str)] = &[
 /// language's script, Roman text to append). Longest first.
 fn suffixes(lang: Lang) -> &'static [(&'static str, &'static str)] {
     match lang {
-        Lang::Hi | Lang::Ne => &[
+        Lang::Hi | Lang::Ne => &[("ज़", "s"), ("ज", "s"), ("्स", "s"), ("ों", "on"), ("ओं", "on")],
+        Lang::Mr => &[
             ("ज़", "s"),
             ("ज", "s"),
             ("्स", "s"),
-            ("ों", "on"),
-            ("ओं", "on"),
+            ("मध्ये", "madhye"),
+            ("ला", "la"),
+            ("ची", "chi"),
+            ("चा", "cha"),
+            ("चे", "che"),
         ],
-        Lang::Mr => &[("ज़", "s"),("ज", "s"),("्स", "s"),("मध्ये", "madhye"),("ला", "la"),("ची", "chi"),("चा", "cha"),("चे", "che")],
         Lang::Te => &[
             ("లలో", "lalo"),
             ("లను", "lanu"),
@@ -276,7 +279,12 @@ fn suffixes(lang: Lang) -> &'static [(&'static str, &'static str)] {
             ("யை", "yai"),
             ("கள்", "kal"),
         ],
-        Lang::Kn => &[("ನಲ್ಲಿ", "nalli"), ("ಗೆ", "ge"), ("ನ್ನು", "nnu"), ("ಗಳು", "galu")],
+        Lang::Kn => &[
+            ("ನಲ್ಲಿ", "nalli"),
+            ("ಗೆ", "ge"),
+            ("ನ್ನು", "nnu"),
+            ("ಗಳು", "galu"),
+        ],
         Lang::Ml => &[("യിൽ", "yil"), ("ിൽ", "il"), ("കൾ", "kal"), ("ക്ക്", "kku")],
         Lang::Bn => &[("তে", "te"), ("টা", "ta"), ("গুলো", "gulo"), ("র", "r")],
         _ => &[],
@@ -301,13 +309,14 @@ fn is_nasal(c: char) -> bool {
 pub(crate) fn loose(word: &str, tamil_fold: bool) -> String {
     let mut v: Vec<char> = Vec::with_capacity(word.len());
     for c in word.chars() {
-        // Malayalam chillu letters → consonant + virama
+        // Malayalam chillu letters → consonant + virama, already loosened
+        // (ण→न, ळ→ल) because they skip the per-letter mapping below.
         let expanded: &[char] = match c {
-            '\u{0D7A}' => &['ण', VIRAMA],
+            '\u{0D7A}' => &['न', VIRAMA],
             '\u{0D7B}' => &['न', VIRAMA],
             '\u{0D7C}' => &['र', VIRAMA],
             '\u{0D7D}' => &['ल', VIRAMA],
-            '\u{0D7E}' => &['ळ', VIRAMA],
+            '\u{0D7E}' => &['ल', VIRAMA],
             _ => &[],
         };
         if !expanded.is_empty() {
@@ -467,7 +476,9 @@ fn lookup_stem(word: &str, lang: Lang) -> Option<&'static str> {
 /// Words that would match a loanword but are common native words.
 fn is_native_homograph(word: &str, lang: Lang) -> bool {
     match lang {
-        Lang::Hi | Lang::Mr | Lang::Ne => matches!(word, "बस" | "पास" | "सर" | "कम" | "काफी" | "काफ़ी" | "शेर"),
+        Lang::Hi | Lang::Mr | Lang::Ne => {
+            matches!(word, "बस" | "पास" | "सर" | "कम" | "काफी" | "काफ़ी" | "शेर")
+        }
         _ => false,
     }
 }
@@ -525,7 +536,10 @@ mod tests {
     fn english_loanwords_come_out_in_english_spelling() {
         assert_eq!(r("वीडियो", Lang::Hi), "video");
         assert_eq!(r("फ़ोन", Lang::Hi), "phone");
-        assert_eq!(r("चैनल को सब्सक्राइब करो", Lang::Hi), "channel ko subscribe karo");
+        assert_eq!(
+            r("चैनल को सब्सक्राइब करो", Lang::Hi),
+            "channel ko subscribe karo"
+        );
         assert_eq!(r("వీడియో", Lang::Te), "video");
         assert_eq!(r("ఫోన్", Lang::Te), "phone");
         assert_eq!(r("సబ్‌స్క్రైబ్", Lang::Te), "subscribe");
@@ -558,7 +572,8 @@ mod tests {
             ..Default::default()
         };
         // बस = "just/enough", पास = "near", सारी = "all": never English
-        for w in ["बस", "पास", "सर", "सारी", "काफी", "फूल", "क्या", "नमस्ते"] {
+        for w in ["बस", "पास", "सर", "सारी", "काफी", "फूल", "क्या", "नमस्ते"]
+        {
             assert_eq!(r(w, Lang::Hi), romanize(w, Lang::Hi, &off), "{w}");
         }
         for w in ["నేను", "ఏం", "చేస్తున్నావ్"] {

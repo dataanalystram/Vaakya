@@ -91,6 +91,9 @@ Vaakya's own code: `engine/` workspace declares `license = "UNLICENSED"` (propri
 | Whisper-Hindi2Hinglish-Swift (`models/ggml-hindi2hinglish-swift.bin`, `models/hf/h2h-Swift/`; base openai/whisper-base) | Apache-2.0 | https://huggingface.co/Oriserve/Whisper-Hindi2Hinglish-Swift (models/hf/h2h-Swift/README.md `license: apache-2.0`) |
 | `models/hf/assets/mel_filters.npz` (used by scripts/convert_hf_whisper_to_ggml.py) | unknown (not recorded; the file of this name in openai/whisper is MIT) | not recorded in repo |
 | Per-language LM corpora (`models/lm/*.txt`) | CC-BY-4.0 (derived from FLEURS train transcripts; attribution required) | https://huggingface.co/datasets/google/fleurs (models/lm/SOURCE.md) |
+| TinyASR library (`tinyasr` crate, git dkaraush/tinyasr@c2e03f2) | Apache-2.0 (since 2026-12-29; GPL-3.0 before) | https://github.com/dkaraush/tinyasr |
+| TinyASR packs (`models/tinyasr/*.tzf`, unzipped from `*.tzf.gz`), `tinylid.bin`, `tinypar.tpar` | Apache-2.0. Trained on YODAS v3 (CC BY 3.0): credit "ESPnet YODAS" in the app's About/credits | https://huggingface.co/TelegramMessenger/TinyASR |
+| Silero VAD v5 (`models/tinyasr/silero_vad.onnx`, used by TinyASR) | MIT | https://github.com/snakers4/silero-vad |
 | whisper.cpp (linked via `whisper-rs` / `whisper-rs-sys`) | see Rust table (whisper-rs crates); whisper.cpp itself is MIT | https://github.com/ggerganov/whisper.cpp |
 | FLEURS evaluation audio (`reports/data/fleurs*`, benchmark only, not shipped) | CC-BY-4.0 | https://huggingface.co/datasets/google/fleurs |
 | BYOK providers (Groq, OpenAI, Gemini, Deepgram, ElevenLabs, AssemblyAI, Sarvam, Ollama, whisper.cpp local) | n/a — remote APIs / user-run software under the user's own terms; nothing bundled | deploy/plan_limits.json |

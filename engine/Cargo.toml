@@ -25,3 +25,10 @@ opt-level = 2
 
 [profile.dev.package.vaakya-render]
 opt-level = 2
+
+# tinyasr's int8 GEMM kernel computes an offset that underflows transiently in debug builds
+# (kernels.rs block(): `(2 * p0 - r0) * stride - c0`), which overflow checks turn into a panic.
+# Release builds (overflow checks off) are what we benchmarked; match that for dev/test.
+[profile.dev.package.tinyasr]
+opt-level = 3
+overflow-checks = false

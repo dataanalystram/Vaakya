@@ -126,9 +126,11 @@ impl RoutedAsr {
     ) -> Result<(Transcript, Route), AsrError> {
         let lang = match &o.language {
             Some(l) => Some(l.clone()),
-            None if !o.translate && self.indic.is_some() => {
-                self.general.detect_language(pcm, o.threads)
-            }
+            None if !o.translate && self.indic.is_some() => self
+                .indic
+                .as_ref()
+                .and_then(|i| i.detect_language(pcm, o.threads))
+                .or_else(|| self.general.detect_language(pcm, o.threads)),
             None => None,
         };
         if self.roman_for(lang.as_deref(), o) {

@@ -18,3 +18,4 @@ models/
 *.onnx
 *.gguf
 *.bin
+data/fleurs_eval/

@@ -1,0 +1,1199 @@
+{
+  "at": "2026-12-24T20:46:36.792Z",
+  "fails": 0,
+  "results": [
+    {
+      "name": "sign-up",
+      "ok": true,
+      "info": {
+        "ok": true,
+        "isNew": true,
+        "signedOutDevices": 0,
+        "checkEmail": true
+      }
+    },
+    {
+      "name": "verify email (dev outbox)",
+      "ok": true,
+      "info": "10 min"
+    },
+    {
+      "name": "routing GET",
+      "ok": true,
+      "info": "81 languages, 0 rules"
+    },
+    {
+      "name": "routing PATCH without key → 409",
+      "ok": true,
+      "info": {
+        "error": "Add a key for this provider first (Settings → Use your own AI)."
+      }
+    },
+    {
+      "name": "routing PATCH builtin",
+      "ok": true,
+      "info": {
+        "profile": {
+          "version": 1,
+          "rules": []
+        }
+      }
+    },
+    {
+      "name": "create project (/new)",
+      "ok": true,
+      "info": {
+        "id": 5,
+        "title": "Smoke",
+        "owner": {
+          "id": 5,
+          "name": "Smoke",
+          "role": "user",
+          "plan": null,
+          "planExpiresAt": null,
+          "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+          "signupSource": "password",
+          "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+          "googleSub": null,
+          "failedLogins": 0,
+          "lockedUntil": null,
+          "lockouts": 0,
+          "totpEnabled": false,
+          "trialBlocked": false,
+          "trialBlockedReason": null,
+          "accountStatus": "active",
+          "onboardedAt": null,
+          "tourDoneAt": null,
+          "preferences": null,
+          "routingProfile": {
+            "version": 1,
+            "rules": []
+          },
+          "updatedAt": "2026-12-24T20:46:25.097Z",
+          "createdAt": "2026-12-24T20:46:22.769Z",
+          "email": "smoke-1798145177414@example.test",
+          "collection": "users"
+        },
+        "media": null,
+        "upload": null,
+        "audioUpload": null,
+        "language": "hi",
+        "script": "native",
+        "autoTrim": false,
+        "useOwnKey": false,
+        "asrProvider": null,
+        "aspect": "9:16",
+        "background": "#14161a",
+        "stylePreset": null,
+        "styleOverrides": null,
+        "font": null,
+        "timeline": null,
+        "words": null,
+        "renders": null,
+        "durationSec": null,
+        "status": "draft",
+        "engineJobId": null,
+        "engineMediaPath": null,
+        "transcript": null,
+        "captions": null,
+        "trimPlan": null,
+        "srt": null,
+        "error": null,
+        "updatedAt": "2026-12-24T20:46:25.300Z",
+        "createdAt": "2026-12-24T20:46:25.299Z"
+      }
+    },
+    {
+      "name": "resumable upload video (parts + complete + engine probe)",
+      "ok": true,
+      "info": {
+        "id": 1,
+        "enginePath": "u/5/1-smoke.mp4",
+        "duration": 6
+      }
+    },
+    {
+      "name": "attach upload + audioUpload",
+      "ok": true,
+      "info": {
+        "doc": {
+          "id": 5,
+          "title": "Smoke",
+          "owner": {
+            "id": 5,
+            "name": "Smoke",
+            "role": "user",
+            "plan": null,
+            "planExpiresAt": null,
+            "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+            "signupSource": "password",
+            "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+            "googleSub": null,
+            "failedLogins": 0,
+            "lockedUntil": null,
+            "lockouts": 0,
+            "totpEnabled": false,
+            "trialBlocked": false,
+            "trialBlockedReason": null,
+            "accountStatus": "active",
+            "onboardedAt": null,
+            "tourDoneAt": null,
+            "preferences": null,
+            "routingProfile": {
+              "version": 1,
+              "rules": []
+            },
+            "updatedAt": "2026-12-24T20:46:25.097Z",
+            "createdAt": "2026-12-24T20:46:22.769Z",
+            "email": "smoke-1798145177414@example.test",
+            "collection": "users"
+          },
+          "media": null,
+          "upload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "audioUpload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "language": "hi",
+          "script": "native",
+          "autoTrim": false,
+          "useOwnKey": false,
+          "asrProvider": null,
+          "aspect": "9:16",
+          "background": "#14161a",
+          "stylePreset": null,
+          "styleOverrides": null,
+          "font": null,
+          "timeline": null,
+          "words": null,
+          "renders": null,
+          "durationSec": null,
+          "status": "draft",
+          "engineJobId": null,
+          "engineMediaPath": null,
+          "transcript": null,
+          "captions": null,
+          "trimPlan": null,
+          "srt": null,
+          "error": null,
+          "updatedAt": "2026-12-24T20:46:31.012Z",
+          "createdAt": "2026-12-24T20:46:25.299Z"
+        },
+        "message": "Updated successfully."
+      }
+    },
+    {
+      "name": "player source (Range 206)",
+      "ok": true,
+      "info": "bytes 0-99/681178"
+    },
+    {
+      "name": "Generate captions (transcribe)",
+      "ok": true,
+      "info": {
+        "jobId": "82558d43-4781-49b4-b34d-0405fb4c7918"
+      }
+    },
+    {
+      "name": "poll sync until done",
+      "ok": true,
+      "info": "done"
+    },
+    {
+      "name": "seed words via PATCH (no media given)",
+      "ok": true,
+      "info": {
+        "doc": {
+          "id": 5,
+          "title": "Smoke",
+          "owner": {
+            "id": 5,
+            "name": "Smoke",
+            "role": "user",
+            "plan": null,
+            "planExpiresAt": null,
+            "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+            "signupSource": "password",
+            "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+            "googleSub": null,
+            "failedLogins": 0,
+            "lockedUntil": null,
+            "lockouts": 0,
+            "totpEnabled": false,
+            "trialBlocked": false,
+            "trialBlockedReason": null,
+            "accountStatus": "active",
+            "onboardedAt": null,
+            "tourDoneAt": null,
+            "preferences": null,
+            "routingProfile": {
+              "version": 1,
+              "rules": []
+            },
+            "updatedAt": "2026-12-24T20:46:25.097Z",
+            "createdAt": "2026-12-24T20:46:22.769Z",
+            "email": "smoke-1798145177414@example.test",
+            "collection": "users"
+          },
+          "media": null,
+          "upload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "audioUpload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "language": "hi",
+          "script": "native",
+          "autoTrim": false,
+          "useOwnKey": false,
+          "asrProvider": "vaakya",
+          "aspect": "9:16",
+          "background": "#14161a",
+          "stylePreset": null,
+          "styleOverrides": null,
+          "font": null,
+          "timeline": null,
+          "words": [
+            {
+              "text": "नमस्ते",
+              "start": 0.2,
+              "end": 0.6
+            },
+            {
+              "text": "उम्म",
+              "start": 0.7,
+              "end": 1
+            },
+            {
+              "text": "दोस्तों",
+              "start": 3.2,
+              "end": 3.7
+            },
+            {
+              "text": "दोस्तों",
+              "start": 3.8,
+              "end": 4.2
+            }
+          ],
+          "renders": null,
+          "durationSec": 5,
+          "status": "done",
+          "engineJobId": "82558d43-4781-49b4-b34d-0405fb4c7918",
+          "engineMediaPath": "u/5/1-smoke.mp4",
+          "transcript": {
+            "language": "hi",
+            "words": [],
+            "duration": 6.016
+          },
+          "captions": {
+            "native": [],
+            "roman": null,
+            "warnings": []
+          },
+          "trimPlan": null,
+          "srt": "",
+          "error": null,
+          "updatedAt": "2026-12-24T20:46:34.263Z",
+          "createdAt": "2026-12-24T20:46:25.299Z"
+        },
+        "message": "Updated successfully."
+      }
+    },
+    {
+      "name": "edit a word (PATCH words)",
+      "ok": true,
+      "info": "4 words"
+    },
+    {
+      "name": "Roman view (romanize)",
+      "ok": true,
+      "info": "namaste doston"
+    },
+    {
+      "name": "style gallery + search",
+      "ok": true,
+      "info": "7 match \"neon\""
+    },
+    {
+      "name": "font search",
+      "ok": true,
+      "info": "18 fonts"
+    },
+    {
+      "name": "pick style + font (PATCH)",
+      "ok": true,
+      "info": {
+        "doc": {
+          "id": 5,
+          "title": "Smoke",
+          "owner": {
+            "id": 5,
+            "name": "Smoke",
+            "role": "user",
+            "plan": null,
+            "planExpiresAt": null,
+            "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+            "signupSource": "password",
+            "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+            "googleSub": null,
+            "failedLogins": 0,
+            "lockedUntil": null,
+            "lockouts": 0,
+            "totpEnabled": false,
+            "trialBlocked": false,
+            "trialBlockedReason": null,
+            "accountStatus": "active",
+            "onboardedAt": null,
+            "tourDoneAt": null,
+            "preferences": null,
+            "routingProfile": {
+              "version": 1,
+              "rules": []
+            },
+            "updatedAt": "2026-12-24T20:46:25.097Z",
+            "createdAt": "2026-12-24T20:46:22.769Z",
+            "email": "smoke-1798145177414@example.test",
+            "collection": "users"
+          },
+          "media": null,
+          "upload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "audioUpload": {
+            "id": 1,
+            "user": {
+              "id": 5,
+              "name": "Smoke",
+              "role": "user",
+              "plan": null,
+              "planExpiresAt": null,
+              "emailVerifiedAt": "2026-12-24T20:46:24.544Z",
+              "signupSource": "password",
+              "passwordUpdatedAt": "2026-12-24T20:46:23.198Z",
+              "googleSub": null,
+              "failedLogins": 0,
+              "lockedUntil": null,
+              "lockouts": 0,
+              "totpEnabled": false,
+              "trialBlocked": false,
+              "trialBlockedReason": null,
+              "accountStatus": "active",
+              "onboardedAt": null,
+              "tourDoneAt": null,
+              "preferences": null,
+              "routingProfile": {
+                "version": 1,
+                "rules": []
+              },
+              "updatedAt": "2026-12-24T20:46:25.097Z",
+              "createdAt": "2026-12-24T20:46:22.769Z",
+              "email": "smoke-1798145177414@example.test",
+              "collection": "users"
+            },
+            "filename": "smoke.mp4",
+            "mime": "video/mp4",
+            "size": 681178,
+            "partSize": 65536,
+            "totalParts": 11,
+            "parts": [
+              {
+                "n": 11,
+                "size": 25818,
+                "etag": "local-11"
+              },
+              {
+                "n": 10,
+                "size": 65536,
+                "etag": "local-10"
+              },
+              {
+                "n": 9,
+                "size": 65536,
+                "etag": "local-9"
+              },
+              {
+                "n": 8,
+                "size": 65536,
+                "etag": "local-8"
+              },
+              {
+                "n": 7,
+                "size": 65536,
+                "etag": "local-7"
+              },
+              {
+                "n": 6,
+                "size": 65536,
+                "etag": "local-6"
+              },
+              {
+                "n": 5,
+                "size": 65536,
+                "etag": "local-5"
+              },
+              {
+                "n": 4,
+                "size": 65536,
+                "etag": "local-4"
+              },
+              {
+                "n": 3,
+                "size": 65536,
+                "etag": "local-3"
+              },
+              {
+                "n": 2,
+                "size": 65536,
+                "etag": "local-2"
+              },
+              {
+                "n": 1,
+                "size": 65536,
+                "etag": "local-1"
+              }
+            ],
+            "backend": "local",
+            "objectKey": "u/5/1-smoke.mp4",
+            "r2UploadId": null,
+            "status": "complete",
+            "enginePath": "u/5/1-smoke.mp4",
+            "probe": {
+              "duration": 6,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "has_video": true,
+              "has_audio": true,
+              "video_codec": "h264",
+              "audio_codec": "aac",
+              "coded_width": 360,
+              "coded_height": 640,
+              "width": 360,
+              "height": 640,
+              "rotation": 0,
+              "fps": 30,
+              "vfr": false,
+              "hdr": false,
+              "color_transfer": null,
+              "bit_depth": 8,
+              "sample_rate": 48000,
+              "channels": 1,
+              "warnings": []
+            },
+            "error": null,
+            "expiresAt": "2026-12-27T20:46:26.316Z",
+            "updatedAt": "2026-12-24T20:46:30.791Z",
+            "createdAt": "2026-12-24T20:46:26.319Z"
+          },
+          "language": "hi",
+          "script": "native",
+          "autoTrim": false,
+          "useOwnKey": false,
+          "asrProvider": "vaakya",
+          "aspect": "9:16",
+          "background": "#14161a",
+          "stylePreset": "chai-break",
+          "styleOverrides": {
+            "font": {
+              "family": "Anton"
+            }
+          },
+          "font": "Anton",
+          "timeline": null,
+          "words": [
+            {
+              "text": "नमस्ते!",
+              "start": 0.2,
+              "end": 0.6
+            },
+            {
+              "text": "उम्म",
+              "start": 0.7,
+              "end": 1
+            },
+            {
+              "text": "दोस्तों",
+              "start": 3.2,
+              "end": 3.7
+            },
+            {
+              "text": "दोस्तों",
+              "start": 3.8,
+              "end": 4.2
+            }
+          ],
+          "renders": null,
+          "durationSec": 5,
+          "status": "done",
+          "engineJobId": "82558d43-4781-49b4-b34d-0405fb4c7918",
+          "engineMediaPath": "u/5/1-smoke.mp4",
+          "transcript": {
+            "language": "hi",
+            "words": [],
+            "duration": 6.016
+          },
+          "captions": {
+            "native": [],
+            "roman": null,
+            "warnings": []
+          },
+          "trimPlan": null,
+          "srt": "",
+          "error": null,
+          "updatedAt": "2026-12-24T20:46:35.209Z",
+          "createdAt": "2026-12-24T20:46:25.299Z"
+        },
+        "message": "Updated successfully."
+      }
+    },
+    {
+      "name": "Exact preview (PNG)",
+      "ok": true,
+      "info": "11752 bytes"
+    },
+    {
+      "name": "Auto Trim: find cuts",
+      "ok": true,
+      "info": {
+        "cuts": 4,
+        "reasons": [
+          "filler",
+          "silence",
+          "stutter"
+        ]
+      }
+    },
+    {
+      "name": "Auto Trim: restore then re-apply a cut (twice → plan stays valid)",
+      "ok": true,
+      "info": "cut 1: filler"
+    },
+    {
+      "name": "timeline save (music lane + text)",
+      "ok": true,
+      "info": "6 library tracks"
+    },
+    {
+      "name": "subtitles export SRT",
+      "ok": true,
+      "info": "1 | 00:00:00,200 --> 00:00:00,660 | नमस्ते!"
+    },
+    {
+      "name": "subtitles export ASS on Free → 402 (plan gate)",
+      "ok": true,
+      "info": {
+        "error": "ASS export isn't in your plan.",
+        "upgrade": true
+      }
+    },
+    {
+      "name": "cloud render on Free → 402 (no cloud export minutes)",
+      "ok": true,
+      "info": "No cloud export minutes left on your plan. Export on your device with the Vaakya desktop app, or upgrade."
+    }
+  ]
+}

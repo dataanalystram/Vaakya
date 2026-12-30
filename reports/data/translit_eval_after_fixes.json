@@ -1,0 +1,180 @@
+{
+  "per_lang": {
+    "bn": {
+      "sentences": 8,
+      "sentences_exact": 7,
+      "words": 20,
+      "words_exact": 19,
+      "words_exact_rules_only": 19,
+      "misses": [
+        [
+          "আজ",
+          "aj",
+          "aaj"
+        ]
+      ]
+    },
+    "gu": {
+      "sentences": 5,
+      "sentences_exact": 2,
+      "words": 12,
+      "words_exact": 9,
+      "words_exact_rules_only": 9,
+      "misses": [
+        [
+          "નામ",
+          "nam",
+          "naam"
+        ],
+        [
+          "આવજો",
+          "avjo",
+          "aavjo"
+        ],
+        [
+          "જઈએ",
+          "jaie",
+          "jaiye"
+        ]
+      ]
+    },
+    "hi": {
+      "sentences": 20,
+      "sentences_exact": 17,
+      "words": 70,
+      "words_exact": 67,
+      "words_exact_rules_only": 61,
+      "misses": [
+        [
+          "वीडियो",
+          "vidiyo",
+          "video"
+        ],
+        [
+          "स्कूल",
+          "skool",
+          "school"
+        ],
+        [
+          "कमाल",
+          "kamal",
+          "kamaal"
+        ]
+      ]
+    },
+    "kn": {
+      "sentences": 6,
+      "sentences_exact": 6,
+      "words": 9,
+      "words_exact": 9,
+      "words_exact_rules_only": 9,
+      "misses": []
+    },
+    "ml": {
+      "sentences": 6,
+      "sentences_exact": 6,
+      "words": 10,
+      "words_exact": 10,
+      "words_exact_rules_only": 10,
+      "misses": []
+    },
+    "mr": {
+      "sentences": 7,
+      "sentences_exact": 5,
+      "words": 20,
+      "words_exact": 18,
+      "words_exact_rules_only": 16,
+      "misses": [
+        [
+          "तुझं",
+          "tujhan",
+          "tujha"
+        ],
+        [
+          "आपण",
+          "apan",
+          "aapan"
+        ]
+      ]
+    },
+    "or": {
+      "sentences": 3,
+      "sentences_exact": 1,
+      "words": 8,
+      "words_exact": 6,
+      "words_exact_rules_only": 6,
+      "misses": [
+        [
+          "ଅଛି",
+          "achi",
+          "achhi"
+        ],
+        [
+          "ନାଁ",
+          "nan",
+          "na"
+        ]
+      ]
+    },
+    "pa": {
+      "sentences": 5,
+      "sentences_exact": 3,
+      "words": 13,
+      "words_exact": 11,
+      "words_exact_rules_only": 11,
+      "misses": [
+        [
+          "ਤੁਸੀਂ",
+          "tusin",
+          "tusi"
+        ],
+        [
+          "ਚੱਲੀਏ",
+          "chalie",
+          "chaliye"
+        ]
+      ]
+    },
+    "ta": {
+      "sentences": 7,
+      "sentences_exact": 6,
+      "words": 14,
+      "words_exact": 13,
+      "words_exact_rules_only": 13,
+      "misses": [
+        [
+          "சாப்பிட்டியா",
+          "saappittiya",
+          "saapitiya"
+        ]
+      ]
+    },
+    "te": {
+      "sentences": 6,
+      "sentences_exact": 6,
+      "words": 11,
+      "words_exact": 11,
+      "words_exact_rules_only": 11,
+      "misses": []
+    },
+    "ur": {
+      "sentences": 8,
+      "sentences_exact": 7,
+      "words": 21,
+      "words_exact": 20,
+      "words_exact_rules_only": 12,
+      "misses": [
+        [
+          "کتاب",
+          "katab",
+          "kitab"
+        ]
+      ]
+    }
+  },
+  "words": 208,
+  "words_exact": 193,
+  "words_exact_rules_only": 177,
+  "sentences": 81,
+  "sentences_exact": 66
+}

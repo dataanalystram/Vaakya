@@ -1,0 +1,15 @@
+[package]
+name = "vaakya-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vaakya"
+path = "src/main.rs"
+
+[dependencies]
+vaakya-core = { path = "../vaakya-core" }
+vaakya-asr = { path = "../vaakya-asr" }
+serde_json = { workspace = true }
+anyhow = { workspace = true }

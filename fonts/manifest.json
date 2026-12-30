@@ -1,0 +1,6330 @@
+{
+ "version": "2026-12-27",
+ "note": "Launch pack: <=200 families, OFL-1.1/Apache-2.0 only, licence file present for every family. manifest.full.json keeps every vetted candidate (removed ones marked pack_status).",
+ "families": [
+  {
+   "id": "aboreto",
+   "family": "Aboreto",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "display",
+   "designer": "Dominik Jáger",
+   "licence": "OFL-1.1",
+   "licence_file": "aboreto/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "aboreto/Aboreto-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 48356,
+     "sha256_16": "fc702d535857fa2b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/aboreto/"
+  },
+  {
+   "id": "abrilfatface",
+   "family": "Abril Fatface",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "TypeTogether",
+   "licence": "OFL-1.1",
+   "licence_file": "abrilfatface/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "abrilfatface/AbrilFatface-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 67364,
+     "sha256_16": "5971d4a3758a922a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/abrilfatface/"
+  },
+  {
+   "id": "akayakanadaka",
+   "family": "Akaya Kanadaka",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Vaishnavi Murthy, Juan Luis Blanco",
+   "licence": "OFL-1.1",
+   "licence_file": "akayakanadaka/OFL.txt",
+   "scripts": [
+    "Kannada",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "akayakanadaka/AkayaKanadaka-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 341876,
+     "sha256_16": "7891840f8c143262"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/akayakanadaka/"
+  },
+  {
+   "id": "akayatelivigala",
+   "family": "Akaya Telivigala",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Vaishnavi Murthy, Juan Luis Blanco",
+   "licence": "OFL-1.1",
+   "licence_file": "akayatelivigala/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "akayatelivigala/AkayaTelivigala-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 561640,
+     "sha256_16": "e57498133912f5ab"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/akayatelivigala/"
+  },
+  {
+   "id": "alexbrush",
+   "family": "Alex Brush",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Robert Leuschke",
+   "licence": "OFL-1.1",
+   "licence_file": "alexbrush/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "alexbrush/AlexBrush-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 116244,
+     "sha256_16": "df702038d8e27797"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alexbrush/"
+  },
+  {
+   "id": "alfaslabone",
+   "family": "Alfa Slab One",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "display",
+   "designer": "JM Solé",
+   "licence": "OFL-1.1",
+   "licence_file": "alfaslabone/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "alfaslabone/AlfaSlabOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 97376,
+     "sha256_16": "28664afa698a3393"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/alfaslabone/"
+  },
+  {
+   "id": "allura",
+   "family": "Allura",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Robert Leuschke",
+   "licence": "OFL-1.1",
+   "licence_file": "allura/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "allura/Allura-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 246632,
+     "sha256_16": "9c142b2e515832c0"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/allura/"
+  },
+  {
+   "id": "almendra",
+   "family": "Almendra",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Ana Sanfelippo",
+   "licence": "OFL-1.1",
+   "licence_file": "almendra/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "almendra/Almendra-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 68684,
+     "sha256_16": "b127a6121209353b"
+    },
+    {
+     "file": "almendra/Almendra-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 35216,
+     "sha256_16": "972eb95dd0305927"
+    },
+    {
+     "file": "almendra/Almendra-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 36624,
+     "sha256_16": "5895ef04d0d56c60"
+    },
+    {
+     "file": "almendra/Almendra-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 35380,
+     "sha256_16": "10e0a7dd4b9f5ad7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/almendra/"
+  },
+  {
+   "id": "amita",
+   "family": "Amita",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "handwriting",
+   "designer": "Eduardo Tunni, Brian Bonislawsky",
+   "licence": "OFL-1.1",
+   "licence_file": "amita/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "amita/Amita-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 215672,
+     "sha256_16": "551369ea6a8caeaa"
+    },
+    {
+     "file": "amita/Amita-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 221116,
+     "sha256_16": "2e3db0a183495cc5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/amita/"
+  },
+  {
+   "id": "anekbangla",
+   "family": "Anek Bangla",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekbangla/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekbangla/AnekBangla[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1344456,
+     "sha256_16": "8b4ec2eaf7400ea9"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekbangla/"
+  },
+  {
+   "id": "anekdevanagari",
+   "family": "Anek Devanagari",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekdevanagari/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekdevanagari/AnekDevanagari[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 2190532,
+     "sha256_16": "b88cf0ff5705599b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekdevanagari/"
+  },
+  {
+   "id": "anekgujarati",
+   "family": "Anek Gujarati",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekgujarati/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekgujarati/AnekGujarati[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1621452,
+     "sha256_16": "7d68cf90804e69cd"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekgujarati/"
+  },
+  {
+   "id": "anekgurmukhi",
+   "family": "Anek Gurmukhi",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekgurmukhi/OFL.txt",
+   "scripts": [
+    "Gurmukhi",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekgurmukhi/AnekGurmukhi[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 357420,
+     "sha256_16": "40d72129eb332d7c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekgurmukhi/"
+  },
+  {
+   "id": "anekkannada",
+   "family": "Anek Kannada",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekkannada/OFL.txt",
+   "scripts": [
+    "Kannada",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekkannada/AnekKannada[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1346860,
+     "sha256_16": "6808783ecb95edd9"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekkannada/"
+  },
+  {
+   "id": "anekmalayalam",
+   "family": "Anek Malayalam",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekmalayalam/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekmalayalam/AnekMalayalam[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 668244,
+     "sha256_16": "319ccd3dc61afce2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekmalayalam/"
+  },
+  {
+   "id": "anekodia",
+   "family": "Anek Odia",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anekodia/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Odia"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anekodia/AnekOdia[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 858180,
+     "sha256_16": "673bb6e51b71af1d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anekodia/"
+  },
+  {
+   "id": "anektamil",
+   "family": "Anek Tamil",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anektamil/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anektamil/AnekTamil[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 899668,
+     "sha256_16": "4b2bb7d91a001180"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anektamil/"
+  },
+  {
+   "id": "anektelugu",
+   "family": "Anek Telugu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "anektelugu/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "anektelugu/AnekTelugu[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1806540,
+     "sha256_16": "25981968a8a3faab"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anektelugu/"
+  },
+  {
+   "id": "anton",
+   "family": "Anton",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "anton/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "anton/Anton-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 170812,
+     "sha256_16": "a4ba3a92350ebb03"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/"
+  },
+  {
+   "id": "architectsdaughter",
+   "family": "Architects Daughter",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Kimberly Geswein",
+   "licence": "OFL-1.1",
+   "licence_file": "architectsdaughter/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "architectsdaughter/ArchitectsDaughter-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 43352,
+     "sha256_16": "6159718a08898e34"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/architectsdaughter/"
+  },
+  {
+   "id": "archivoblack",
+   "family": "Archivo Black",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Omnibus-Type",
+   "licence": "OFL-1.1",
+   "licence_file": "archivoblack/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "archivoblack/ArchivoBlack-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 90988,
+     "sha256_16": "dd9a89a019b4849f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/"
+  },
+  {
+   "id": "arima",
+   "family": "Arima",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Natanael Gama, Joana Correia, Rosalie Wagner",
+   "licence": "OFL-1.1",
+   "licence_file": "arima/OFL.txt",
+   "scripts": [
+    "Greek",
+    "Latin",
+    "Malayalam",
+    "Tamil",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    700
+   ],
+   "files": [
+    {
+     "file": "arima/Arima[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 348480,
+     "sha256_16": "c6b0db0d4343e9d0"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/arima/"
+  },
+  {
+   "id": "arvo",
+   "family": "Arvo",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Anton Koovit",
+   "licence": "OFL-1.1",
+   "licence_file": "arvo/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "arvo/Arvo-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 38780,
+     "sha256_16": "f41bd41471ec2db7"
+    },
+    {
+     "file": "arvo/Arvo-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 35156,
+     "sha256_16": "a2eb63a0771b8d13"
+    },
+    {
+     "file": "arvo/Arvo-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 37652,
+     "sha256_16": "6239b2edee762db0"
+    },
+    {
+     "file": "arvo/Arvo-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 36872,
+     "sha256_16": "fc29e57f5558873e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/arvo/"
+  },
+  {
+   "id": "atkinsonhyperlegible",
+   "family": "Atkinson Hyperlegible",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Linus Boman, Theodore Petrosky",
+   "licence": "OFL-1.1",
+   "licence_file": "atkinsonhyperlegible/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "atkinsonhyperlegible/AtkinsonHyperlegible-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 54348,
+     "sha256_16": "7fb917c89019896d"
+    },
+    {
+     "file": "atkinsonhyperlegible/AtkinsonHyperlegible-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 54892,
+     "sha256_16": "021beda4d3c6edfc"
+    },
+    {
+     "file": "atkinsonhyperlegible/AtkinsonHyperlegible-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 55256,
+     "sha256_16": "5a3b0c8cc8ca5451"
+    },
+    {
+     "file": "atkinsonhyperlegible/AtkinsonHyperlegible-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 55288,
+     "sha256_16": "7a46f1b0ef2f64b6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/atkinsonhyperlegible/"
+  },
+  {
+   "id": "atma",
+   "family": "Atma",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Black Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "atma/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "atma/Atma-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 220344,
+     "sha256_16": "3ddd9e02b4b6077b"
+    },
+    {
+     "file": "atma/Atma-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 220636,
+     "sha256_16": "369d9788c926ea6f"
+    },
+    {
+     "file": "atma/Atma-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 219984,
+     "sha256_16": "15b935a57290a675"
+    },
+    {
+     "file": "atma/Atma-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 216512,
+     "sha256_16": "d55399f5bcdb78f6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/atma/"
+  },
+  {
+   "id": "bagelfatone",
+   "family": "Bagel Fat One",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Kyungwon Kim, JAMO",
+   "licence": "OFL-1.1",
+   "licence_file": "bagelfatone/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bagelfatone/BagelFatOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1585984,
+     "sha256_16": "9286944032c5a9b2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bagelfatone/"
+  },
+  {
+   "id": "baloo2",
+   "family": "Baloo 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloo2/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloo2/Baloo2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 683200,
+     "sha256_16": "d47a6852548059b1"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/"
+  },
+  {
+   "id": "baloobhai2",
+   "family": "Baloo Bhai 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloobhai2/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloobhai2/BalooBhai2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 710488,
+     "sha256_16": "b85b68f85cb82924"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloobhai2/"
+  },
+  {
+   "id": "baloobhaina2",
+   "family": "Baloo Bhaina 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloobhaina2/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Odia",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloobhaina2/BalooBhaina2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 473060,
+     "sha256_16": "d22904b733772320"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloobhaina2/"
+  },
+  {
+   "id": "baloochettan2",
+   "family": "Baloo Chettan 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloochettan2/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloochettan2/BalooChettan2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 339860,
+     "sha256_16": "8f0de4f81b40d314"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloochettan2/"
+  },
+  {
+   "id": "balooda2",
+   "family": "Baloo Da 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "balooda2/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "balooda2/BalooDa2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 451504,
+     "sha256_16": "8b62a8c4dbe659be"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/balooda2/"
+  },
+  {
+   "id": "baloopaaji2",
+   "family": "Baloo Paaji 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloopaaji2/OFL.txt",
+   "scripts": [
+    "Gurmukhi",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloopaaji2/BalooPaaji2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 243180,
+     "sha256_16": "44f70c760b100c30"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloopaaji2/"
+  },
+  {
+   "id": "balootamma2",
+   "family": "Baloo Tamma 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "balootamma2/OFL.txt",
+   "scripts": [
+    "Kannada",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "balootamma2/BalooTamma2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 475932,
+     "sha256_16": "364e7b33fafe3f94"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/balootamma2/"
+  },
+  {
+   "id": "balootammudu2",
+   "family": "Baloo Tammudu 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "balootammudu2/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "balootammudu2/BalooTammudu2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 669816,
+     "sha256_16": "4771a1c50423a07f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/balootammudu2/"
+  },
+  {
+   "id": "baloothambi2",
+   "family": "Baloo Thambi 2",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "baloothambi2/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "baloothambi2/BalooThambi2[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 307136,
+     "sha256_16": "6739a11d3557b742"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloothambi2/"
+  },
+  {
+   "id": "bangers",
+   "family": "Bangers",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "bangers/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bangers/Bangers-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 93148,
+     "sha256_16": "4160a7311de93426"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bangers/"
+  },
+  {
+   "id": "bebasneue",
+   "family": "Bebas Neue",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Ryoichi Tsunekawa",
+   "licence": "OFL-1.1",
+   "licence_file": "bebasneue/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bebasneue/BebasNeue-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 61400,
+     "sha256_16": "08e4623805102d81"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/"
+  },
+  {
+   "id": "bevan",
+   "family": "Bevan",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "bevan/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bevan/Bevan-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 118004,
+     "sha256_16": "8d16c0920330f1de"
+    },
+    {
+     "file": "bevan/Bevan-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 118940,
+     "sha256_16": "bdf6744e1a398c2b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevan/"
+  },
+  {
+   "id": "bigshouldersdisplay",
+   "family": "Big Shoulders Display",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Patric King",
+   "licence": "OFL-1.1",
+   "licence_file": "bigshouldersdisplay/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "bigshouldersdisplay/BigShouldersDisplay[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 219532,
+     "sha256_16": "60e208dc276a1c35"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bigshouldersdisplay/"
+  },
+  {
+   "id": "blackopsone",
+   "family": "Black Ops One",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "James Grieshaber, Eben Sorkin",
+   "licence": "OFL-1.1",
+   "licence_file": "blackopsone/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "blackopsone/BlackOpsOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 166532,
+     "sha256_16": "282a825b5f294377"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/blackopsone/"
+  },
+  {
+   "id": "bodonimoda",
+   "family": "Bodoni Moda",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Owen Earl",
+   "licence": "OFL-1.1",
+   "licence_file": "bodonimoda/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    900
+   ],
+   "files": [
+    {
+     "file": "bodonimoda/BodoniModa[opsz,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 162104,
+     "sha256_16": "550f5e34ee0a828d"
+    },
+    {
+     "file": "bodonimoda/BodoniModa-Italic[opsz,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 176300,
+     "sha256_16": "dfff1619f8f6871c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/"
+  },
+  {
+   "id": "bricolagegrotesque",
+   "family": "Bricolage Grotesque",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Mathieu Triay",
+   "licence": "OFL-1.1",
+   "licence_file": "bricolagegrotesque/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    800
+   ],
+   "files": [
+    {
+     "file": "bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 408496,
+     "sha256_16": "413e7357809ddd12"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/"
+  },
+  {
+   "id": "bungee",
+   "family": "Bungee",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "David Jonathan Ross",
+   "licence": "OFL-1.1",
+   "licence_file": "bungee/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bungee/Bungee-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 118996,
+     "sha256_16": "c4f5361ce120af3e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bungee/"
+  },
+  {
+   "id": "bungeeinline",
+   "family": "Bungee Inline",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "David Jonathan Ross",
+   "licence": "OFL-1.1",
+   "licence_file": "bungeeinline/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "bungeeinline/BungeeInline-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 152376,
+     "sha256_16": "5a07361627376971"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bungeeinline/"
+  },
+  {
+   "id": "catamaran",
+   "family": "Catamaran",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Pria Ravichandran",
+   "licence": "OFL-1.1",
+   "licence_file": "catamaran/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "catamaran/Catamaran[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 184276,
+     "sha256_16": "f6ee331c381f4414"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/catamaran/"
+  },
+  {
+   "id": "caveat",
+   "family": "Caveat",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Impallari Type",
+   "licence": "OFL-1.1",
+   "licence_file": "caveat/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "caveat/Caveat[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 403648,
+     "sha256_16": "0bdb6b660482d315"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/"
+  },
+  {
+   "id": "caveatbrush",
+   "family": "Caveat Brush",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Impallari Type",
+   "licence": "OFL-1.1",
+   "licence_file": "caveatbrush/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "caveatbrush/CaveatBrush-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 295568,
+     "sha256_16": "e565bd7bffd895ca"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveatbrush/"
+  },
+  {
+   "id": "chewy",
+   "family": "Chewy",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Sideshow",
+   "licence": "Apache-2.0",
+   "licence_file": "chewy/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "chewy/Chewy-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 41248,
+     "sha256_16": "7cf75ea288f82fd2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/chewy/"
+  },
+  {
+   "id": "chilanka",
+   "family": "Chilanka",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "handwriting",
+   "designer": "SMC, Santhosh Thottingal",
+   "licence": "OFL-1.1",
+   "licence_file": "chilanka/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "chilanka/Chilanka-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 352832,
+     "sha256_16": "c6ce47d1a8d38731"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/chilanka/"
+  },
+  {
+   "id": "cinzel",
+   "family": "Cinzel",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Natanael Gama",
+   "licence": "OFL-1.1",
+   "licence_file": "cinzel/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    900
+   ],
+   "files": [
+    {
+     "file": "cinzel/Cinzel[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 125468,
+     "sha256_16": "f4d83d34d1f6c741"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/"
+  },
+  {
+   "id": "cinzeldecorative",
+   "family": "Cinzel Decorative",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Natanael Gama",
+   "licence": "OFL-1.1",
+   "licence_file": "cinzeldecorative/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700,
+    900
+   ],
+   "files": [
+    {
+     "file": "cinzeldecorative/CinzelDecorative-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 60408,
+     "sha256_16": "5b862be329103ad2"
+    },
+    {
+     "file": "cinzeldecorative/CinzelDecorative-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 62300,
+     "sha256_16": "e854e68a388aa50d"
+    },
+    {
+     "file": "cinzeldecorative/CinzelDecorative-Black.ttf",
+     "weight": 900,
+     "style": "normal",
+     "bytes": 62692,
+     "sha256_16": "a6c1eb3e228f639a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzeldecorative/"
+  },
+  {
+   "id": "cormorantgaramond",
+   "family": "Cormorant Garamond",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Christian Thalmann",
+   "licence": "OFL-1.1",
+   "licence_file": "cormorantgaramond/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "cormorantgaramond/CormorantGaramond[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1195560,
+     "sha256_16": "b20b7d9626dd956b"
+    },
+    {
+     "file": "cormorantgaramond/CormorantGaramond-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 715644,
+     "sha256_16": "0f48ea6abb208453"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/"
+  },
+  {
+   "id": "crimsonpro",
+   "family": "Crimson Pro",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Jacques Le Bailly",
+   "licence": "OFL-1.1",
+   "licence_file": "crimsonpro/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    900
+   ],
+   "files": [
+    {
+     "file": "crimsonpro/CrimsonPro[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 246324,
+     "sha256_16": "16aa9fb7300a9363"
+    },
+    {
+     "file": "crimsonpro/CrimsonPro-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 253176,
+     "sha256_16": "a74dc11dcf2fbb14"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsonpro/"
+  },
+  {
+   "id": "dancingscript",
+   "family": "Dancing Script",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Impallari Type",
+   "licence": "OFL-1.1",
+   "licence_file": "dancingscript/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "dancingscript/DancingScript[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 133636,
+     "sha256_16": "21808625578fe8d8"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dancingscript/"
+  },
+  {
+   "id": "delagothicone",
+   "family": "Dela Gothic One",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "artakana",
+   "licence": "OFL-1.1",
+   "licence_file": "delagothicone/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "delagothicone/DelaGothicOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 2508848,
+     "sha256_16": "4ff87a0965f1b050"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/"
+  },
+  {
+   "id": "delicioushandrawn",
+   "family": "Delicious Handrawn",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Agung Rohmat",
+   "licence": "OFL-1.1",
+   "licence_file": "delicioushandrawn/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "delicioushandrawn/DeliciousHandrawn-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 74692,
+     "sha256_16": "5b78da9362d2018c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/delicioushandrawn/"
+  },
+  {
+   "id": "diplomata",
+   "family": "Diplomata",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Eduardo Tunni",
+   "licence": "OFL-1.1",
+   "licence_file": "diplomata/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "diplomata/Diplomata-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 89556,
+     "sha256_16": "0197d3dd0c7e8daf"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/diplomata/"
+  },
+  {
+   "id": "dmsans",
+   "family": "DM Sans",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Colophon Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "dmsans/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    1000
+   ],
+   "files": [
+    {
+     "file": "dmsans/DMSans[opsz,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 240164,
+     "sha256_16": "8cd08d97e89c24d0"
+    },
+    {
+     "file": "dmsans/DMSans-Italic[opsz,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 285040,
+     "sha256_16": "22259c0cc8237221"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/"
+  },
+  {
+   "id": "dmserifdisplay",
+   "family": "DM Serif Display",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Colophon Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "dmserifdisplay/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "dmserifdisplay/DMSerifDisplay-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 76580,
+     "sha256_16": "8cc3643535edf039"
+    },
+    {
+     "file": "dmserifdisplay/DMSerifDisplay-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 71208,
+     "sha256_16": "df74c0ac387baeae"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmserifdisplay/"
+  },
+  {
+   "id": "ebgaramond",
+   "family": "EB Garamond",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Georg Duffner, Octavio Pardo",
+   "licence": "OFL-1.1",
+   "licence_file": "ebgaramond/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "ebgaramond/EBGaramond[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 851176,
+     "sha256_16": "ef9512f92f6d579e"
+    },
+    {
+     "file": "ebgaramond/EBGaramond-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 754468,
+     "sha256_16": "bba2c4499c93c961"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/"
+  },
+  {
+   "id": "fascinate",
+   "family": "Fascinate",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "fascinate/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "fascinate/Fascinate-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 51900,
+     "sha256_16": "2f3d4e1d3b1f58ba"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/fascinate/"
+  },
+  {
+   "id": "federo",
+   "family": "Federo",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "sans_serif",
+   "designer": "Cyreal",
+   "licence": "OFL-1.1",
+   "licence_file": "federo/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "federo/Federo-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 145056,
+     "sha256_16": "5284628c38309ec5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/federo/"
+  },
+  {
+   "id": "figtree",
+   "family": "Figtree",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Erik Kennedy",
+   "licence": "OFL-1.1",
+   "licence_file": "figtree/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    900
+   ],
+   "files": [
+    {
+     "file": "figtree/Figtree[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 62712,
+     "sha256_16": "26ad3db9b31ff7dd"
+    },
+    {
+     "file": "figtree/Figtree-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 62632,
+     "sha256_16": "94dec1f18b9275d6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/figtree/"
+  },
+  {
+   "id": "firacode",
+   "family": "Fira Code",
+   "group": "Mono / tech",
+   "category": "monospace",
+   "designer": "The Mozilla Foundation, Telefonica S.A., Nikita Prokopov",
+   "licence": "OFL-1.1",
+   "licence_file": "firacode/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "firacode/FiraCode[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 260364,
+     "sha256_16": "9335b082b3c7850d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/firacode/"
+  },
+  {
+   "id": "forum",
+   "family": "Forum",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Denis Masharov",
+   "licence": "OFL-1.1",
+   "licence_file": "forum/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "forum/Forum-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 303316,
+     "sha256_16": "5c9fbe9c4ce76d02"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/forum/"
+  },
+  {
+   "id": "fraunces",
+   "family": "Fraunces",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Undercase Type, Phaedra Charles, Flavia Zimbardi",
+   "licence": "OFL-1.1",
+   "licence_file": "fraunces/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 360440,
+     "sha256_16": "177ff6c0f14e5550"
+    },
+    {
+     "file": "fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 414904,
+     "sha256_16": "b24448c43702fac4"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/"
+  },
+  {
+   "id": "fredoka",
+   "family": "Fredoka",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Milena Brandão, Hafontia",
+   "licence": "OFL-1.1",
+   "licence_file": "fredoka/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "fredoka/Fredoka[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 159184,
+     "sha256_16": "2ba02e68b152868a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/"
+  },
+  {
+   "id": "galada",
+   "family": "Galada",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Black Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "galada/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "galada/Galada-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 187776,
+     "sha256_16": "acc22b41ee470dc5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/galada/"
+  },
+  {
+   "id": "gayathri",
+   "family": "Gayathri",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "SMC, Binoy Dominic",
+   "licence": "OFL-1.1",
+   "licence_file": "gayathri/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "gayathri/Gayathri-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 162884,
+     "sha256_16": "c4fab5d994518247"
+    },
+    {
+     "file": "gayathri/Gayathri-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 163828,
+     "sha256_16": "ad62d4ab2990d5bb"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gayathri/"
+  },
+  {
+   "id": "geist",
+   "family": "Geist",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana",
+   "licence": "OFL-1.1",
+   "licence_file": "geist/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "geist/Geist[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 169056,
+     "sha256_16": "73894e0448cae90a"
+    },
+    {
+     "file": "geist/Geist-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 174584,
+     "sha256_16": "a464348abe41a639"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/"
+  },
+  {
+   "id": "gidugu",
+   "family": "Gidugu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "gidugu/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gidugu/Gidugu-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 460988,
+     "sha256_16": "1d10013a9e298e9f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gidugu/"
+  },
+  {
+   "id": "gloock",
+   "family": "Gloock",
+   "group": "Editorial / serif",
+   "category": "display",
+   "designer": "Duarte Pinto",
+   "licence": "OFL-1.1",
+   "licence_file": "gloock/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gloock/Gloock-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 98096,
+     "sha256_16": "c3a67e0212f7da01"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gloock/"
+  },
+  {
+   "id": "gloriahallelujah",
+   "family": "Gloria Hallelujah",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Kimberly Geswein",
+   "licence": "OFL-1.1",
+   "licence_file": "gloriahallelujah/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gloriahallelujah/GloriaHallelujah.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 59812,
+     "sha256_16": "eb59f2762ce8785a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gloriahallelujah/"
+  },
+  {
+   "id": "gochihand",
+   "family": "Gochi Hand",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "HT Fonts",
+   "licence": "OFL-1.1",
+   "licence_file": "gochihand/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gochihand/GochiHand-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 37352,
+     "sha256_16": "c46b029ab4846b29"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gochihand/"
+  },
+  {
+   "id": "gotu",
+   "family": "Gotu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "gotu/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gotu/Gotu-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 697792,
+     "sha256_16": "766fbfb19d8a0c38"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gotu/"
+  },
+  {
+   "id": "greatvibes",
+   "family": "Great Vibes",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Robert Leuschke",
+   "licence": "OFL-1.1",
+   "licence_file": "greatvibes/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "greatvibes/GreatVibes-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 457588,
+     "sha256_16": "8d509802186f1b51"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/greatvibes/"
+  },
+  {
+   "id": "gulzar",
+   "family": "Gulzar",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Borna Izadpanah, Fiona Ross, Alice Savoie, Simon Cozens",
+   "licence": "OFL-1.1",
+   "licence_file": "gulzar/OFL.txt",
+   "scripts": [
+    "Arabic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gulzar/Gulzar-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 963496,
+     "sha256_16": "246337973ac64e8b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gulzar/"
+  },
+  {
+   "id": "gurajada",
+   "family": "Gurajada",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "gurajada/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "gurajada/Gurajada-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 442756,
+     "sha256_16": "353c1289a6f4ba74"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gurajada/"
+  },
+  {
+   "id": "hind",
+   "family": "Hind",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "hind/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "hind/Hind-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 299532,
+     "sha256_16": "01de158022f53077"
+    },
+    {
+     "file": "hind/Hind-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 277300,
+     "sha256_16": "70f9c1158390d0c9"
+    },
+    {
+     "file": "hind/Hind-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 281940,
+     "sha256_16": "1742a1b0aba97b49"
+    },
+    {
+     "file": "hind/Hind-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 286604,
+     "sha256_16": "330c54396bc27628"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/hind/"
+  },
+  {
+   "id": "hindguntur",
+   "family": "Hind Guntur",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "hindguntur/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "hindguntur/HindGuntur-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 322564,
+     "sha256_16": "2f9b4d31507c92fe"
+    },
+    {
+     "file": "hindguntur/HindGuntur-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 321408,
+     "sha256_16": "370d2838cc51cbf0"
+    },
+    {
+     "file": "hindguntur/HindGuntur-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 326228,
+     "sha256_16": "c143afa804c637d0"
+    },
+    {
+     "file": "hindguntur/HindGuntur-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 340816,
+     "sha256_16": "e3e88e87a47094b3"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/hindguntur/"
+  },
+  {
+   "id": "hindmadurai",
+   "family": "Hind Madurai",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "hindmadurai/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "hindmadurai/HindMadurai-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 136868,
+     "sha256_16": "8bd56d6002d4fe4f"
+    },
+    {
+     "file": "hindmadurai/HindMadurai-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 137784,
+     "sha256_16": "522aae6dea7fb9a9"
+    },
+    {
+     "file": "hindmadurai/HindMadurai-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 139348,
+     "sha256_16": "fce32cd155130741"
+    },
+    {
+     "file": "hindmadurai/HindMadurai-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 142576,
+     "sha256_16": "842086c4312100a0"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/hindmadurai/"
+  },
+  {
+   "id": "hindsiliguri",
+   "family": "Hind Siliguri",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "hindsiliguri/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "hindsiliguri/HindSiliguri-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 250052,
+     "sha256_16": "45071a7da902a748"
+    },
+    {
+     "file": "hindsiliguri/HindSiliguri-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 266516,
+     "sha256_16": "f2759c530d647720"
+    },
+    {
+     "file": "hindsiliguri/HindSiliguri-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 272740,
+     "sha256_16": "92a9a68240883467"
+    },
+    {
+     "file": "hindsiliguri/HindSiliguri-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 287660,
+     "sha256_16": "d135765781d1a4ae"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/hindsiliguri/"
+  },
+  {
+   "id": "hindvadodara",
+   "family": "Hind Vadodara",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "hindvadodara/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "hindvadodara/HindVadodara-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 243376,
+     "sha256_16": "064d35104e20e550"
+    },
+    {
+     "file": "hindvadodara/HindVadodara-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 241792,
+     "sha256_16": "56da99a97ead900a"
+    },
+    {
+     "file": "hindvadodara/HindVadodara-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 252704,
+     "sha256_16": "f7c4250f6721f57e"
+    },
+    {
+     "file": "hindvadodara/HindVadodara-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 251948,
+     "sha256_16": "756fbdd4d4cbed46"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/hindvadodara/"
+  },
+  {
+   "id": "holtwoodonesc",
+   "family": "Holtwood One SC",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "holtwoodonesc/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "holtwoodonesc/HoltwoodOneSC-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 58448,
+     "sha256_16": "17c8ed01cc455755"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/holtwoodonesc/"
+  },
+  {
+   "id": "homemadeapple",
+   "family": "Homemade Apple",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Font Diner",
+   "licence": "Apache-2.0",
+   "licence_file": "homemadeapple/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "homemadeapple/HomemadeApple-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 110004,
+     "sha256_16": "dd1baaca3cde1b1f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/homemadeapple/"
+  },
+  {
+   "id": "ibmplexmono",
+   "family": "IBM Plex Mono",
+   "group": "Mono / tech",
+   "category": "monospace",
+   "designer": "Mike Abbink, Bold Monday",
+   "licence": "OFL-1.1",
+   "licence_file": "ibmplexmono/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "ibmplexmono/IBMPlexMono-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 135580,
+     "sha256_16": "6a3412f058c7d8df"
+    },
+    {
+     "file": "ibmplexmono/IBMPlexMono-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 143920,
+     "sha256_16": "3362fc791b065219"
+    },
+    {
+     "file": "ibmplexmono/IBMPlexMono-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 136704,
+     "sha256_16": "a9b4c49bb299e05b"
+    },
+    {
+     "file": "ibmplexmono/IBMPlexMono-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 140216,
+     "sha256_16": "d3c38e55c78f5b0f"
+    },
+    {
+     "file": "ibmplexmono/IBMPlexMono-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 137784,
+     "sha256_16": "ac27abd6450a64dd"
+    },
+    {
+     "file": "ibmplexmono/IBMPlexMono-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 144512,
+     "sha256_16": "af4e05a761e98c1a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/"
+  },
+  {
+   "id": "imfellenglish",
+   "family": "IM Fell English",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Igino Marini",
+   "licence": "OFL-1.1",
+   "licence_file": "imfellenglish/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "imfellenglish/IMFeENrm28P.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 194992,
+     "sha256_16": "fe9705bbde51af80"
+    },
+    {
+     "file": "imfellenglish/IMFeENit28P.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 202368,
+     "sha256_16": "47cd75dce54b1f2e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/imfellenglish/"
+  },
+  {
+   "id": "indieflower",
+   "family": "Indie Flower",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Kimberly Geswein",
+   "licence": "OFL-1.1",
+   "licence_file": "indieflower/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "indieflower/IndieFlower-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 108196,
+     "sha256_16": "ccc94b22b156e9c5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/indieflower/"
+  },
+  {
+   "id": "instrumentserif",
+   "family": "Instrument Serif",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Rodrigo Fuenzalida, Jordan Egstad",
+   "licence": "OFL-1.1",
+   "licence_file": "instrumentserif/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "instrumentserif/InstrumentSerif-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 70012,
+     "sha256_16": "498efd461f6ddfcb"
+    },
+    {
+     "file": "instrumentserif/InstrumentSerif-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 71592,
+     "sha256_16": "08939b8bdf534afe"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/"
+  },
+  {
+   "id": "inter",
+   "family": "Inter",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Rasmus Andersson",
+   "licence": "OFL-1.1",
+   "licence_file": "inter/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "inter/Inter[opsz,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 876576,
+     "sha256_16": "29160a80ff49ddca"
+    },
+    {
+     "file": "inter/Inter-Italic[opsz,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 906596,
+     "sha256_16": "acd98e64795781b2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/"
+  },
+  {
+   "id": "jetbrainsmono",
+   "family": "JetBrains Mono",
+   "group": "Mono / tech",
+   "category": "monospace",
+   "designer": "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
+   "licence": "OFL-1.1",
+   "licence_file": "jetbrainsmono/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "jetbrainsmono/JetBrainsMono[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 187208,
+     "sha256_16": "48715a42ec242c21"
+    },
+    {
+     "file": "jetbrainsmono/JetBrainsMono-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 191556,
+     "sha256_16": "85ae2a5cd3f56baf"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/"
+  },
+  {
+   "id": "josefinslab",
+   "family": "Josefin Slab",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Santiago Orozco",
+   "licence": "OFL-1.1",
+   "licence_file": "josefinslab/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    700
+   ],
+   "files": [
+    {
+     "file": "josefinslab/JosefinSlab[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 48792,
+     "sha256_16": "52f8addf239848d1"
+    },
+    {
+     "file": "josefinslab/JosefinSlab-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 51020,
+     "sha256_16": "2629d8e5c81bf652"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/josefinslab/"
+  },
+  {
+   "id": "kalam",
+   "family": "Kalam",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "handwriting",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "kalam/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "kalam/Kalam-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 427360,
+     "sha256_16": "57cecb63d4608019"
+    },
+    {
+     "file": "kalam/Kalam-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 460896,
+     "sha256_16": "2f6576601db015d4"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/"
+  },
+  {
+   "id": "kaushanscript",
+   "family": "Kaushan Script",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Impallari Type",
+   "licence": "OFL-1.1",
+   "licence_file": "kaushanscript/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "kaushanscript/KaushanScript-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 210672,
+     "sha256_16": "6d8d379d9bba9817"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kaushanscript/"
+  },
+  {
+   "id": "kavivanar",
+   "family": "Kavivanar",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "handwriting",
+   "designer": "Tharique Azeez",
+   "licence": "OFL-1.1",
+   "licence_file": "kavivanar/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "kavivanar/Kavivanar-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 66324,
+     "sha256_16": "ab373a218ee8464f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/kavivanar/"
+  },
+  {
+   "id": "khand",
+   "family": "Khand",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "khand/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "khand/Khand-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 316808,
+     "sha256_16": "fb2b604a80f9fd6e"
+    },
+    {
+     "file": "khand/Khand-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 329932,
+     "sha256_16": "40405d6ac45cec61"
+    },
+    {
+     "file": "khand/Khand-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 348692,
+     "sha256_16": "918cb97509c99fe0"
+    },
+    {
+     "file": "khand/Khand-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 358664,
+     "sha256_16": "1e166cadaf044765"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/khand/"
+  },
+  {
+   "id": "laila",
+   "family": "Laila",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "laila/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "laila/Laila-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 348824,
+     "sha256_16": "f2a4a3f9ac8d8d5e"
+    },
+    {
+     "file": "laila/Laila-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 341440,
+     "sha256_16": "ceab0829c5281aa7"
+    },
+    {
+     "file": "laila/Laila-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 352360,
+     "sha256_16": "df916fbc664bbf3e"
+    },
+    {
+     "file": "laila/Laila-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 369496,
+     "sha256_16": "3b50aae09041e094"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/laila/"
+  },
+  {
+   "id": "lateef",
+   "family": "Lateef",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "SIL International",
+   "licence": "OFL-1.1",
+   "licence_file": "lateef/OFL.txt",
+   "scripts": [
+    "Arabic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "files": [
+    {
+     "file": "lateef/Lateef-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 241092,
+     "sha256_16": "fcbd9e0227a4d723"
+    },
+    {
+     "file": "lateef/Lateef-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 242052,
+     "sha256_16": "b08e71723c6bdcc7"
+    },
+    {
+     "file": "lateef/Lateef-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 242260,
+     "sha256_16": "ac0ba34269c19062"
+    },
+    {
+     "file": "lateef/Lateef-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 243260,
+     "sha256_16": "eee405eeb4e81491"
+    },
+    {
+     "file": "lateef/Lateef-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 244116,
+     "sha256_16": "ee6406b63af32993"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lateef/"
+  },
+  {
+   "id": "lexend",
+   "family": "Lexend",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion",
+   "licence": "OFL-1.1",
+   "licence_file": "lexend/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "lexend/Lexend[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 175756,
+     "sha256_16": "3add53e641fbc81d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lexend/"
+  },
+  {
+   "id": "librebodoni",
+   "family": "Libre Bodoni",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Pablo Impallari, Rodrigo Fuenzalida",
+   "licence": "OFL-1.1",
+   "licence_file": "librebodoni/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "librebodoni/LibreBodoni[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 112160,
+     "sha256_16": "0d543665bd869819"
+    },
+    {
+     "file": "librebodoni/LibreBodoni-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 112608,
+     "sha256_16": "6a9b0c88764dcf6c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/librebodoni/"
+  },
+  {
+   "id": "librecaslontext",
+   "family": "Libre Caslon Text",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Pablo Impallari",
+   "licence": "OFL-1.1",
+   "licence_file": "librecaslontext/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "librecaslontext/LibreCaslonText[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 126876,
+     "sha256_16": "c11809dbfd544588"
+    },
+    {
+     "file": "librecaslontext/LibreCaslonText-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 176200,
+     "sha256_16": "60ca1a3aade61c8c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/librecaslontext/"
+  },
+  {
+   "id": "lilitaone",
+   "family": "Lilita One",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Juan Montoreano",
+   "licence": "OFL-1.1",
+   "licence_file": "lilitaone/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "lilitaone/LilitaOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 28092,
+     "sha256_16": "f5b641c45c69d772"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lilitaone/"
+  },
+  {
+   "id": "limelight",
+   "family": "Limelight",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Nicole Fally, Sorkin Type",
+   "licence": "OFL-1.1",
+   "licence_file": "limelight/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "limelight/Limelight-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 132292,
+     "sha256_16": "f5bf8a9159adfc5b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/limelight/"
+  },
+  {
+   "id": "lora",
+   "family": "Lora",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Cyreal",
+   "licence": "OFL-1.1",
+   "licence_file": "lora/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "lora/Lora[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 212196,
+     "sha256_16": "822a6621ccbe8d97"
+    },
+    {
+     "file": "lora/Lora-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 221232,
+     "sha256_16": "22d8d8854b53807a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/"
+  },
+  {
+   "id": "luckiestguy",
+   "family": "Luckiest Guy",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Astigmatic",
+   "licence": "Apache-2.0",
+   "licence_file": "luckiestguy/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "luckiestguy/LuckiestGuy-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 73320,
+     "sha256_16": "cfbdd68a039f92df"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/luckiestguy/"
+  },
+  {
+   "id": "macondo",
+   "family": "Macondo",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "John Vargas Beltrán",
+   "licence": "OFL-1.1",
+   "licence_file": "macondo/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "macondo/Macondo-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 48776,
+     "sha256_16": "1910fe29b6058879"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/macondo/"
+  },
+  {
+   "id": "mallanna",
+   "family": "Mallanna",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "mallanna/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "mallanna/Mallanna-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 722912,
+     "sha256_16": "73e5769253565b28"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mallanna/"
+  },
+  {
+   "id": "mandali",
+   "family": "Mandali",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "mandali/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "mandali/Mandali-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 619212,
+     "sha256_16": "8ba4663d114aff63"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mandali/"
+  },
+  {
+   "id": "manjari",
+   "family": "Manjari",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Santhosh Thottingal",
+   "licence": "OFL-1.1",
+   "licence_file": "manjari/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "manjari/Manjari-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 151056,
+     "sha256_16": "16460924696bfea2"
+    },
+    {
+     "file": "manjari/Manjari-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 151864,
+     "sha256_16": "f19fef695b28e544"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manjari/"
+  },
+  {
+   "id": "manrope",
+   "family": "Manrope",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Mikhail Sharanda",
+   "licence": "OFL-1.1",
+   "licence_file": "manrope/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    800
+   ],
+   "files": [
+    {
+     "file": "manrope/Manrope[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 164700,
+     "sha256_16": "3ae11c49db0455a3"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/"
+  },
+  {
+   "id": "marcellus",
+   "family": "Marcellus",
+   "group": "Retro / ancient / old-world",
+   "category": "serif",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "marcellus/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "marcellus/Marcellus-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 46004,
+     "sha256_16": "1cf0cd10b17d35e8"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/marcellus/"
+  },
+  {
+   "id": "marcellussc",
+   "family": "Marcellus SC",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "marcellussc/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "marcellussc/MarcellusSC-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 47888,
+     "sha256_16": "03044ab65228b055"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/marcellussc/"
+  },
+  {
+   "id": "marckscript",
+   "family": "Marck Script",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Denis Masharov",
+   "licence": "OFL-1.1",
+   "licence_file": "marckscript/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "marckscript/MarckScript-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 83664,
+     "sha256_16": "504de8cc6f919163"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/marckscript/"
+  },
+  {
+   "id": "martel",
+   "family": "Martel",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Dan Reynolds",
+   "licence": "OFL-1.1",
+   "licence_file": "martel/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    600,
+    700,
+    800,
+    900
+   ],
+   "files": [
+    {
+     "file": "martel/Martel-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 170196,
+     "sha256_16": "b733e56144115d5d"
+    },
+    {
+     "file": "martel/Martel-DemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 170100,
+     "sha256_16": "6be979323225cd9d"
+    },
+    {
+     "file": "martel/Martel-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 170240,
+     "sha256_16": "072b7259061a9912"
+    },
+    {
+     "file": "martel/Martel-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 170900,
+     "sha256_16": "5bc47c0d423242f1"
+    },
+    {
+     "file": "martel/Martel-Heavy.ttf",
+     "weight": 900,
+     "style": "normal",
+     "bytes": 164364,
+     "sha256_16": "6122fc615d2ea31a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/martel/"
+  },
+  {
+   "id": "meerainimai",
+   "family": "Meera Inimai",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "SMC",
+   "licence": "OFL-1.1",
+   "licence_file": "meerainimai/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "meerainimai/MeeraInimai-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 72260,
+     "sha256_16": "3dffa9501ac790b5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/meerainimai/"
+  },
+  {
+   "id": "mina",
+   "family": "Mina",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Suman Bhandary, Natanael Gama, Mooniak",
+   "licence": "OFL-1.1",
+   "licence_file": "mina/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "mina/Mina-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 151240,
+     "sha256_16": "1ca8f5fb637e21fd"
+    },
+    {
+     "file": "mina/Mina-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 152604,
+     "sha256_16": "eb125869e00d5e2f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mina/"
+  },
+  {
+   "id": "mogra",
+   "family": "Mogra",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Lipi Raval",
+   "licence": "OFL-1.1",
+   "licence_file": "mogra/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "mogra/Mogra-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 323028,
+     "sha256_16": "1d7133f5926cf5e7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mogra/"
+  },
+  {
+   "id": "monoton",
+   "family": "Monoton",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "monoton/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "monoton/Monoton-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 51604,
+     "sha256_16": "951c4cea65ffede7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/monoton/"
+  },
+  {
+   "id": "montserrat",
+   "family": "Montserrat",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+   "licence": "OFL-1.1",
+   "licence_file": "montserrat/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "montserrat/Montserrat[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 744936,
+     "sha256_16": "0f7b311b2f3279e4"
+    },
+    {
+     "file": "montserrat/Montserrat-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 762376,
+     "sha256_16": "51607f316bc020e5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/"
+  },
+  {
+   "id": "mukta",
+   "family": "Mukta",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "mukta/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "files": [
+    {
+     "file": "mukta/Mukta-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 432248,
+     "sha256_16": "2958e4af564507df"
+    },
+    {
+     "file": "mukta/Mukta-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 419736,
+     "sha256_16": "4db18bd8f1958260"
+    },
+    {
+     "file": "mukta/Mukta-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 411160,
+     "sha256_16": "f437fb098f8f29ac"
+    },
+    {
+     "file": "mukta/Mukta-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 418416,
+     "sha256_16": "7d22891cd57507b0"
+    },
+    {
+     "file": "mukta/Mukta-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 423168,
+     "sha256_16": "328eeebffe06fac6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/"
+  },
+  {
+   "id": "muktamalar",
+   "family": "Mukta Malar",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "muktamalar/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "files": [
+    {
+     "file": "muktamalar/MuktaMalar-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 243008,
+     "sha256_16": "51904041260855ef"
+    },
+    {
+     "file": "muktamalar/MuktaMalar-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 241356,
+     "sha256_16": "24a63c81bf17a90a"
+    },
+    {
+     "file": "muktamalar/MuktaMalar-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 241480,
+     "sha256_16": "da06e2bef0ed1298"
+    },
+    {
+     "file": "muktamalar/MuktaMalar-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 253112,
+     "sha256_16": "d9b89b888d5e8c2e"
+    },
+    {
+     "file": "muktamalar/MuktaMalar-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 261092,
+     "sha256_16": "111b0e1ec07834b6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/muktamalar/"
+  },
+  {
+   "id": "muktavaani",
+   "family": "Mukta Vaani",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Ek Type",
+   "licence": "OFL-1.1",
+   "licence_file": "muktavaani/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "files": [
+    {
+     "file": "muktavaani/MuktaVaani-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 459720,
+     "sha256_16": "296f0086902c79f4"
+    },
+    {
+     "file": "muktavaani/MuktaVaani-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 475004,
+     "sha256_16": "5b19b8efcb0a042e"
+    },
+    {
+     "file": "muktavaani/MuktaVaani-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 476440,
+     "sha256_16": "7e86b220ccee0104"
+    },
+    {
+     "file": "muktavaani/MuktaVaani-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 484412,
+     "sha256_16": "e11f330d219010c1"
+    },
+    {
+     "file": "muktavaani/MuktaVaani-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 474540,
+     "sha256_16": "427f6ca0b008914d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/muktavaani/"
+  },
+  {
+   "id": "mynerve",
+   "family": "Mynerve",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Carolina Short",
+   "licence": "OFL-1.1",
+   "licence_file": "mynerve/OFL.txt",
+   "scripts": [
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "mynerve/Mynerve-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 279224,
+     "sha256_16": "1844706b0020e74f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mynerve/"
+  },
+  {
+   "id": "notonaskharabic",
+   "family": "Noto Naskh Arabic",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notonaskharabic/OFL.txt",
+   "scripts": [
+    "Arabic",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "notonaskharabic/NotoNaskhArabic[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 307592,
+     "sha256_16": "67b5a525a661b607"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/"
+  },
+  {
+   "id": "notonastaliqurdu",
+   "family": "Noto Nastaliq Urdu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notonastaliqurdu/OFL.txt",
+   "scripts": [
+    "Arabic",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "notonastaliqurdu/NotoNastaliqUrdu[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 690304,
+     "sha256_16": "98a4787f34eb6fde"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonastaliqurdu/"
+  },
+  {
+   "id": "notosans",
+   "family": "Noto Sans",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosans/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Devanagari",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosans/NotoSans[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 2049096,
+     "sha256_16": "bfb7bb691513f12e"
+    },
+    {
+     "file": "notosans/NotoSans-Italic[wdth,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 2322640,
+     "sha256_16": "58e6e0ebd1931b29"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosans/"
+  },
+  {
+   "id": "notosansarabic",
+   "family": "Noto Sans Arabic",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansarabic/OFL.txt",
+   "scripts": [
+    "Arabic",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansarabic/NotoSansArabic[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 844676,
+     "sha256_16": "63111b5b2e074dd4"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/"
+  },
+  {
+   "id": "notosansbengali",
+   "family": "Noto Sans Bengali",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansbengali/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansbengali/NotoSansBengali[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 463668,
+     "sha256_16": "dcd42978094e584a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/"
+  },
+  {
+   "id": "notosansdevanagari",
+   "family": "Noto Sans Devanagari",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansdevanagari/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansdevanagari/NotoSansDevanagari[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 641944,
+     "sha256_16": "14ec4af41f274822"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansdevanagari/"
+  },
+  {
+   "id": "notosansegyptianhieroglyphs",
+   "family": "Noto Sans Egyptian Hieroglyphs",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansegyptianhieroglyphs/OFL.txt",
+   "scripts": [
+    "Egyptian",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "notosansegyptianhieroglyphs/NotoSansEgyptianHieroglyphs-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1004836,
+     "sha256_16": "b792accc6207ca9c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansegyptianhieroglyphs/"
+  },
+  {
+   "id": "notosansgujarati",
+   "family": "Noto Sans Gujarati",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansgujarati/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansgujarati/NotoSansGujarati[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 672904,
+     "sha256_16": "9901d8552f1dd5d2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgujarati/"
+  },
+  {
+   "id": "notosansgurmukhi",
+   "family": "Noto Sans Gurmukhi",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansgurmukhi/OFL.txt",
+   "scripts": [
+    "Gurmukhi",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansgurmukhi/NotoSansGurmukhi[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 268608,
+     "sha256_16": "1e6f728fa620e566"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansgurmukhi/"
+  },
+  {
+   "id": "notosanskannada",
+   "family": "Noto Sans Kannada",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosanskannada/OFL.txt",
+   "scripts": [
+    "Kannada",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosanskannada/NotoSansKannada[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 641372,
+     "sha256_16": "cca4f3b3a8cb12fb"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanskannada/"
+  },
+  {
+   "id": "notosansmalayalam",
+   "family": "Noto Sans Malayalam",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansmalayalam/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Malayalam"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansmalayalam/NotoSansMalayalam[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 504204,
+     "sha256_16": "312e0e7c3cc15fa0"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmalayalam/"
+  },
+  {
+   "id": "notosansoriya",
+   "family": "Noto Sans Oriya",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosansoriya/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Odia"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosansoriya/NotoSansOriya[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 613116,
+     "sha256_16": "910342275d619081"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansoriya/"
+  },
+  {
+   "id": "notosanstamil",
+   "family": "Noto Sans Tamil",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosanstamil/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosanstamil/NotoSansTamil[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 340668,
+     "sha256_16": "aa3a9b321f4b0bb2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/"
+  },
+  {
+   "id": "notosanstelugu",
+   "family": "Noto Sans Telugu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notosanstelugu/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notosanstelugu/NotoSansTelugu[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 888808,
+     "sha256_16": "e618af7bf999df19"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstelugu/"
+  },
+  {
+   "id": "notoserifbengali",
+   "family": "Noto Serif Bengali",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notoserifbengali/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notoserifbengali/NotoSerifBengali[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 981812,
+     "sha256_16": "083180a7b47cf3b1"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifbengali/"
+  },
+  {
+   "id": "notoserifdevanagari",
+   "family": "Noto Serif Devanagari",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notoserifdevanagari/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notoserifdevanagari/NotoSerifDevanagari[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 757692,
+     "sha256_16": "1191e07bfeb062d8"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifdevanagari/"
+  },
+  {
+   "id": "notoseriftamil",
+   "family": "Noto Serif Tamil",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Google",
+   "licence": "OFL-1.1",
+   "licence_file": "notoseriftamil/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "notoseriftamil/NotoSerifTamil[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 420124,
+     "sha256_16": "4b10fe56ee22907a"
+    },
+    {
+     "file": "notoseriftamil/NotoSerifTamil-Italic[wdth,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 422328,
+     "sha256_16": "fd83887a38aa103a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoseriftamil/"
+  },
+  {
+   "id": "ntr",
+   "family": "NTR",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "ntr/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "ntr/NTR-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 374932,
+     "sha256_16": "c59000b9a002c293"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ntr/"
+  },
+  {
+   "id": "onest",
+   "family": "Onest",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Dmitri Voloshin, Andrey Kudryavtsev",
+   "licence": "OFL-1.1",
+   "licence_file": "onest/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "onest/Onest[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 193056,
+     "sha256_16": "966c5c29b4755da8"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/onest/"
+  },
+  {
+   "id": "outfit",
+   "family": "Outfit",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Smartsheet Inc, Rodrigo Fuenzalida",
+   "licence": "OFL-1.1",
+   "licence_file": "outfit/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "outfit/Outfit[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 110884,
+     "sha256_16": "fc7287273e669297"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/"
+  },
+  {
+   "id": "pacifico",
+   "family": "Pacifico",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova",
+   "licence": "OFL-1.1",
+   "licence_file": "pacifico/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "pacifico/Pacifico-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 329380,
+     "sha256_16": "5b6c0d5334a7bf77"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pacifico/"
+  },
+  {
+   "id": "patrickhand",
+   "family": "Patrick Hand",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Patrick Wagesreiter",
+   "licence": "OFL-1.1",
+   "licence_file": "patrickhand/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "patrickhand/PatrickHand-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 214772,
+     "sha256_16": "0f173b3e6cb6d1af"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/"
+  },
+  {
+   "id": "pavanam",
+   "family": "Pavanam",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Tharique Azeez",
+   "licence": "OFL-1.1",
+   "licence_file": "pavanam/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "pavanam/Pavanam-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 63100,
+     "sha256_16": "d2805bfdca57f7d7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pavanam/"
+  },
+  {
+   "id": "paytoneone",
+   "family": "Paytone One",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "paytoneone/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "paytoneone/PaytoneOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 114648,
+     "sha256_16": "1c07073b0b578199"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/paytoneone/"
+  },
+  {
+   "id": "permanentmarker",
+   "family": "Permanent Marker",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Font Diner",
+   "licence": "Apache-2.0",
+   "licence_file": "permanentmarker/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "permanentmarker/PermanentMarker-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 74632,
+     "sha256_16": "28f82c8a7943cb8e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/"
+  },
+  {
+   "id": "philosopher",
+   "family": "Philosopher",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "sans_serif",
+   "designer": "Jovanny Lemonad",
+   "licence": "OFL-1.1",
+   "licence_file": "philosopher/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "philosopher/Philosopher-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 111676,
+     "sha256_16": "e1cba0b5003b5694"
+    },
+    {
+     "file": "philosopher/Philosopher-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 118000,
+     "sha256_16": "1ec5f0cc140a5dae"
+    },
+    {
+     "file": "philosopher/Philosopher-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 110068,
+     "sha256_16": "2277c78b95657274"
+    },
+    {
+     "file": "philosopher/Philosopher-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 118380,
+     "sha256_16": "a8abb9341d1dc574"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/philosopher/"
+  },
+  {
+   "id": "pirataone",
+   "family": "Pirata One",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Rodrigo Fuenzalida, Nicolas Massi",
+   "licence": "OFL-1.1",
+   "licence_file": "pirataone/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "pirataone/PirataOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 56316,
+     "sha256_16": "5347a2e155589ecf"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pirataone/"
+  },
+  {
+   "id": "playfairdisplay",
+   "family": "Playfair Display",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Claus Eggers Sørensen",
+   "licence": "OFL-1.1",
+   "licence_file": "playfairdisplay/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    900
+   ],
+   "files": [
+    {
+     "file": "playfairdisplay/PlayfairDisplay[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 300724,
+     "sha256_16": "c40f2293766a503b"
+    },
+    {
+     "file": "playfairdisplay/PlayfairDisplay-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 278688,
+     "sha256_16": "a5e26dc5e2e77fb2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/"
+  },
+  {
+   "id": "plusjakartasans",
+   "family": "Plus Jakarta Sans",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Tokotype",
+   "licence": "OFL-1.1",
+   "licence_file": "plusjakartasans/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    800
+   ],
+   "files": [
+    {
+     "file": "plusjakartasans/PlusJakartaSans[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 176288,
+     "sha256_16": "89b3fb38aa0d275d"
+    },
+    {
+     "file": "plusjakartasans/PlusJakartaSans-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 183188,
+     "sha256_16": "9529eb888668b6a3"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/"
+  },
+  {
+   "id": "poiretone",
+   "family": "Poiret One",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Denis Masharov",
+   "licence": "OFL-1.1",
+   "licence_file": "poiretone/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "poiretone/PoiretOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 130176,
+     "sha256_16": "457f2d03263f58e5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/poiretone/"
+  },
+  {
+   "id": "poppins",
+   "family": "Poppins",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry, Jonny Pinhorn, Ninad Kale",
+   "licence": "OFL-1.1",
+   "licence_file": "poppins/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "files": [
+    {
+     "file": "poppins/Poppins-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 160316,
+     "sha256_16": "7e65201e9b79159e"
+    },
+    {
+     "file": "poppins/Poppins-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 184544,
+     "sha256_16": "4fa76ae75b40f926"
+    },
+    {
+     "file": "poppins/Poppins-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 158576,
+     "sha256_16": "90373e7d838d3246"
+    },
+    {
+     "file": "poppins/Poppins-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 157312,
+     "sha256_16": "d3bf1bdaf0550e83"
+    },
+    {
+     "file": "poppins/Poppins-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 155996,
+     "sha256_16": "983676516167748b"
+    },
+    {
+     "file": "poppins/Poppins-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 179108,
+     "sha256_16": "3572ac8116a0ac73"
+    },
+    {
+     "file": "poppins/Poppins-ExtraBold.ttf",
+     "weight": 800,
+     "style": "normal",
+     "bytes": 154836,
+     "sha256_16": "f2ab17c1a63a0ecc"
+    },
+    {
+     "file": "poppins/Poppins-Black.ttf",
+     "weight": 900,
+     "style": "normal",
+     "bytes": 153440,
+     "sha256_16": "d82aaaf98a9283f9"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/"
+  },
+  {
+   "id": "pressstart2p",
+   "family": "Press Start 2P",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "CodeMan38",
+   "licence": "OFL-1.1",
+   "licence_file": "pressstart2p/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "pressstart2p/PressStart2P-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 118204,
+     "sha256_16": "034c77f1f05ec894"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/"
+  },
+  {
+   "id": "rajdhani",
+   "family": "Rajdhani",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "rajdhani/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "files": [
+    {
+     "file": "rajdhani/Rajdhani-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 377860,
+     "sha256_16": "6e1fc228a8318251"
+    },
+    {
+     "file": "rajdhani/Rajdhani-Medium.ttf",
+     "weight": 500,
+     "style": "normal",
+     "bytes": 384348,
+     "sha256_16": "12ff7dcfe4c206e3"
+    },
+    {
+     "file": "rajdhani/Rajdhani-SemiBold.ttf",
+     "weight": 600,
+     "style": "normal",
+     "bytes": 390340,
+     "sha256_16": "94bbd25a18ca6659"
+    },
+    {
+     "file": "rajdhani/Rajdhani-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 400680,
+     "sha256_16": "691470dd3286a14e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rajdhani/"
+  },
+  {
+   "id": "ramabhadra",
+   "family": "Ramabhadra",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "ramabhadra/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "ramabhadra/Ramabhadra-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 733308,
+     "sha256_16": "68c57789cdf358d7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ramabhadra/"
+  },
+  {
+   "id": "rasa",
+   "family": "Rasa",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Rosetta, Anna Giedryś, David Březina",
+   "licence": "OFL-1.1",
+   "licence_file": "rasa/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "rasa/Rasa[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 474404,
+     "sha256_16": "10d2f75aaf7b3f23"
+    },
+    {
+     "file": "rasa/Rasa-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 289828,
+     "sha256_16": "ecea773edd1e87c3"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rasa/"
+  },
+  {
+   "id": "righteous",
+   "family": "Righteous",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "righteous/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "righteous/Righteous-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 43104,
+     "sha256_16": "2ffb3fe5c27d7e65"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/righteous/"
+  },
+  {
+   "id": "roboto",
+   "family": "Roboto",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Christian Robertson, ParaType, Font Bureau",
+   "licence": "OFL-1.1",
+   "licence_file": "roboto/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "roboto/Roboto[wdth,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 488584,
+     "sha256_16": "d7598e12c5dbef09"
+    },
+    {
+     "file": "roboto/Roboto-Italic[wdth,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 530944,
+     "sha256_16": "9725a847af6b460f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/"
+  },
+  {
+   "id": "rocksalt",
+   "family": "Rock Salt",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Sideshow",
+   "licence": "Apache-2.0",
+   "licence_file": "rocksalt/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "rocksalt/RockSalt-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 124372,
+     "sha256_16": "c5421d1ced194948"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/rocksalt/"
+  },
+  {
+   "id": "rokkitt",
+   "family": "Rokkitt",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "rokkitt/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "rokkitt/Rokkitt[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 133344,
+     "sha256_16": "737b2881d2e98f85"
+    },
+    {
+     "file": "rokkitt/Rokkitt-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 135840,
+     "sha256_16": "acd236589a7fb42b"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rokkitt/"
+  },
+  {
+   "id": "rozhaone",
+   "family": "Rozha One",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "rozhaone/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "rozhaone/RozhaOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 322828,
+     "sha256_16": "8491b838c31f3027"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rozhaone/"
+  },
+  {
+   "id": "rubikbubbles",
+   "family": "Rubik Bubbles",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "NaN, Luke Prowse",
+   "licence": "OFL-1.1",
+   "licence_file": "rubikbubbles/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "rubikbubbles/RubikBubbles-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 219564,
+     "sha256_16": "2171521dab2b1b36"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubikbubbles/"
+  },
+  {
+   "id": "rubikglitch",
+   "family": "Rubik Glitch",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "NaN, Luke Prowse",
+   "licence": "OFL-1.1",
+   "licence_file": "rubikglitch/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "rubikglitch/RubikGlitch-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 407304,
+     "sha256_16": "260245012483d569"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rubikglitch/"
+  },
+  {
+   "id": "russoone",
+   "family": "Russo One",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Jovanny Lemonad",
+   "licence": "OFL-1.1",
+   "licence_file": "russoone/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "russoone/RussoOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 39124,
+     "sha256_16": "bc0abcc660bd8b7a"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/russoone/"
+  },
+  {
+   "id": "rye",
+   "family": "Rye",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Nicole Fally",
+   "licence": "OFL-1.1",
+   "licence_file": "rye/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "rye/Rye-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 183244,
+     "sha256_16": "b7edee5e615ae1b6"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/rye/"
+  },
+  {
+   "id": "sacramento",
+   "family": "Sacramento",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "sacramento/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "sacramento/Sacramento-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 79696,
+     "sha256_16": "9341fda10adbfeb7"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sacramento/"
+  },
+  {
+   "id": "sahitya",
+   "family": "Sahitya",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Juan Pablo del Peral",
+   "licence": "OFL-1.1",
+   "licence_file": "sahitya/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "sahitya/Sahitya-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 261652,
+     "sha256_16": "f43e57c9eb3c936e"
+    },
+    {
+     "file": "sahitya/Sahitya-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 267140,
+     "sha256_16": "9feb27b5d2980b74"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sahitya/"
+  },
+  {
+   "id": "sancreek",
+   "family": "Sancreek",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Vernon Adams",
+   "licence": "OFL-1.1",
+   "licence_file": "sancreek/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "sancreek/Sancreek-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 93252,
+     "sha256_16": "8f87c42f6e6ba971"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sancreek/"
+  },
+  {
+   "id": "satisfy",
+   "family": "Satisfy",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Sideshow",
+   "licence": "Apache-2.0",
+   "licence_file": "satisfy/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "satisfy/Satisfy-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 47928,
+     "sha256_16": "55bb141a0a23a322"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/satisfy/"
+  },
+  {
+   "id": "shadowsintolight",
+   "family": "Shadows Into Light",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Kimberly Geswein",
+   "licence": "OFL-1.1",
+   "licence_file": "shadowsintolight/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "shadowsintolight/ShadowsIntoLight.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 54304,
+     "sha256_16": "1347863151acdc00"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/shadowsintolight/"
+  },
+  {
+   "id": "shrikhand",
+   "family": "Shrikhand",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Jonny Pinhorn",
+   "licence": "OFL-1.1",
+   "licence_file": "shrikhand/OFL.txt",
+   "scripts": [
+    "Gujarati",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "shrikhand/Shrikhand-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 220804,
+     "sha256_16": "8ba32f6d6a96fb8d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/shrikhand/"
+  },
+  {
+   "id": "silkscreen",
+   "family": "Silkscreen",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Jason Kottke",
+   "licence": "OFL-1.1",
+   "licence_file": "silkscreen/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "silkscreen/Silkscreen-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 32220,
+     "sha256_16": "c845473330b94c20"
+    },
+    {
+     "file": "silkscreen/Silkscreen-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 30632,
+     "sha256_16": "768476aa712d4f5c"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/silkscreen/"
+  },
+  {
+   "id": "sora",
+   "family": "Sora",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Jonathan Barnbrook, Julián Moncada",
+   "licence": "OFL-1.1",
+   "licence_file": "sora/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    800
+   ],
+   "files": [
+    {
+     "file": "sora/Sora[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 111400,
+     "sha256_16": "84ff7096ae3ec6c8"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sora/"
+  },
+  {
+   "id": "sourceserif4",
+   "family": "Source Serif 4",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Frank Grießhammer",
+   "licence": "OFL-1.1",
+   "licence_file": "sourceserif4/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Greek",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    900
+   ],
+   "files": [
+    {
+     "file": "sourceserif4/SourceSerif4[opsz,wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 1209508,
+     "sha256_16": "97b2d4da6e3cb494"
+    },
+    {
+     "file": "sourceserif4/SourceSerif4-Italic[opsz,wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 855432,
+     "sha256_16": "15fbc7e4679489a5"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/"
+  },
+  {
+   "id": "spacegrotesk",
+   "family": "Space Grotesk",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Florian Karsten",
+   "licence": "OFL-1.1",
+   "licence_file": "spacegrotesk/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "spacegrotesk/SpaceGrotesk[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 136676,
+     "sha256_16": "acad6de1fc93436f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/"
+  },
+  {
+   "id": "spacemono",
+   "family": "Space Mono",
+   "group": "Mono / tech",
+   "category": "monospace",
+   "designer": "Colophon Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "spacemono/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400,
+    700
+   ],
+   "files": [
+    {
+     "file": "spacemono/SpaceMono-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 99356,
+     "sha256_16": "95837e182baeeada"
+    },
+    {
+     "file": "spacemono/SpaceMono-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 121396,
+     "sha256_16": "eca264c8690a91fe"
+    },
+    {
+     "file": "spacemono/SpaceMono-Bold.ttf",
+     "weight": 700,
+     "style": "normal",
+     "bytes": 98232,
+     "sha256_16": "405e73d41afb7e59"
+    },
+    {
+     "file": "spacemono/SpaceMono-BoldItalic.ttf",
+     "weight": 700,
+     "style": "italic",
+     "bytes": 111904,
+     "sha256_16": "cdcc95eddee31287"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacemono/"
+  },
+  {
+   "id": "suranna",
+   "family": "Suranna",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Purushoth Kumar Guttula",
+   "licence": "OFL-1.1",
+   "licence_file": "suranna/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "suranna/Suranna-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 624852,
+     "sha256_16": "66ad4194f922e0b2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/suranna/"
+  },
+  {
+   "id": "syne",
+   "family": "Syne",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Bonjour Monde, Lucas Descroix, George Triantafyllakos",
+   "licence": "OFL-1.1",
+   "licence_file": "syne/OFL.txt",
+   "scripts": [
+    "Greek",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    400,
+    800
+   ],
+   "files": [
+    {
+     "file": "syne/Syne[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 146980,
+     "sha256_16": "ce5ac77142a65cab"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/syne/"
+  },
+  {
+   "id": "teko",
+   "family": "Teko",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "Indian Type Foundry",
+   "licence": "OFL-1.1",
+   "licence_file": "teko/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": true,
+   "weight_range": [
+    300,
+    700
+   ],
+   "files": [
+    {
+     "file": "teko/Teko[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 292108,
+     "sha256_16": "d1321889f262bbbf"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/teko/"
+  },
+  {
+   "id": "tenaliramakrishna",
+   "family": "Tenali Ramakrishna",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "sans_serif",
+   "designer": "Appaji Ambarisha Darbha",
+   "licence": "OFL-1.1",
+   "licence_file": "tenaliramakrishna/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tenaliramakrishna/TenaliRamakrishna-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 710220,
+     "sha256_16": "270de242b3a71275"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tenaliramakrishna/"
+  },
+  {
+   "id": "tiltwarp",
+   "family": "Tilt Warp",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Andy Clymer",
+   "licence": "OFL-1.1",
+   "licence_file": "tiltwarp/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tiltwarp/TiltWarp[XROT,YROT].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 256812,
+     "sha256_16": "e650320e405c2208"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tiltwarp/"
+  },
+  {
+   "id": "tirobangla",
+   "family": "Tiro Bangla",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, John Hudson, Fiona Ross, Neelakash Kshetrimayum",
+   "licence": "OFL-1.1",
+   "licence_file": "tirobangla/OFL.txt",
+   "scripts": [
+    "Bengali",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirobangla/TiroBangla-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 323776,
+     "sha256_16": "a763523dc3f90a71"
+    },
+    {
+     "file": "tirobangla/TiroBangla-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 329576,
+     "sha256_16": "deb8330a56697cfa"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirobangla/"
+  },
+  {
+   "id": "tirodevanagarihindi",
+   "family": "Tiro Devanagari Hindi",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, John Hudson, Fiona Ross, Paul Hanslow",
+   "licence": "OFL-1.1",
+   "licence_file": "tirodevanagarihindi/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirodevanagarihindi/TiroDevanagariHindi-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 423224,
+     "sha256_16": "d2abcb4d352f0bfa"
+    },
+    {
+     "file": "tirodevanagarihindi/TiroDevanagariHindi-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 425636,
+     "sha256_16": "eed07aca7291e34f"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirodevanagarihindi/"
+  },
+  {
+   "id": "tirogurmukhi",
+   "family": "Tiro Gurmukhi",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, John Hudson, Fiona Ross, Paul Hanslow",
+   "licence": "OFL-1.1",
+   "licence_file": "tirogurmukhi/OFL.txt",
+   "scripts": [
+    "Gurmukhi",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirogurmukhi/TiroGurmukhi-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 150708,
+     "sha256_16": "49d6959474d23276"
+    },
+    {
+     "file": "tirogurmukhi/TiroGurmukhi-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 153924,
+     "sha256_16": "01d2b2b13d185900"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirogurmukhi/"
+  },
+  {
+   "id": "tirokannada",
+   "family": "Tiro Kannada",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, John Hudson, Fiona Ross, Kaja Słojewska",
+   "licence": "OFL-1.1",
+   "licence_file": "tirokannada/OFL.txt",
+   "scripts": [
+    "Kannada",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirokannada/TiroKannada-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 482772,
+     "sha256_16": "5543779e9eaecf5f"
+    },
+    {
+     "file": "tirokannada/TiroKannada-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 483080,
+     "sha256_16": "e22b96140842bcdb"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirokannada/"
+  },
+  {
+   "id": "tirotamil",
+   "family": "Tiro Tamil",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, Fernando Mello, Fiona Ross, Kaja Słojewska",
+   "licence": "OFL-1.1",
+   "licence_file": "tirotamil/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Tamil"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirotamil/TiroTamil-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 197432,
+     "sha256_16": "f4ad26a93893a45f"
+    },
+    {
+     "file": "tirotamil/TiroTamil-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 198584,
+     "sha256_16": "9571f0048b9f2541"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirotamil/"
+  },
+  {
+   "id": "tirotelugu",
+   "family": "Tiro Telugu",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "serif",
+   "designer": "Tiro Typeworks, John Hudson, Fiona Ross, Kaja Słojewska",
+   "licence": "OFL-1.1",
+   "licence_file": "tirotelugu/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Telugu"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "tirotelugu/TiroTelugu-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 635592,
+     "sha256_16": "aefd72a31b1a9d72"
+    },
+    {
+     "file": "tirotelugu/TiroTelugu-Italic.ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 634840,
+     "sha256_16": "8f15489b577de6f1"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tirotelugu/"
+  },
+  {
+   "id": "titanone",
+   "family": "Titan One",
+   "group": "Gen Z / bold display",
+   "category": "display",
+   "designer": "Rodrigo Fuenzalida",
+   "licence": "OFL-1.1",
+   "licence_file": "titanone/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "titanone/TitanOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 55712,
+     "sha256_16": "563ff6de179bbd44"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/titanone/"
+  },
+  {
+   "id": "ultra",
+   "family": "Ultra",
+   "group": "Egyptian-inspired display (slab 'Egyptian' faces + temple-carving caps; hieroglyph ornaments)",
+   "category": "serif",
+   "designer": "Astigmatic",
+   "licence": "Apache-2.0",
+   "licence_file": "ultra/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "ultra/Ultra-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 52472,
+     "sha256_16": "9ee63cffbc379e5d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/ultra/"
+  },
+  {
+   "id": "unbounded",
+   "family": "Unbounded",
+   "group": "Gen Z / bold display",
+   "category": "sans_serif",
+   "designer": "NaN",
+   "licence": "OFL-1.1",
+   "licence_file": "unbounded/OFL.txt",
+   "scripts": [
+    "Cyrillic",
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    200,
+    900
+   ],
+   "files": [
+    {
+     "file": "unbounded/Unbounded[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 778272,
+     "sha256_16": "323b511be380c8d4"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/unbounded/"
+  },
+  {
+   "id": "uncialantiqua",
+   "family": "Uncial Antiqua",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "Astigmatic",
+   "licence": "OFL-1.1",
+   "licence_file": "uncialantiqua/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "uncialantiqua/UncialAntiqua-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 63404,
+     "sha256_16": "33a5128b59d1c95d"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/uncialantiqua/"
+  },
+  {
+   "id": "unifrakturmaguntia",
+   "family": "UnifrakturMaguntia",
+   "group": "Retro / ancient / old-world",
+   "category": "display",
+   "designer": "j. \\'mach\\' wust",
+   "licence": "OFL-1.1",
+   "licence_file": "unifrakturmaguntia/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "unifrakturmaguntia/UnifrakturMaguntia-Book.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 88508,
+     "sha256_16": "d64afc0547059dd2"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmaguntia/"
+  },
+  {
+   "id": "vt323",
+   "family": "VT323",
+   "group": "Gen Z / bold display",
+   "category": "monospace",
+   "designer": "Peter Hull",
+   "licence": "OFL-1.1",
+   "licence_file": "vt323/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "vt323/VT323-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 153116,
+     "sha256_16": "cf4de751ada78cea"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/"
+  },
+  {
+   "id": "worksans",
+   "family": "Work Sans",
+   "group": "Clean sans (default / UI-safe)",
+   "category": "sans_serif",
+   "designer": "Wei Huang",
+   "licence": "OFL-1.1",
+   "licence_file": "worksans/OFL.txt",
+   "scripts": [
+    "Latin",
+    "Vietnamese"
+   ],
+   "variable": true,
+   "weight_range": [
+    100,
+    900
+   ],
+   "files": [
+    {
+     "file": "worksans/WorkSans[wght].ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 361072,
+     "sha256_16": "f50f61f2ba738e23"
+    },
+    {
+     "file": "worksans/WorkSans-Italic[wght].ttf",
+     "weight": 400,
+     "style": "italic",
+     "bytes": 336756,
+     "sha256_16": "0a9f935ea490d347"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/"
+  },
+  {
+   "id": "yatraone",
+   "family": "Yatra One",
+   "group": "Indic script coverage (Noto + native designs)",
+   "category": "display",
+   "designer": "Catherine Leigh Schmidt",
+   "licence": "OFL-1.1",
+   "licence_file": "yatraone/OFL.txt",
+   "scripts": [
+    "Devanagari",
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "yatraone/YatraOne-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 276324,
+     "sha256_16": "c47a94a4edf30f4e"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/yatraone/"
+  },
+  {
+   "id": "yellowtail",
+   "family": "Yellowtail",
+   "group": "Handwritten / script",
+   "category": "handwriting",
+   "designer": "Astigmatic",
+   "licence": "Apache-2.0",
+   "licence_file": "yellowtail/LICENSE.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "yellowtail/Yellowtail-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 62216,
+     "sha256_16": "3e06841b13000975"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/apache/yellowtail/"
+  },
+  {
+   "id": "youngserif",
+   "family": "Young Serif",
+   "group": "Editorial / serif",
+   "category": "serif",
+   "designer": "Bastien Sozeau",
+   "licence": "OFL-1.1",
+   "licence_file": "youngserif/OFL.txt",
+   "scripts": [
+    "Latin"
+   ],
+   "variable": false,
+   "weight_range": [
+    400
+   ],
+   "files": [
+    {
+     "file": "youngserif/YoungSerif-Regular.ttf",
+     "weight": 400,
+     "style": "normal",
+     "bytes": 106608,
+     "sha256_16": "42bb2602364b2856"
+    }
+   ],
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/youngserif/"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "chai-morning",
+  "title": "Chai Morning",
+  "mood": "warm, light",
+  "bpm": 92,
+  "duration": 32,
+  "file": "chai-morning.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ },
+ {
+  "id": "neon-auto",
+  "title": "Neon Auto",
+  "mood": "upbeat, electronic",
+  "bpm": 120,
+  "duration": 32,
+  "file": "neon-auto.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ },
+ {
+  "id": "monsoon-drift",
+  "title": "Monsoon Drift",
+  "mood": "calm, ambient",
+  "bpm": 70,
+  "duration": 40,
+  "file": "monsoon-drift.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ },
+ {
+  "id": "market-run",
+  "title": "Market Run",
+  "mood": "energetic, punchy",
+  "bpm": 128,
+  "duration": 30,
+  "file": "market-run.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ },
+ {
+  "id": "study-lamp",
+  "title": "Study Lamp",
+  "mood": "focus, lo-fi",
+  "bpm": 84,
+  "duration": 36,
+  "file": "study-lamp.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ },
+ {
+  "id": "rooftop-golden",
+  "title": "Rooftop Golden",
+  "mood": "hopeful, cinematic",
+  "bpm": 100,
+  "duration": 36,
+  "file": "rooftop-golden.m4a",
+  "licence": "CC0-1.0",
+  "author": "Vaakya (generated)"
+ }
+]

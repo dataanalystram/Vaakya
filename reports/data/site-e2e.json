@@ -1,0 +1,1464 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/.cache/vsite/node_modules/.pnpm/@playwright+test@1.63.0/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=tests/site/playwright.site.config.ts"
+    ],
+    "configFile": "/workspace/.cache/vsite/tests/site/playwright.site.config.ts",
+    "rootDir": "/workspace/.cache/vsite/tests/site/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/.cache/vsite/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/workspace/.cache/vsite/tests/site/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/workspace/.cache/vsite/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/workspace/.cache/vsite/tests/site/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/projects/1f589162-2f54-42c3-aeb4-d10fbfbfca99/work/Vaakya/reports/data/site-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "site.e2e.spec.ts",
+      "file": "site.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "crawl: every page healthy, every link resolves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "pages crawled",
+                  "description": "48"
+                },
+                {
+                  "type": "app-owned links",
+                  "description": "{\"/sign-in\":200,\"/sign-up\":200}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 98318,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:46:20.192Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "pages crawled",
+                      "description": "48"
+                    },
+                    {
+                      "type": "app-owned links",
+                      "description": "{\"/sign-in\":200,\"/sign-up\":200}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-85d400849888133e3cf9",
+          "file": "site.e2e.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "sitemap.xml + robots.txt are valid and consistent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1961,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:19.095Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-1cad3c021b03494a44c5",
+          "file": "site.e2e.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "hreflang tags on home (en ↔ hi)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:21.140Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-d875089ff183883a82e3",
+          "file": "site.e2e.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "every button works: menu, announcement, FAQ, skip link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "buttons",
+                  "description": "mnav toggle, announcement close, FAQ summaries, skip link"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10258,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:25.019Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "buttons",
+                      "description": "mnav toggle, announcement close, FAQ summaries, skip link"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-b9f3d4988f64f8843872",
+          "file": "site.e2e.spec.ts",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "every CTA/link on home navigates somewhere real",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:35.296Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-af66f70e0ee624388010",
+          "file": "site.e2e.spec.ts",
+          "line": 208,
+          "column": 1
+        },
+        {
+          "title": "first-party analytics: pageview, CTA click and sign-up start are sent (and GPC is respected)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:37.252Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-220e113cee1e5d76e671",
+          "file": "site.e2e.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "redirects, 404 and preview guard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1383,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts:252:22",
+                    "location": {
+                      "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                      "column": 22,
+                      "line": 252
+                    },
+                    "snippet": "  250 | test('redirects, 404 and preview guard', async ({ page }) => {\n  251 |   const r = await page.request.get('/plans', { maxRedirects: 0 })\n> 252 |   expect(r.status()).toBe(308)\n      |                      ^\n  253 |   expect(r.headers()['location']).toMatch(/\\/pricing$/)\n  254 |   const nf = await page.goto('/this-does-not-exist')\n  255 |   expect(nf?.status()).toBe(404)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "column": 22,
+                        "line": 252
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  250 | test('redirects, 404 and preview guard', async ({ page }) => {\n  251 |   const r = await page.request.get('/plans', { maxRedirects: 0 })\n> 252 |   expect(r.status()).toBe(308)\n      |                      ^\n  253 |   expect(r.headers()['location']).toMatch(/\\/pricing$/)\n  254 |   const nf = await page.goto('/this-does-not-exist')\n  255 |   expect(nf?.status()).toBe(404)\n    at /workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts:252:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:43.710Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/.cache/vsite/test-results/site.e2e-redirects-404-and-preview-guard-desktop/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/.cache/vsite/test-results/site.e2e-redirects-404-and-preview-guard-desktop/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "column": 22,
+                    "line": 252
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-7f68b91021848a001980",
+          "file": "site.e2e.spec.ts",
+          "line": 250,
+          "column": 1
+        },
+        {
+          "title": "pricing page shows plans from the Plans collection + BYOK note",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.591Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-83d04b5c95e7e28ef349",
+          "file": "site.e2e.spec.ts",
+          "line": 261,
+          "column": 1
+        },
+        {
+          "title": "use-your-own-ai: providers with 3–4 steps, guides, FAQ (R14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.608Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-d7310e303718c4c3dc5a",
+          "file": "site.e2e.spec.ts",
+          "line": 272,
+          "column": 1
+        },
+        {
+          "title": "use-your-own-ai: \"Switch AI per language\" explainer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.610Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-a56d0b9b626625e0cc37",
+          "file": "site.e2e.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "world-language pages: listed, honest about accuracy, Arabic is right-to-left",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-49f75d0a715dbe04b5e2",
+          "file": "site.e2e.spec.ts",
+          "line": 293,
+          "column": 1
+        },
+        {
+          "title": "reduced motion: caption demo is static",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.628Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-b864db13223836207dde",
+          "file": "site.e2e.spec.ts",
+          "line": 308,
+          "column": 1
+        },
+        {
+          "title": "screenshots (desktop + mobile) for visual review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:47.631Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-ab6e188f17d0325bf593",
+          "file": "site.e2e.spec.ts",
+          "line": 319,
+          "column": 1
+        },
+        {
+          "title": "crawl: every page healthy, every link resolves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "pages crawled",
+                  "description": "48"
+                },
+                {
+                  "type": "app-owned links",
+                  "description": "{\"/sign-in\":200,\"/sign-up\":200}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 63196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:48:51.009Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "pages crawled",
+                      "description": "48"
+                    },
+                    {
+                      "type": "app-owned links",
+                      "description": "{\"/sign-in\":200,\"/sign-up\":200}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-cddc063933b7527451c5",
+          "file": "site.e2e.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "sitemap.xml + robots.txt are valid and consistent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:49:56.316Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-25eb0ffa5500b76b5ba7",
+          "file": "site.e2e.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "hreflang tags on home (en ↔ hi)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2383,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:49:58.874Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-fb363dee131dab1b1375",
+          "file": "site.e2e.spec.ts",
+          "line": 150,
+          "column": 1
+        },
+        {
+          "title": "every button works: menu, announcement, FAQ, skip link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "buttons",
+                  "description": "mnav toggle, announcement close, FAQ summaries, skip link"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:01.291Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "buttons",
+                      "description": "mnav toggle, announcement close, FAQ summaries, skip link"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-d2a112e419a617748945",
+          "file": "site.e2e.spec.ts",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "every CTA/link on home navigates somewhere real",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2601,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:15.787Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-a7275d1f97b9c2637433",
+          "file": "site.e2e.spec.ts",
+          "line": 208,
+          "column": 1
+        },
+        {
+          "title": "first-party analytics: pageview, CTA click and sign-up start are sent (and GPC is respected)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:18.436Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-d4175abfc54c52ea83f1",
+          "file": "site.e2e.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "redirects, 404 and preview guard",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 517,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts:252:22",
+                    "location": {
+                      "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                      "column": 22,
+                      "line": 252
+                    },
+                    "snippet": "  250 | test('redirects, 404 and preview guard', async ({ page }) => {\n  251 |   const r = await page.request.get('/plans', { maxRedirects: 0 })\n> 252 |   expect(r.status()).toBe(308)\n      |                      ^\n  253 |   expect(r.headers()['location']).toMatch(/\\/pricing$/)\n  254 |   const nf = await page.goto('/this-does-not-exist')\n  255 |   expect(nf?.status()).toBe(404)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "column": 22,
+                        "line": 252
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m308\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  250 | test('redirects, 404 and preview guard', async ({ page }) => {\n  251 |   const r = await page.request.get('/plans', { maxRedirects: 0 })\n> 252 |   expect(r.status()).toBe(308)\n      |                      ^\n  253 |   expect(r.headers()['location']).toMatch(/\\/pricing$/)\n  254 |   const nf = await page.goto('/this-does-not-exist')\n  255 |   expect(nf?.status()).toBe(404)\n    at /workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts:252:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:24.655Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/.cache/vsite/test-results/site.e2e-redirects-404-and-preview-guard-mobile/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/.cache/vsite/test-results/site.e2e-redirects-404-and-preview-guard-mobile/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "column": 22,
+                    "line": 252
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-d3f4b1e84e0b9c4dec66",
+          "file": "site.e2e.spec.ts",
+          "line": 250,
+          "column": 1
+        },
+        {
+          "title": "pricing page shows plans from the Plans collection + BYOK note",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.366Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-7e97d1cbb4bb9e96ae66",
+          "file": "site.e2e.spec.ts",
+          "line": 261,
+          "column": 1
+        },
+        {
+          "title": "use-your-own-ai: providers with 3–4 steps, guides, FAQ (R14)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.366Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-1768176ce7f2fb5d6656",
+          "file": "site.e2e.spec.ts",
+          "line": 272,
+          "column": 1
+        },
+        {
+          "title": "use-your-own-ai: \"Switch AI per language\" explainer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-26ab64eb36cbe0018f0b",
+          "file": "site.e2e.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "world-language pages: listed, honest about accuracy, Arabic is right-to-left",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-3416687266992620937e",
+          "file": "site.e2e.spec.ts",
+          "line": 293,
+          "column": 1
+        },
+        {
+          "title": "reduced motion: caption demo is static",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-4755255e0de542213438",
+          "file": "site.e2e.spec.ts",
+          "line": 308,
+          "column": 1
+        },
+        {
+          "title": "screenshots (desktop + mobile) for visual review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/workspace/.cache/vsite/tests/site/e2e/site.e2e.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "mobile",
+              "projectName": "mobile",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T20:50:28.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "20b89c774005b8366b2f-2a8ea711a03d60deb278",
+          "file": "site.e2e.spec.ts",
+          "line": 319,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T20:46:15.876Z",
+    "duration": 252647.08299999998,
+    "expected": 12,
+    "skipped": 12,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

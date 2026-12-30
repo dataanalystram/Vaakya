@@ -1,0 +1,22 @@
+{
+  "name": "vaakya-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tauri 2 shell (desktop, iOS, Android). Frontend is the bundled offline shell in ./shell plus the remote web app.",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:sidecar": "tauri build --config src-tauri/tauri.ffmpeg-sidecar.conf.json",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --aab --apk",
+    "ios:init": "tauri ios init",
+    "ios:dev": "tauri ios dev",
+    "ios:build": "tauri ios build --export-method app-store-connect",
+    "icons": "tauri icon src-tauri/icons/src-1024.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

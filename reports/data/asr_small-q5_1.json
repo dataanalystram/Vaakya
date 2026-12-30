@@ -1,0 +1,159 @@
+[
+ {
+  "clip": "espeak_en.wav",
+  "lang": "en",
+  "model": "small-q5_1",
+  "audio_s": 6.5,
+  "asr_s": 9.6,
+  "rtf_x_realtime": 0.68,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Today we are going to talk about captions. Good captions make short videos easier to follow."
+ },
+ {
+  "clip": "espeak_hi.wav",
+  "lang": "hi",
+  "model": "small-q5_1",
+  "audio_s": 3.9,
+  "asr_s": 10.7,
+  "rtf_x_realtime": 0.36,
+  "wer": 0.692,
+  "cer": 0.387,
+  "hyp": "आई मोँ सम्ब भुद़़़़़़े, मेंगर जारखागु।"
+ },
+ {
+  "clip": "espeak_mr.wav",
+  "lang": "mr",
+  "model": "small-q5_1",
+  "audio_s": 3.0,
+  "asr_s": 12.5,
+  "rtf_x_realtime": 0.24,
+  "wer": 1.0,
+  "cer": 0.96,
+  "hyp": "...malamākītākī. Apayu jāme tu."
+ },
+ {
+  "clip": "espeak_bn.wav",
+  "lang": "bn",
+  "model": "small-q5_1",
+  "audio_s": 3.1,
+  "asr_s": 20.7,
+  "rtf_x_realtime": 0.15,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "приветTV"
+ },
+ {
+  "clip": "espeak_pa.wav",
+  "lang": "pa",
+  "model": "small-q5_1",
+  "audio_s": 2.4,
+  "asr_s": 22.6,
+  "rtf_x_realtime": 0.11,
+  "wer": 1.0,
+  "cer": 0.933,
+  "hyp": "̞wow tienen"
+ },
+ {
+  "clip": "espeak_gu.wav",
+  "lang": "gu",
+  "model": "small-q5_1",
+  "audio_s": 2.6,
+  "asr_s": 28.9,
+  "rtf_x_realtime": 0.09,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "?kiṃ so charger so"
+ },
+ {
+  "clip": "espeak_or.wav",
+  "lang": "or",
+  "model": "small-q5_1",
+  "audio_s": 2.8,
+  "asr_s": 16.6,
+  "rtf_x_realtime": 0.17,
+  "wer": 4.0,
+  "cer": 9.875,
+  "hyp": "{\\ Marketing Finst Zoo User republican NTC Group Ray Manurli {\\ Nobody Note De ende} {\\ Copyright adherent ان fianc 意思 developing 70% 屏幕 17% Hä 그게 ぇ Asiangebeniz acord isacteds"
+ },
+ {
+  "clip": "espeak_ta.wav",
+  "lang": "ta",
+  "model": "small-q5_1",
+  "audio_s": 3.6,
+  "asr_s": 9.3,
+  "rtf_x_realtime": 0.39,
+  "wer": 0.389,
+  "cer": 0.297,
+  "hyp": "நான் வீட்டுக்குப் போகின்று, ரொம்பானல் லியிக்குக்கு."
+ },
+ {
+  "clip": "espeak_te.wav",
+  "lang": "te",
+  "model": "small-q5_1",
+  "audio_s": 3.8,
+  "asr_s": 18.3,
+  "rtf_x_realtime": 0.21,
+  "wer": 0.938,
+  "cer": 0.903,
+  "hyp": "చ gemeinsదిరా్సితో控ఔంచుblingసి మపరిసానిగైరి ండి."
+ },
+ {
+  "clip": "espeak_kn.wav",
+  "lang": "kn",
+  "model": "small-q5_1",
+  "audio_s": 3.2,
+  "asr_s": 20.7,
+  "rtf_x_realtime": 0.15,
+  "wer": 1.0,
+  "cer": 0.96,
+  "hyp": "4,0FE"
+ },
+ {
+  "clip": "espeak_ml.wav",
+  "lang": "ml",
+  "model": "small-q5_1",
+  "audio_s": 2.8,
+  "asr_s": 19.3,
+  "rtf_x_realtime": 0.15,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "ún"
+ },
+ {
+  "clip": "espeak_ur.wav",
+  "lang": "ur",
+  "model": "small-q5_1",
+  "audio_s": 2.7,
+  "asr_s": 9.1,
+  "rtf_x_realtime": 0.3,
+  "wer": 0.667,
+  "cer": 0.375,
+  "hyp": "آپ کیسے ہے؟ مردیک حون!"
+ },
+ {
+  "clip": "trim_fixture_en.wav",
+  "lang": "en",
+  "model": "small-q5_1",
+  "audio_s": 13.9,
+  "asr_s": 9.2,
+  "rtf_x_realtime": 1.51,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Welcome back to the channel. Um... Today I want to show you... Today I want to show you a quick editing trick. Let's get started.",
+  "onset_err_ms_mean": 438,
+  "onset_matched": "3/5"
+ },
+ {
+  "clip": "venus_transiens_librivox.ogg",
+  "lang": "en",
+  "model": "small-q5_1",
+  "audio_s": 74.8,
+  "asr_s": 29.4,
+  "rtf_x_realtime": 2.54,
+  "wer": 0.286,
+  "cer": 0.261,
+  "hyp": "Venus Transients by Amy Lowell, read for LibriVox.org by Miss Averess. Tell me, was Venus more beautiful than you are when she topped the crinkled waves drifting shoreward on her plated shell? Was Botticelli's vision fairer than mine? And were the painted rose buds he tossed his lady of better worth than the words I blow about you to cover your too great loveliness as with a gauze of misted silver? For me you stand poised in the blue and buoyant air, sinchured by bright winds treading the sunlight and the waves which precede you ripple and stir the sands at my feet. End of recording. This recording is in the public domain.",
+  "wer_poem_span": 0.044
+ }
+]

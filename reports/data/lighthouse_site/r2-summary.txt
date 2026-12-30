@@ -1,0 +1,30 @@
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/projects/1f589162-2f54-42c3-aeb4-d10fbfbfca99/work/Vaakya/reports/data/lighthouse_site/r2-home-mobile.json'
+Require stack:
+- /workspace/.cache/vsite/[eval]
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at [eval]:1:9
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/workspace/.cache/vsite/[eval]' ]
+}
+
+Node.js v22.24.0
+/ desktop performance=53 accessibility=100 best-practices=100 seo=100
+/pricing mobile performance=82 accessibility=96 best-practices=100 seo=100
+/pricing desktop performance=97 accessibility=96 best-practices=100 seo=100
+/use-your-own-ai mobile performance=75 accessibility=100 best-practices=100 seo=100
+/use-your-own-ai desktop performance=93 accessibility=100 best-practices=100 seo=100
+/hi mobile performance=52 accessibility=100 best-practices=100 seo=100
+/hi desktop performance=91 accessibility=100 best-practices=100 seo=100
+DONE

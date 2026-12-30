@@ -1,0 +1,42 @@
+[
+  {
+    "name": "desktop-settings-language-ai",
+    "url": "/settings",
+    "errors": []
+  },
+  {
+    "name": "desktop-new",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor",
+    "url": "/editor/2",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-style",
+    "url": "/editor/2?tool=style",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-trim",
+    "url": "/editor/2?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-music",
+    "url": "/editor/2?tool=music",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-export",
+    "url": "/editor/2?tool=export",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-ai",
+    "url": "/editor/2?tool=ai",
+    "errors": []
+  }
+]

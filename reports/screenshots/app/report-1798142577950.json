@@ -1,0 +1,34 @@
+[
+  {
+    "name": "desktop-sign-in",
+    "url": "/sign-in",
+    "errors": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client bran"
+    ]
+  },
+  {
+    "name": "desktop-sign-up",
+    "url": "/sign-up?plan=pro&lang=hi",
+    "errors": []
+  },
+  {
+    "name": "desktop-welcome",
+    "url": "/welcome",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard-tour",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-ai",
+    "url": "/settings/ai",
+    "errors": []
+  }
+]

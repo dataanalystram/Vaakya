@@ -1,0 +1,19 @@
+[package]
+name = "vaakya-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Bring-your-own-key provider adapters (ASR / LLM text tasks / TTS) and the per-language routing profile."
+
+[features]
+default = ["tls"]
+# HTTPS for hosted providers. Local servers (Ollama, LM Studio, whisper.cpp) work without it.
+tls = ["ureq/rustls"]
+
+[dependencies]
+vaakya-core = { path = "../vaakya-core" }
+vaakya-asr = { path = "../vaakya-asr", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+ureq = { version = "3", default-features = false }

@@ -1,0 +1,102 @@
+[
+ {
+  "model": "tiny",
+  "cuts": [
+   [
+    "repeated_take",
+    2.0,
+    6.64
+   ],
+   [
+    "silence",
+    9.979999999999999,
+    12.120000000000001
+   ]
+  ],
+  "target_s": 7.028,
+  "cut_s": 6.78,
+  "recall_time": 0.927,
+  "precision_time": 0.961,
+  "kept_speech_wrongly_cut_s": 0.267,
+  "filler_removed": true,
+  "repeat_removed": true,
+  "silences_removed": [
+   0.99,
+   1.0,
+   0.07,
+   0.94
+  ],
+  "duration_before": 13.868,
+  "duration_after": 7.088
+ },
+ {
+  "model": "base",
+  "cuts": [
+   [
+    "filler",
+    2.0,
+    4.1
+   ],
+   [
+    "repeated_take",
+    4.1,
+    6.3
+   ],
+   [
+    "silence",
+    9.979999999999999,
+    12.120000000000001
+   ]
+  ],
+  "target_s": 7.028,
+  "cut_s": 6.44,
+  "recall_time": 0.878,
+  "precision_time": 0.959,
+  "kept_speech_wrongly_cut_s": 0.267,
+  "filler_removed": true,
+  "repeat_removed": true,
+  "silences_removed": [
+   0.99,
+   1.0,
+   0.0,
+   0.94
+  ],
+  "duration_before": 13.868,
+  "duration_after": 7.428
+ },
+ {
+  "model": "small-q5_1",
+  "cuts": [
+   [
+    "filler",
+    2.0,
+    4.06
+   ],
+   [
+    "repeated_take",
+    4.06,
+    6.28
+   ],
+   [
+    "silence",
+    9.979999999999999,
+    12.120000000000001
+   ]
+  ],
+  "target_s": 7.028,
+  "cut_s": 6.42,
+  "recall_time": 0.875,
+  "precision_time": 0.958,
+  "kept_speech_wrongly_cut_s": 0.267,
+  "filler_removed": true,
+  "repeat_removed": true,
+  "silences_removed": [
+   0.99,
+   1.0,
+   0.0,
+   0.94
+  ],
+  "duration_before": 13.868,
+  "duration_after": 7.448
+ }
+]

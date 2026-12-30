@@ -1,0 +1,398 @@
+//! Font pack: manifest loading, family/weight lookup, per-script fallback, coverage (tofu) checks, search.
+//!
+//! The pack lives in `fonts/` at the repo root (env `VAAKYA_FONTS_DIR` overrides): one folder per family
+//! with its licence file, plus `manifest.json` (launch set) / `manifest.full.json` (every vetted candidate).
+
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FontFile {
+    pub file: String,
+    pub weight: u16,
+    pub style: String,
+    #[serde(default)]
+    pub bytes: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FamilyEntry {
+    pub id: String,
+    pub family: String,
+    pub group: String,
+    pub category: String,
+    #[serde(default)]
+    pub designer: String,
+    pub licence: String,
+    pub licence_file: String,
+    pub scripts: Vec<String>,
+    pub variable: bool,
+    pub weight_range: Vec<u16>,
+    pub files: Vec<FontFile>,
+    #[serde(default)]
+    pub source: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Manifest {
+    pub families: Vec<FamilyEntry>,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum FontError {
+    #[error("font manifest: {0}")]
+    Manifest(String),
+    #[error("font {0:?} not in pack")]
+    Missing(String),
+    #[error("io {0}: {1}")]
+    Io(String, std::io::Error),
+    #[error("font file {0} is not a valid font")]
+    Parse(String),
+}
+
+/// Script of a piece of text, by Unicode block of its first strong character.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Script {
+    Latin,
+    Devanagari,
+    Bengali,
+    Gurmukhi,
+    Gujarati,
+    Odia,
+    Tamil,
+    Telugu,
+    Kannada,
+    Malayalam,
+    Arabic,
+    Other,
+}
+
+impl Script {
+    pub fn of_char(c: char) -> Option<Script> {
+        let u = c as u32;
+        Some(match u {
+            0x0041..=0x005A | 0x0061..=0x007A | 0x00C0..=0x024F | 0x1E00..=0x1EFF => Script::Latin,
+            0x0900..=0x097F | 0xA8E0..=0xA8FF => Script::Devanagari,
+            0x0980..=0x09FF => Script::Bengali,
+            0x0A00..=0x0A7F => Script::Gurmukhi,
+            0x0A80..=0x0AFF => Script::Gujarati,
+            0x0B00..=0x0B7F => Script::Odia,
+            0x0B80..=0x0BFF => Script::Tamil,
+            0x0C00..=0x0C7F => Script::Telugu,
+            0x0C80..=0x0CFF => Script::Kannada,
+            0x0D00..=0x0D7F => Script::Malayalam,
+            0x0600..=0x06FF | 0x0750..=0x077F | 0xFB50..=0xFDFF | 0xFE70..=0xFEFF => Script::Arabic,
+            _ => return None,
+        })
+    }
+
+    pub fn detect(text: &str) -> Script {
+        text.chars()
+            .find_map(Script::of_char)
+            .unwrap_or(Script::Latin)
+    }
+
+    pub fn manifest_name(self) -> &'static str {
+        match self {
+            Script::Latin => "Latin",
+            Script::Devanagari => "Devanagari",
+            Script::Bengali => "Bengali",
+            Script::Gurmukhi => "Gurmukhi",
+            Script::Gujarati => "Gujarati",
+            Script::Odia => "Odia",
+            Script::Tamil => "Tamil",
+            Script::Telugu => "Telugu",
+            Script::Kannada => "Kannada",
+            Script::Malayalam => "Malayalam",
+            Script::Arabic => "Arabic",
+            Script::Other => "Other",
+        }
+    }
+
+    /// Last-resort Noto family per script (always in the launch set).
+    pub fn noto(self) -> &'static str {
+        match self {
+            Script::Devanagari => "Noto Sans Devanagari",
+            Script::Bengali => "Noto Sans Bengali",
+            Script::Gurmukhi => "Noto Sans Gurmukhi",
+            Script::Gujarati => "Noto Sans Gujarati",
+            Script::Odia => "Noto Sans Oriya",
+            Script::Tamil => "Noto Sans Tamil",
+            Script::Telugu => "Noto Sans Telugu",
+            Script::Kannada => "Noto Sans Kannada",
+            Script::Malayalam => "Noto Sans Malayalam",
+            Script::Arabic => "Noto Naskh Arabic",
+            Script::Latin | Script::Other => "Noto Sans",
+        }
+    }
+
+    /// Bold display fallback per script (keeps heavy styles heavy in native script).
+    pub fn display(self) -> &'static str {
+        match self {
+            Script::Devanagari => "Baloo 2",
+            Script::Bengali => "Baloo Da 2",
+            Script::Gurmukhi => "Baloo Paaji 2",
+            Script::Gujarati => "Baloo Bhai 2",
+            Script::Odia => "Baloo Bhaina 2",
+            Script::Tamil => "Baloo Thambi 2",
+            Script::Telugu => "Baloo Tammudu 2",
+            Script::Kannada => "Baloo Tamma 2",
+            Script::Malayalam => "Baloo Chettan 2",
+            Script::Arabic => "Noto Naskh Arabic",
+            Script::Latin | Script::Other => "Noto Sans",
+        }
+    }
+}
+
+/// A font file loaded in memory plus the variation to apply.
+#[derive(Clone)]
+pub struct LoadedFont {
+    pub family: String,
+    pub data: Arc<Vec<u8>>,
+    /// `wght` axis value for variable fonts.
+    pub wght: Option<f32>,
+    /// Weight of the static file picked (or requested weight for variable fonts).
+    pub weight: u16,
+    pub italic: bool,
+}
+
+impl LoadedFont {
+    pub fn face(&self) -> Option<rustybuzz::Face<'_>> {
+        let mut f = rustybuzz::Face::from_slice(&self.data, 0)?;
+        if let Some(w) = self.wght {
+            f.set_variations(&[rustybuzz::Variation {
+                tag: rustybuzz::ttf_parser::Tag::from_bytes(b"wght"),
+                value: w,
+            }]);
+        }
+        Some(f)
+    }
+
+    /// True if every non-space char of `text` has a glyph (no tofu).
+    pub fn covers(&self, text: &str) -> bool {
+        let Some(face) = self.face() else {
+            return false;
+        };
+        text.chars()
+            .filter(|c| !c.is_whitespace() && !is_invisible(*c))
+            .all(|c| face.glyph_index(c).is_some())
+    }
+}
+
+/// Joiners and marks that fonts legitimately omit from cmap.
+fn is_invisible(c: char) -> bool {
+    matches!(c as u32, 0x200B..=0x200D | 0x2060 | 0xFEFF)
+}
+
+pub struct FontDb {
+    pub root: PathBuf,
+    pub families: Vec<FamilyEntry>,
+    by_name: HashMap<String, usize>,
+    cache: Mutex<HashMap<String, Arc<Vec<u8>>>>,
+}
+
+fn key(s: &str) -> String {
+    s.chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(|c| c.to_lowercase())
+        .collect()
+}
+
+impl FontDb {
+    /// Default location: `$VAAKYA_FONTS_DIR`, else `<repo>/fonts` relative to this crate.
+    pub fn default_dir() -> PathBuf {
+        if let Ok(d) = std::env::var("VAAKYA_FONTS_DIR") {
+            return PathBuf::from(d);
+        }
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../fonts")
+    }
+
+    pub fn open_default() -> Result<FontDb, FontError> {
+        Self::open(&Self::default_dir())
+    }
+
+    /// Load `manifest.json` (launch set), falling back to `manifest.full.json`.
+    pub fn open(dir: &Path) -> Result<FontDb, FontError> {
+        let path = [dir.join("manifest.json"), dir.join("manifest.full.json")]
+            .into_iter()
+            .find(|p| p.exists())
+            .ok_or_else(|| FontError::Manifest(format!("no manifest in {}", dir.display())))?;
+        let text = std::fs::read_to_string(&path)
+            .map_err(|e| FontError::Io(path.display().to_string(), e))?;
+        let m: Manifest =
+            serde_json::from_str(&text).map_err(|e| FontError::Manifest(e.to_string()))?;
+        Ok(Self::from_manifest(dir, m))
+    }
+
+    pub fn from_manifest(dir: &Path, m: Manifest) -> FontDb {
+        let by_name = m
+            .families
+            .iter()
+            .enumerate()
+            .flat_map(|(i, f)| [(key(&f.family), i), (key(&f.id), i)])
+            .collect();
+        FontDb {
+            root: dir.to_path_buf(),
+            families: m.families,
+            by_name,
+            cache: Mutex::new(HashMap::new()),
+        }
+    }
+
+    pub fn family(&self, name: &str) -> Option<&FamilyEntry> {
+        self.by_name.get(&key(name)).map(|&i| &self.families[i])
+    }
+
+    fn bytes(&self, rel: &str) -> Result<Arc<Vec<u8>>, FontError> {
+        let mut cache = self.cache.lock().expect("font cache");
+        if let Some(b) = cache.get(rel) {
+            return Ok(b.clone());
+        }
+        let p = self.root.join(rel);
+        let data = std::fs::read(&p).map_err(|e| FontError::Io(p.display().to_string(), e))?;
+        let arc = Arc::new(data);
+        cache.insert(rel.to_string(), arc.clone());
+        Ok(arc)
+    }
+
+    /// Best file of `name` for `weight` / `italic`.
+    pub fn load(&self, name: &str, weight: u16, italic: bool) -> Result<LoadedFont, FontError> {
+        let fam = self
+            .family(name)
+            .ok_or_else(|| FontError::Missing(name.to_string()))?;
+        let want_style = if italic { "italic" } else { "normal" };
+        let pick = fam
+            .files
+            .iter()
+            .filter(|f| f.style == want_style)
+            .chain(fam.files.iter())
+            .min_by_key(|f| {
+                let var = f.file.contains('[');
+                let style_pen = if f.style == want_style { 0 } else { 10_000 };
+                let w_pen = if var {
+                    0
+                } else {
+                    (f.weight as i32 - weight as i32).unsigned_abs()
+                };
+                style_pen + w_pen
+            })
+            .ok_or_else(|| FontError::Missing(name.to_string()))?;
+        let data = self.bytes(&pick.file)?;
+        let variable = pick.file.contains('[');
+        let wght = if variable {
+            let (lo, hi) = match fam.weight_range.as_slice() {
+                [lo, hi] => (*lo, *hi),
+                _ => (100, 900),
+            };
+            Some(weight.clamp(lo, hi) as f32)
+        } else {
+            None
+        };
+        let lf = LoadedFont {
+            family: fam.family.clone(),
+            data,
+            wght,
+            weight: if variable { weight } else { pick.weight },
+            italic: pick.style == "italic",
+        };
+        if lf.face().is_none() {
+            return Err(FontError::Parse(pick.file.clone()));
+        }
+        Ok(lf)
+    }
+
+    /// Font chain for a style: main family, its declared fallbacks, then per-script display + Noto.
+    pub fn chain(
+        &self,
+        main: &str,
+        fallback: &[String],
+        weight: u16,
+        italic: bool,
+    ) -> Vec<LoadedFont> {
+        let mut names: Vec<String> = vec![main.to_string()];
+        names.extend(fallback.iter().cloned());
+        let mut out: Vec<LoadedFont> = names
+            .iter()
+            .filter_map(|n| self.load(n, weight, italic).ok())
+            .collect();
+        for s in [
+            Script::Devanagari,
+            Script::Bengali,
+            Script::Gurmukhi,
+            Script::Gujarati,
+            Script::Odia,
+            Script::Tamil,
+            Script::Telugu,
+            Script::Kannada,
+            Script::Malayalam,
+            Script::Arabic,
+            Script::Latin,
+        ] {
+            for n in [s.display(), s.noto()] {
+                if !out.iter().any(|f| f.family == n) {
+                    if let Ok(f) = self.load(n, weight, false) {
+                        out.push(f);
+                    }
+                }
+            }
+        }
+        if let Ok(f) = self.load("Noto Nastaliq Urdu", weight, false) {
+            out.push(f);
+        }
+        out
+    }
+
+    /// Pick the first font of `chain` that draws all of `text`; prefer script-appropriate faces.
+    pub fn pick<'a>(chain: &'a [LoadedFont], text: &str) -> Option<&'a LoadedFont> {
+        chain.iter().find(|f| f.covers(text))
+    }
+
+    /// Case-insensitive search by family name, category, group or script.
+    pub fn search(&self, q: &str, script: Option<&str>) -> Vec<&FamilyEntry> {
+        let q = q.trim().to_lowercase();
+        let mut hits: Vec<(i32, &FamilyEntry)> = self
+            .families
+            .iter()
+            .filter(|f| script.is_none_or(|s| f.scripts.iter().any(|x| x.eq_ignore_ascii_case(s))))
+            .filter_map(|f| {
+                if q.is_empty() {
+                    return Some((0, f));
+                }
+                let name = f.family.to_lowercase();
+                let score = if name == q {
+                    100
+                } else if name.starts_with(&q) {
+                    80
+                } else if name.contains(&q) {
+                    60
+                } else if f.category.to_lowercase().contains(&q)
+                    || f.group.to_lowercase().contains(&q)
+                {
+                    40
+                } else if f.scripts.iter().any(|s| s.to_lowercase().contains(&q)) {
+                    30
+                } else {
+                    return None;
+                };
+                Some((score, f))
+            })
+            .collect();
+        hits.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.family.cmp(&b.1.family)));
+        hits.into_iter().map(|(_, f)| f).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn script_detection() {
+        assert_eq!(Script::detect("नमस्ते"), Script::Devanagari);
+        assert_eq!(Script::detect("வணக்கம்"), Script::Tamil);
+        assert_eq!(Script::detect("hello"), Script::Latin);
+        assert_eq!(Script::detect("123 سلام"), Script::Arabic);
+    }
+}

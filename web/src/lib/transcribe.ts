@@ -1,0 +1,101 @@
+import path from 'node:path'
+import type { Payload } from 'payload'
+import { debitJob, minutesLeft, poolLeft } from './minutes'
+import { userAsrProvider, userProviders } from './byok/route'
+import { EngineClient } from './engine'
+import { byokProviderFor, routingOf } from './routing'
+
+/** Thrown when the user has no minutes left (UI: "You're out of minutes"). */
+export class InsufficientMinutes extends Error {}
+
+function mediaFile(payload: Payload, filename: string) {
+  const dir = process.env.MEDIA_DIR || 'media'
+  return path.isAbsolute(dir) ? path.join(dir, filename) : path.resolve(process.cwd(), dir, filename)
+}
+
+/** Upload the project's media to the engine and queue a job. */
+export async function startTranscription(payload: Payload, projectId: string | number, engine = new EngineClient()) {
+  const project = await payload.findByID({ collection: 'projects', id: projectId, depth: 1, overrideAccess: true })
+  const media = project.media as { filename?: string } | null
+  const upload = project.upload as { enginePath?: string; status?: string } | null
+  const audio = project.audioUpload as { enginePath?: string; status?: string } | null
+  const ownerId = typeof project.owner === 'object' ? (project.owner as { id: string | number }).id : project.owner
+  // Own key (BYOK): their provider, their cost; our pool minutes untouched, fair-use meter instead.
+  // Language & AI switcher: the user's per-language choice decides which own key transcribes.
+  const routing = await routingOf(payload, ownerId)
+  const routed = byokProviderFor(routing, (project.language as string) || null, 'transcribe')
+  const own = project.useOwnKey || routed ? await userAsrProvider({ payload }, ownerId, routed) : null
+  if ((project.useOwnKey || routed) && !own) throw new Error('No working transcription key saved. Add one under “Use your own AI”.')
+  // all saved keys go along so routing can send transliterate / translate to a different provider
+  // than transcription (engine JobRequest.providers; matched by name/kind)
+  const providers = await userProviders({ payload }, ownerId)
+  const left = own ? await poolLeft(payload, ownerId, 'byok') : await minutesLeft(payload, ownerId)
+  if (left.seconds <= 0) throw new InsufficientMinutes(own ? 'own-key fair-use limit reached this month' : 'no minutes left')
+
+  let mediaPath = project.engineMediaPath as string | null
+  if (!mediaPath && audio?.enginePath && audio.status === 'complete') mediaPath = audio.enginePath
+  if (!mediaPath && upload?.enginePath && upload.status === 'complete') mediaPath = upload.enginePath
+  if (!mediaPath) {
+    if (!media?.filename) throw new Error('project has no media')
+    mediaPath = await engine.uploadFile(mediaFile(payload, media.filename))
+  }
+  const job = await engine.createJob({
+    account: String(ownerId),
+    media_path: mediaPath,
+    language: project.language || null,
+    script: (project.script as 'native' | 'roman' | 'both') || 'native',
+    trim: project.autoTrim ? {} : null,
+    // one shared pool: captions and trim of the same job are charged once (lib/minutes.ts debitJob)
+    quota: { caption_seconds: left.seconds, trim_seconds: left.seconds, translit_seconds: left.seconds },
+    idempotency_key: `project:${projectId}:${project.updatedAt}`,
+    routing, // engine RoutingProfile (vaakya-providers routing.rs); ignored by engines that predate it
+    providers,
+    ...(own ? { provider: { kind: own.provider, base_url: own.baseUrl, api_key: own.key, model: own.model } } : {}),
+  } as never)
+  await payload.update({
+    collection: 'projects',
+    id: projectId,
+    data: { status: 'queued', engineJobId: job.id, engineMediaPath: mediaPath, error: null, asrProvider: own ? own.provider : 'vaakya' },
+    overrideAccess: true,
+  })
+  return job.id
+}
+
+/** Pull the engine job state into the project; debit usage exactly once. */
+export async function syncProject(payload: Payload, projectId: string | number, engine = new EngineClient()) {
+  const project = await payload.findByID({ collection: 'projects', id: projectId, depth: 0, overrideAccess: true })
+  if (!project.engineJobId || project.status === 'done') return project
+  const job = await engine.getJob(project.engineJobId)
+  const ownerId = project.owner as string | number
+  if (job.status === 'done' && job.result) {
+    await debitJob(payload, ownerId, job.result.usage, project.asrProvider && project.asrProvider !== 'vaakya' ? 'byok' : 'minutes')
+    return payload.update({
+      collection: 'projects',
+      id: projectId,
+      overrideAccess: true,
+      data: {
+        status: 'done',
+        transcript: job.result.transcript,
+        captions: { native: job.result.cues, roman: job.result.cues_roman ?? null, warnings: job.result.warnings },
+        trimPlan: job.result.trim ?? null,
+        srt: job.result.srt_roman || job.result.srt,
+        words: job.result.transcript.words as never,
+        durationSec: job.result.transcript.duration,
+      },
+    })
+  }
+  if (job.status === 'failed') {
+    return payload.update({
+      collection: 'projects',
+      id: projectId,
+      overrideAccess: true,
+      data: { status: 'failed', error: `${job.error_code}: ${job.error}` },
+    })
+  }
+  return payload.update({
+    collection: 'projects',
+    id: projectId,
+    overrideAccess: true,
+    data: { status: job.status === 'running' ? 'processing' : 'queued' },
+  })
+}

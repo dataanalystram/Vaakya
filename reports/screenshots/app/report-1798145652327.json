@@ -1,0 +1,222 @@
+[
+  {
+    "name": "desktop-sign-in",
+    "url": "/sign-in",
+    "errors": []
+  },
+  {
+    "name": "desktop-sign-up",
+    "url": "/sign-up?plan=pro&lang=hi",
+    "errors": []
+  },
+  {
+    "name": "desktop-welcome",
+    "url": "/welcome",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard-tour",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-ai",
+    "url": "/settings/ai",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-language-ai",
+    "url": "/settings",
+    "errors": []
+  },
+  {
+    "name": "desktop-new",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "desktop-new-language-picker",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "desktop-plans",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "desktop-styles",
+    "url": "/styles",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor",
+    "url": "/editor/6",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-style",
+    "url": "/editor/6?tool=style",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-font",
+    "url": "/editor/6?tool=font",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-trim",
+    "url": "/editor/6?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-music",
+    "url": "/editor/6?tool=music",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-export",
+    "url": "/editor/6?tool=export",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-ai",
+    "url": "/editor/6?tool=ai",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-text",
+    "url": "/editor/6?tool=text",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-trim-cuts",
+    "url": "/editor/6?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-word-edit",
+    "url": "/editor/6",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-tour",
+    "url": "/editor/6",
+    "errors": []
+  },
+  {
+    "name": "mobile-sign-in",
+    "url": "/sign-in",
+    "errors": []
+  },
+  {
+    "name": "mobile-sign-up",
+    "url": "/sign-up?plan=pro&lang=hi",
+    "errors": []
+  },
+  {
+    "name": "mobile-welcome",
+    "url": "/welcome",
+    "errors": []
+  },
+  {
+    "name": "mobile-dashboard-tour",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "mobile-dashboard",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-ai",
+    "url": "/settings/ai",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-language-ai",
+    "url": "/settings",
+    "errors": []
+  },
+  {
+    "name": "mobile-new",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "mobile-new-language-picker",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "mobile-plans",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "mobile-styles",
+    "url": "/styles",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor",
+    "url": "/editor/7",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-style",
+    "url": "/editor/7?tool=style",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-font",
+    "url": "/editor/7?tool=font",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-trim",
+    "url": "/editor/7?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-music",
+    "url": "/editor/7?tool=music",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-export",
+    "url": "/editor/7?tool=export",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-ai",
+    "url": "/editor/7?tool=ai",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-text",
+    "url": "/editor/7?tool=text",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-trim-cuts",
+    "url": "/editor/7?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-word-edit",
+    "url": "/editor/7",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-tour",
+    "url": "/editor/7",
+    "errors": []
+  }
+]

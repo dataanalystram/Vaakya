@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-web",
+  "description": "Production web app only (exact origin, https). Same on-device commands as the shell, minus online check / navigation to the web app; plus a way back to the offline shell. A non-default web URL gets an equivalent capability added at run time (src/lib.rs), https or localhost only.",
+  "windows": ["main"],
+  "platforms": ["linux", "macOS", "windows", "iOS", "android"],
+  "remote": { "urls": ["https://vaakya.pages.dev/*"] },
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-app-info",
+    "allow-device-caps",
+    "allow-open-offline-shell",
+    "allow-pick-media",
+    "allow-pick-export-path",
+    "allow-save-text",
+    "allow-probe-media",
+    "allow-list-models",
+    "allow-download-model",
+    "allow-cancel-download",
+    "allow-delete-model",
+    "allow-transcribe-local",
+    "allow-transcribe-pcm",
+    "allow-export-local"
+  ]
+}

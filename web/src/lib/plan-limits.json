@@ -1,0 +1,520 @@
+{
+ "version": "2026-12-23",
+ "currency": "INR",
+ "prices_include_gst": true,
+ "source": "scripts/build_unit_economics.py -> reports/COST_AND_PRICING.md",
+ "global_rules": {
+  "uploads": "browser/app uploads go directly to R2 with presigned S3 multipart (64 MiB parts, resumable, ListParts to resume); Workers never proxy media (zone request body limit 100 MB on Free/Pro)",
+  "asr_upload": "only 16 kHz mono audio is uploaded for captioning (~1.9 MB/min); video stays on device unless the user enables cloud sync/cloud export",
+  "multipart_abort_days": 1,
+  "r2_default_multipart_expiry_days": 7,
+  "quota_exceeded": "new uploads blocked with a clear message; editing/export of existing projects keeps working; device-local mode always available",
+  "cloud_export_max": "1080p30; 4K and 60 fps exports render on device",
+  "byok": "jobs on a user key or local model do not use pool minutes; we still meter storage, cloud export and a fair-use BYOK cap; server alignment is used only when the provider returns no word times",
+  "api_fallback_cap": 0.1
+ },
+ "plans": [
+  {
+   "id": "free",
+   "name": "Free",
+   "kind": "free",
+   "price_inr": {
+    "web": 0,
+    "app": 0
+   },
+   "minutes": 10,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 1,
+   "cloud_export_min_1080p30": 0,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 600,
+   "byok_server_align_cap_min": 20,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": "n/a"
+   },
+   "retention_days": 3,
+   "retention_rule": "media auto-deleted 3 days after upload; project data (captions/edits) kept 180 days after last open",
+   "max_upload_gb": 2,
+   "max_resolution": "1080p",
+   "fps": 30,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "txt"
+    ],
+    "audio": []
+   },
+   "bitrate_presets": [
+    "standard"
+   ],
+   "mcp_access": "read",
+   "devices": 2,
+   "custom_fonts": 1
+  },
+  {
+   "id": "starter",
+   "name": "Starter",
+   "kind": "pass",
+   "price_inr": {
+    "web": 15,
+    "app": 29
+   },
+   "minutes": 20,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 2,
+   "cloud_export_min_1080p30": 0,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 300,
+   "byok_server_align_cap_min": 10,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.273,
+    "Google Play 15%": 0.62,
+    "Apple SBP 15%": 0.62,
+    "Apple standard 30%": 0.521
+   },
+   "retention_days": 7,
+   "retention_rule": "media kept for the 7-day pass + 7 days, then deleted",
+   "max_upload_gb": 4,
+   "max_resolution": "1080p",
+   "fps": 30,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264",
+     "mov_h264",
+     "webm_vp9"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "ass",
+     "txt",
+     "json_words"
+    ],
+    "audio": [
+     "m4a_aac",
+     "wav"
+    ]
+   },
+   "bitrate_presets": [
+    "standard",
+    "high"
+   ],
+   "mcp_access": "full",
+   "devices": 2,
+   "custom_fonts": 2,
+   "period_days": 7,
+   "once_per_account": true
+  },
+  {
+   "id": "week",
+   "name": "Week Pass",
+   "kind": "pass",
+   "price_inr": {
+    "web": 59,
+    "app": 79
+   },
+   "minutes": 45,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 10,
+   "cloud_export_min_1080p30": 20,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 1200,
+   "byok_server_align_cap_min": 60,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.258,
+    "Google Play 15%": 0.372,
+    "Apple SBP 15%": 0.372,
+    "Apple standard 30%": 0.229
+   },
+   "retention_days": 7,
+   "retention_rule": "media kept for the 7-day pass + 7 days, then deleted",
+   "max_upload_gb": 4,
+   "max_resolution": "1080p",
+   "fps": 60,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264",
+     "mov_h264",
+     "webm_vp9"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "ass",
+     "txt",
+     "json_words"
+    ],
+    "audio": [
+     "m4a_aac",
+     "wav"
+    ]
+   },
+   "bitrate_presets": [
+    "standard",
+    "high"
+   ],
+   "mcp_access": "full",
+   "devices": 3,
+   "custom_fonts": 5,
+   "period_days": 7,
+   "once_per_account": false
+  },
+  {
+   "id": "creator",
+   "name": "Creator",
+   "kind": "sub",
+   "price_inr": {
+    "web": 249,
+    "app": 299
+   },
+   "minutes": 150,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 25,
+   "cloud_export_min_1080p30": 60,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 3000,
+   "byok_server_align_cap_min": 120,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.307,
+    "Google Play 15%": 0.351,
+    "Apple SBP 15%": 0.351,
+    "Apple standard 30%": 0.203
+   },
+   "retention_days": 7,
+   "retention_rule": "media kept while subscribed; 7-day read/download-only grace after lapse, then deleted",
+   "max_upload_gb": 10,
+   "max_resolution": "1080p",
+   "fps": 60,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264",
+     "mov_h264",
+     "webm_vp9"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "ass",
+     "txt",
+     "json_words"
+    ],
+    "audio": [
+     "m4a_aac",
+     "wav"
+    ]
+   },
+   "bitrate_presets": [
+    "standard",
+    "high",
+    "max"
+   ],
+   "mcp_access": "full",
+   "devices": 3,
+   "custom_fonts": 25,
+   "price_inr_yearly": {
+    "web": 2490,
+    "app": 2990
+   },
+   "worst_case_margin_yearly": {
+    "web (Razorpay)": 0.234,
+    "Google Play 15%": 0.273,
+    "Apple SBP 15%": 0.273,
+    "Apple standard 30%": 0.106
+   },
+   "period_days": 30
+  },
+  {
+   "id": "pro",
+   "name": "Pro",
+   "kind": "sub",
+   "price_inr": {
+    "web": 449,
+    "app": 599
+   },
+   "minutes": 420,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 50,
+   "cloud_export_min_1080p30": 90,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 6000,
+   "byok_server_align_cap_min": 240,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.264,
+    "Google Play 15%": 0.38,
+    "Apple SBP 15%": 0.38,
+    "Apple standard 30%": 0.243
+   },
+   "retention_days": 7,
+   "retention_rule": "media kept while subscribed; 7-day read/download-only grace after lapse, then deleted",
+   "max_upload_gb": 25,
+   "max_resolution": "2160p",
+   "fps": 60,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264",
+     "mp4_hevc",
+     "mov_h264",
+     "webm_vp9"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "ass",
+     "txt",
+     "json_words"
+    ],
+    "audio": [
+     "m4a_aac",
+     "wav",
+     "mp3"
+    ],
+    "alpha": [
+     "mov_prores4444_captions_only",
+     "webm_vp9_alpha_captions_only"
+    ]
+   },
+   "bitrate_presets": [
+    "standard",
+    "high",
+    "max",
+    "custom"
+   ],
+   "mcp_access": "full",
+   "devices": 5,
+   "custom_fonts": 60,
+   "price_inr_yearly": {
+    "web": 4490,
+    "app": 5990
+   },
+   "worst_case_margin_yearly": {
+    "web (Razorpay)": 0.192,
+    "Google Play 15%": 0.31,
+    "Apple SBP 15%": 0.31,
+    "Apple standard 30%": 0.158
+   },
+   "period_days": 30
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "kind": "sub",
+   "price_inr": {
+    "web": 899,
+    "app": 1199
+   },
+   "minutes": 1200,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 100,
+   "cloud_export_min_1080p30": 120,
+   "device_export": "unlimited (rendered on the user's device/browser, up to max_resolution/fps)",
+   "byok_enabled": true,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 10000,
+   "byok_server_align_cap_min": 480,
+   "byok_providers": [
+    "groq",
+    "openai",
+    "gemini",
+    "deepgram",
+    "elevenlabs",
+    "assemblyai",
+    "sarvam",
+    "ollama_local",
+    "whisper_cpp_local"
+   ],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.264,
+    "Google Play 15%": 0.379,
+    "Apple SBP 15%": 0.379,
+    "Apple standard 30%": 0.244
+   },
+   "retention_days": 7,
+   "retention_rule": "media kept while subscribed; 7-day read/download-only grace after lapse, then deleted",
+   "max_upload_gb": 50,
+   "max_resolution": "2160p",
+   "fps": 60,
+   "watermark": false,
+   "export_formats": {
+    "video": [
+     "mp4_h264",
+     "mp4_hevc",
+     "mov_h264",
+     "webm_vp9"
+    ],
+    "captions": [
+     "srt",
+     "vtt",
+     "ass",
+     "txt",
+     "json_words"
+    ],
+    "audio": [
+     "m4a_aac",
+     "wav",
+     "mp3"
+    ],
+    "alpha": [
+     "mov_prores4444_captions_only",
+     "webm_vp9_alpha_captions_only"
+    ]
+   },
+   "bitrate_presets": [
+    "standard",
+    "high",
+    "max",
+    "custom"
+   ],
+   "mcp_access": "full",
+   "devices": 8,
+   "custom_fonts": 200,
+   "price_inr_yearly": {
+    "web": 8990,
+    "app": 11990
+   },
+   "worst_case_margin_yearly": {
+    "web (Razorpay)": 0.193,
+    "Google Play 15%": 0.31,
+    "Apple SBP 15%": 0.31,
+    "Apple standard 30%": 0.159
+   },
+   "period_days": 30
+  },
+  {
+   "id": "topup",
+   "name": "Top-up +120 min",
+   "kind": "topup",
+   "price_inr": {
+    "web": 49,
+    "app": 69
+   },
+   "minutes": 120,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 0,
+   "cloud_export_min_1080p30": 0,
+   "device_export": null,
+   "byok_enabled": false,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 0,
+   "byok_server_align_cap_min": 0,
+   "byok_providers": [],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.521,
+    "Google Play 15%": 0.617,
+    "Apple SBP 15%": 0.617,
+    "Apple standard 30%": 0.528
+   },
+   "never_expires": true,
+   "adds": "pool minutes only (not storage, not cloud-export cap)"
+  },
+  {
+   "id": "storage100",
+   "name": "Storage add-on +100 GB",
+   "kind": "addon",
+   "price_inr": {
+    "web": 349,
+    "app": 449
+   },
+   "minutes": 0,
+   "minutes_note": "one pool for captions + Auto Trim + cloud export; never called credits",
+   "storage_gb": 100,
+   "cloud_export_min_1080p30": 0,
+   "device_export": null,
+   "byok_enabled": false,
+   "byok_consumes_pool_minutes": false,
+   "byok_fair_use_min": 0,
+   "byok_server_align_cap_min": 0,
+   "byok_providers": [],
+   "byok_key_storage": "device keychain by default; optional server vault (AES-GCM, per-user key) for cloud jobs",
+   "worst_case_margin": {
+    "web (Razorpay)": 0.18,
+    "Google Play 15%": 0.272,
+    "Apple SBP 15%": 0.272,
+    "Apple standard 30%": 0.114
+   },
+   "stackable_max": 4,
+   "retention_rule": "on add-on lapse, media above the base quota is read/download-only for 7 days, then oldest-first deleted after 3 warnings",
+   "requires": "any paid subscription"
+  }
+ ]
+}

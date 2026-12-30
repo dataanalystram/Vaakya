@@ -1,0 +1,103 @@
+# Vaakya app Worker (Next.js 16 + Payload 3.97 via @opennextjs/cloudflare).
+#
+# STATUS: written 2026-12-27, NOT yet deployed or tested on Cloudflare. See docs/DEPLOY_CLOUDFLARE.md.
+#
+# Where this file lives: wrangler, `opennextjs-cloudflare` and Payload's `getPlatformProxy()` (payload.config.ts)
+# all look for the wrangler config in the app's working directory, so the deploy copies it into web/:
+#
+#     cp deploy/wrangler.toml web/wrangler.toml      # paths below are relative to web/
+#
+# deploy/wrangler.toml is the source of truth; web/wrangler.toml is a build-time copy.
+#
+# Secrets are NEVER written here. They are set by name with `wrangler secret put <NAME>` (list below).
+
+name = "vaakya"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-15"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+workers_dev = true          # https://vaakya.<subdomain>.workers.dev (account subdomain: vaakya.workers.dev)
+# account_id is taken from CLOUDFLARE_ACCOUNT_ID in the shell (deploy/cloudflare.json has it); not committed here.
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# OpenNext calls itself for revalidation / ISR; the service name must equal `name` above.
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "vaakya"
+
+[observability]
+enabled = true
+
+# ---------------------------------------------------------------------------------------------
+# D1 — Payload database. payload.config.ts uses binding name `D1` (sqliteD1Adapter({ binding: env.D1 })).
+# ---------------------------------------------------------------------------------------------
+[[d1_databases]]
+binding = "D1"
+database_name = "vaakya-db"
+database_id = "9ec9ec0b-d501-46cb-b512-b914f3bd05cd"
+# Schema is managed by Payload migrations (`payload migrate`), not by `wrangler d1 migrations`.
+
+# ---------------------------------------------------------------------------------------------
+# R2 — media + renders (Payload storage-r2 uses binding `R2` for collections `media` and `site-media`).
+# PLACEHOLDER: R2 is NOT enabled on the account yet (needs a one-time "Enable R2" in the dashboard,
+# card on file). Until then the binding stays commented out and Payload falls back to local disk,
+# which does NOT persist on Workers — uploads will not work in production until R2 is enabled.
+# After enabling:  npx wrangler r2 bucket create vaakya-media   then uncomment:
+# ---------------------------------------------------------------------------------------------
+# [[r2_buckets]]
+# binding = "R2"
+# bucket_name = "vaakya-media"
+#
+# Optional, for OpenNext ISR persistence across isolates (marketing pages use revalidate = 3600).
+# Also needs `incrementalCache: r2IncrementalCache` in web/open-next.config.ts.
+# [[r2_buckets]]
+# binding = "NEXT_INC_CACHE_R2_BUCKET"
+# bucket_name = "vaakya-next-cache"
+
+# ---------------------------------------------------------------------------------------------
+# Plain (non-secret) vars. NEXT_PUBLIC_* are inlined at BUILD time by Next.js — export them in the
+# shell before `opennextjs-cloudflare build` as well; setting them here only affects server code.
+# ---------------------------------------------------------------------------------------------
+[vars]
+NODE_ENV = "production"
+PRODUCT_NAME = "Vaakya"
+APP_URL = "https://vaakya.workers.dev"                 # replace with the real origin once a domain/route is set
+NEXT_PUBLIC_SITE_URL = "https://vaakya.workers.dev"    # canonical/sitemap origin (also needed at build time)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAAG-zjCiidFI87o46"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG-zjCiidFI87o46"
+EMAIL_ADAPTER = "resend"                               # "console" only logs mail (dev)
+COOKIE_SECURE = "1"
+HIBP_CHECK = "1"
+SITE_IMAGES_UNOPTIMIZED = "1"                          # no Cloudflare Images binding configured
+VAAKYA_ENGINE_URL = "https://engine.example.com"       # PLACEHOLDER: URL of the Rust engine (VPS/container), see docs
+# R2 S3-API settings (non-secret parts); only used once R2 is enabled:
+# R2_ACCOUNT_ID = "07828d76375451707881812c2d47bf62"
+# R2_BUCKET = "vaakya-media"
+
+# ---------------------------------------------------------------------------------------------
+# Secrets — set with `npx wrangler secret put <NAME>` (never commit values):
+#   PAYLOAD_SECRET            required  Payload/session signing secret (openssl rand -hex 32)
+#   BYOK_KEK                  required  base64 32-byte key wrapping user AI keys (openssl rand -base64 32)
+#   BYOK_KEK_OLD              optional  previous KEK during rotation
+#   TURNSTILE_SECRET          required  Turnstile widget secret (Cloudflare API GET /challenges/widgets/{sitekey})
+#   VAAKYA_ENGINE_TOKEN       required  shared HMAC key for signed app→engine requests (>=16 chars; same value on the engine)
+#   PREVIEW_SECRET            recommended  draft-preview links on the marketing site
+#   EMAIL_API_KEY             required when EMAIL_ADAPTER=resend
+#   EMAIL_FROM                recommended  e.g. "Vaakya <no-reply@yourdomain>" (sender must be verified with the provider)
+#   GOOGLE_CLIENT_ID          optional  "Continue with Google" (both must be set to enable)
+#   GOOGLE_CLIENT_SECRET      optional
+#   RAZORPAY_WEBHOOK_SECRET   required for web payments (India)
+#   STRIPE_WEBHOOK_SECRET     optional  if Stripe is enabled
+#   R2_ACCESS_KEY_ID          required once R2 is enabled (R2 S3 API token, for presigned multipart uploads)
+#   R2_SECRET_ACCESS_KEY      required once R2 is enabled
+# ---------------------------------------------------------------------------------------------
+
+# Optional staging environment (CLOUDFLARE_ENV=staging is honoured by payload.config.ts getPlatformProxy).
+# [env.staging]
+# name = "vaakya-staging"
+# [[env.staging.d1_databases]]
+# binding = "D1"
+# database_name = "vaakya-db-staging"
+# database_id = "<create with: npx wrangler d1 create vaakya-db-staging>"

@@ -1,0 +1,112 @@
+{
+ "reference_native": "नमस्ते दोस्तों आज हम एक नया वीडियो बना रहे हैं तो चलिए शुरू करते हैं मतलब ये बहुत पसंद है",
+ "reference_roman": "namaste doston aaj hum ek naya video bana rahe hain to chaliye shuru karte hain matlab ye bahut pasand hai",
+ "fluxocut_observed": "Namaste doston, aaj hum ek naya video bana rahe hain. to chaliye shuru karte hain matlab ye bahut pasand hai",
+ "fluxocut_vs_ref_roman": {
+  "wer": 0.0,
+  "cer": 0.0
+ },
+ "runs": [
+  {
+   "model": "tiny",
+   "audio_s": 6.9,
+   "asr_s": 1.1,
+   "wall_s": 1.3,
+   "rtf_x_realtime": 6.27,
+   "devanagari_share": 0.0,
+   "native": "Namaste in law store, Aayika make Namayave yomer on my channel. Do chaleesh o du kar dee hai, Madram yem evo ta samthet.",
+   "roman": "Namaste in law store, Aayika make Namayave yomer on my channel. Do chaleesh o du kar dee hai, Madram yem evo ta samthet.",
+   "native_vs_ref": {
+    "wer": 1.0,
+    "cer": 1.288
+   },
+   "roman_vs_ref": {
+    "wer": 1.1,
+    "cer": 0.604
+   },
+   "roman_vs_fluxocut": {
+    "wer": 1.1,
+    "cer": 0.604
+   },
+   "first_word_start_s": 0.0,
+   "n_words": 23
+  },
+  {
+   "model": "base",
+   "audio_s": 6.9,
+   "asr_s": 2.2,
+   "wall_s": 2.4,
+   "rtf_x_realtime": 3.14,
+   "devanagari_share": 1.74,
+   "native": "आप पेग लामी वियो मार नहें तो चले शो तूकार नहें नहें नहें नहो ता सानते",
+   "roman": "aap peg lami viyo maar nahen toh chale sho tukar nahen nahen nahen naho ta saante",
+   "native_vs_ref": {
+    "wer": 0.828,
+    "cer": 0.562
+   },
+   "roman_vs_ref": {
+    "wer": 1.0,
+    "cer": 0.623
+   },
+   "roman_vs_fluxocut": {
+    "wer": 1.0,
+    "cer": 0.623
+   },
+   "first_word_start_s": 0.0,
+   "n_words": 16
+  },
+  {
+   "model": "small-q5_1",
+   "audio_s": 6.9,
+   "asr_s": 9.3,
+   "wall_s": 13.7,
+   "rtf_x_realtime": 0.74,
+   "devanagari_share": 2.0,
+   "native": "तो ज़े शुगुखार देखे, माँ जाम ये बवुटा सांथे",
+   "roman": "toh ze shugukhar dekhe, maan jaam ye bavuta santhe",
+   "native_vs_ref": {
+    "wer": 0.931,
+    "cer": 0.699
+   },
+   "roman_vs_ref": {
+    "wer": 0.95,
+    "cer": 0.708
+   },
+   "roman_vs_fluxocut": {
+    "wer": 0.95,
+    "cer": 0.708
+   },
+   "first_word_start_s": 0.0,
+   "n_words": 9
+  },
+  {
+   "model": "large-v3-turbo-q5_0",
+   "audio_s": 6.9,
+   "asr_s": 46.8,
+   "wall_s": 56.4,
+   "rtf_x_realtime": 0.15,
+   "devanagari_share": 1.7,
+   "native": "नमस्ते दोस्तो, आई फमेक नहां इवियो बनारेखें. तो चले शुरु कर्देखें, मत लग ये बहुता सांगे.",
+   "roman": "namaste dosto, aayi phamek nahan iviyo banarekhen. toh chale shuru kardekhen, mat lag ye bahuta sange.",
+   "native_vs_ref": {
+    "wer": 0.586,
+    "cer": 0.274
+   },
+   "roman_vs_ref": {
+    "wer": 0.85,
+    "cer": 0.321
+   },
+   "roman_vs_fluxocut": {
+    "wer": 0.85,
+    "cer": 0.321
+   },
+   "first_word_start_s": 0.0,
+   "n_words": 16
+  }
+ ],
+ "translit_only": {
+  "roman": "namaste doston aaj hum ek naya vidiyo bana rahe hain toh chalie shuru karte hain matlab ye bahut pasand hai",
+  "wer": 0.15,
+  "cer": 0.038
+ }
+}

@@ -1,0 +1,20 @@
+# build output
+engine/target/
+target/
+node_modules/
+.next/
+.open-next/
+web/.wrangler/
+# local env + secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+# runtime logs (contain local dev session tokens)
+logs/
+*.log
+# large models are downloaded separately (docs/THIRD_PARTY.md)
+models/
+*.onnx
+*.gguf
+*.bin

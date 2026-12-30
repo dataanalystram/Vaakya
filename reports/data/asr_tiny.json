@@ -1,0 +1,159 @@
+[
+ {
+  "clip": "espeak_en.wav",
+  "lang": "en",
+  "model": "tiny",
+  "audio_s": 6.5,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 6.5,
+  "wer": 0.188,
+  "cer": 0.033,
+  "hyp": "Today we are going to talk about caption. Good caption make short video easier to follow."
+ },
+ {
+  "clip": "espeak_hi.wav",
+  "lang": "hi",
+  "model": "tiny",
+  "audio_s": 3.9,
+  "asr_s": 1.1,
+  "rtf_x_realtime": 3.55,
+  "wer": 1.0,
+  "cer": 1.032,
+  "hyp": "AIMO SOMBERFUTA, Shahei. MENGARRA HAFU."
+ },
+ {
+  "clip": "espeak_mr.wav",
+  "lang": "mr",
+  "model": "tiny",
+  "audio_s": 3.0,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 3.0,
+  "wer": 1.0,
+  "cer": 0.92,
+  "hyp": "Mahama Hitahi, Ape no Yametu."
+ },
+ {
+  "clip": "espeak_bn.wav",
+  "lang": "bn",
+  "model": "tiny",
+  "audio_s": 3.1,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 3.1,
+  "wer": 1.0,
+  "cer": 0.958,
+  "hyp": "Du Mi Kemo na cho, amin na da ti."
+ },
+ {
+  "clip": "espeak_pa.wav",
+  "lang": "pa",
+  "model": "tiny",
+  "audio_s": 2.4,
+  "asr_s": 0.9,
+  "rtf_x_realtime": 2.67,
+  "wer": 1.0,
+  "cer": 0.733,
+  "hyp": "P.H.L.T.K."
+ },
+ {
+  "clip": "espeak_gu.wav",
+  "lang": "gu",
+  "model": "tiny",
+  "audio_s": 2.6,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 2.6,
+  "wer": 1.0,
+  "cer": 1.071,
+  "hyp": "Kento. Fumajama. Su."
+ },
+ {
+  "clip": "espeak_or.wav",
+  "lang": "or",
+  "model": "tiny",
+  "audio_s": 2.8,
+  "asr_s": 2.5,
+  "rtf_x_realtime": 1.12,
+  "wer": 1.0,
+  "cer": 0.938,
+  "hyp": "Where Head"
+ },
+ {
+  "clip": "espeak_ta.wav",
+  "lang": "ta",
+  "model": "tiny",
+  "audio_s": 3.6,
+  "asr_s": 1.1,
+  "rtf_x_realtime": 3.27,
+  "wer": 0.722,
+  "cer": 0.432,
+  "hyp": "அன்னவிடுக்கு போல் என்று அம்மா நல்லாயிருக்குத்து..."
+ },
+ {
+  "clip": "espeak_te.wav",
+  "lang": "te",
+  "model": "tiny",
+  "audio_s": 3.8,
+  "asr_s": 1.7,
+  "rtf_x_realtime": 2.24,
+  "wer": 1.0,
+  "cer": 0.903,
+  "hyp": "ndi ki me duhādu ndi. chaa maagu di."
+ },
+ {
+  "clip": "espeak_kn.wav",
+  "lang": "kn",
+  "model": "tiny",
+  "audio_s": 3.2,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 3.2,
+  "wer": 1.0,
+  "cer": 0.96,
+  "hyp": "老千哈给丝你 忽茶一大"
+ },
+ {
+  "clip": "espeak_ml.wav",
+  "lang": "ml",
+  "model": "tiny",
+  "audio_s": 2.8,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 2.8,
+  "wer": 1.0,
+  "cer": 0.909,
+  "hyp": "也禁止了,也安, Malam."
+ },
+ {
+  "clip": "espeak_ur.wav",
+  "lang": "ur",
+  "model": "tiny",
+  "audio_s": 2.7,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 2.7,
+  "wer": 1.0,
+  "cer": 0.625,
+  "hyp": "اپکے سے پہمیٹیگ ہونکہ"
+ },
+ {
+  "clip": "trim_fixture_en.wav",
+  "lang": "en",
+  "model": "tiny",
+  "audio_s": 13.9,
+  "asr_s": 1.0,
+  "rtf_x_realtime": 13.9,
+  "wer": 0.04,
+  "cer": 0.025,
+  "hyp": "Welcome back to the channel. Today I want to show you. Today I want to show you a quick editing trick. Let's get started.",
+  "onset_err_ms_mean": 186,
+  "onset_matched": "2/5"
+ },
+ {
+  "clip": "venus_transiens_librivox.ogg",
+  "lang": "en",
+  "model": "tiny",
+  "audio_s": 74.8,
+  "asr_s": 3.5,
+  "rtf_x_realtime": 21.37,
+  "wer": 0.33,
+  "cer": 0.279,
+  "hyp": "Venus Transience by Amy Lowell read for librivox.org by Miss Averis. Tell me, was Venus more beautiful than you are when she topped the crinkled waves drifting shoreward on her plated shell? Was bodichelle's vision, fairer than mine, and were the painted rose buds he tossed his lady of better worth than the words I blow about you to cover your two great loveliness as with the gauze of misted silver. For me, you stand poised in the blue and buoyant air, sing-chured by bright winds, treading the sunlight, and the waves which precede you, ripple and stir, the sands at my feet. End of recording. This recording is in the public domain.",
+  "wer_poem_span": 0.088
+ }
+]

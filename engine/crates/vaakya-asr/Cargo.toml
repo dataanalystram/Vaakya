@@ -1,0 +1,34 @@
+[package]
+name = "vaakya-asr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["whisper"]
+whisper = ["dep:whisper-rs"]
+# AI4Bharat IndicConformer-600M (MIT) through ONNX Runtime (MIT), loaded at run
+# time (`load-dynamic`: no build-time download, no OpenSSL). Point ORT_DYLIB_PATH
+# at libonnxruntime.so (tested: official 1.32.0 aarch64; 1.22.0 lacks the ConvInteger kernel the int8 encoder needs) or put it in <model dir>/../onnxruntime/lib.
+# Off by default; enable with `--features indic-onnx`.
+indic-onnx = ["dep:ort"]
+
+[dependencies]
+vaakya-core = { path = "../vaakya-core" }
+whisper-rs = { workspace = true, optional = true }
+ort = { version = "=2.0.0-rc.10", optional = true, default-features = false, features = ["std", "load-dynamic"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[[example]]
+name = "asr_eval"
+required-features = ["indic-onnx", "whisper"]
+
+[[example]]
+name = "ctc_lm_eval"
+required-features = ["indic-onnx"]
+
+[[example]]
+name = "st_eval"
+required-features = ["indic-onnx", "whisper"]

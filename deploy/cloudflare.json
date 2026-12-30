@@ -1,0 +1,10 @@
+{
+  "account_id": "07828d76375451707881812c2d47bf62",
+  "auth": "Global API Key in Hark vault (secret 85298d52...), sent as X-Auth-Key + X-Auth-Email; never commit",
+  "turnstile": {"name": "Vaakya", "sitekey": "0x4AAAAAAG-zjCiidFI87o46", "mode": "managed", "domains": ["localhost", "vaakya.pages.dev"], "secret": "fetch via API GET /challenges/widgets/{sitekey}; set as TURNSTILE_SECRET env, never commit"},
+  "d1": {"name": "vaakya-db", "uuid": "9ec9ec0b-d501-46cb-b512-b914f3bd05cd"},
+  "workers_subdomain": "vaakya.workers.dev",
+  "pages": {"project": "vaakya", "url": "https://vaakya.pages.dev"},
+  "r2": "NOT enabled: Cloudflare requires enabling R2 in the dashboard (card on file; free 10 GB-month). Pending user.",
+  "created": "2026-12-23T23:10Z"
+}

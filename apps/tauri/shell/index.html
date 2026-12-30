@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Loading…</title>
+  <link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="brand">
+      <img src="icon.png" alt="" width="40" height="40" />
+      <h1 data-product-name>…</h1>
+    </header>
+
+    <section id="connecting" class="card">
+      <p class="status" id="status">Connecting…</p>
+      <div class="row">
+        <button id="retry" type="button" hidden>Try again</button>
+        <button id="stay-offline" type="button" class="ghost">Work offline</button>
+      </div>
+    </section>
+
+    <section id="offline" class="card" hidden>
+      <h2>Offline tools</h2>
+      <p class="hint">Everything here runs on this device. Captions need a downloaded speech model.</p>
+
+      <h3>1 · Speech model</h3>
+      <ul id="models" class="models"></ul>
+
+      <h3>2 · Media</h3>
+      <div class="row">
+        <button id="pick" type="button">Open video or audio…</button>
+        <span id="picked" class="mono"></span>
+      </div>
+      <pre id="probe" class="out" hidden></pre>
+
+      <h3>3 · Captions</h3>
+      <div class="row">
+        <label>Language
+          <select id="lang">
+            <option value="">Auto-detect</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="mr">Marathi</option>
+            <option value="bn">Bengali</option>
+            <option value="gu">Gujarati</option>
+            <option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="roman" /> Roman script</label>
+        <button id="transcribe" type="button" disabled>Make captions</button>
+      </div>
+      <pre id="captions" class="out" hidden></pre>
+
+      <h3>4 · Export</h3>
+      <div class="row">
+        <button id="save-srt" type="button" disabled>Save SRT…</button>
+        <button id="export-video" type="button" disabled>Export video (1080p30)…</button>
+      </div>
+      <p id="export-status" class="hint"></p>
+
+      <div class="row foot">
+        <button id="go-online" type="button" class="ghost">Open the full app</button>
+      </div>
+    </section>
+  </main>
+  <script src="shell.js"></script>
+</body>
+</html>

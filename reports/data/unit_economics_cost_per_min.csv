@@ -1,0 +1,32 @@
+component,usd_per_min,inr_per_min,note
+"ASR GPU self-host (A5000, avg util)",0.000300,0.0278,estimate
+"ASR GPU self-host (A5000, worst util)",0.000900,0.0835,estimate
+"ASR CPU IndicConformer RNNT (2 vCPU, 10% util)",0.000860,0.0798,RTF measured
+ASR CPU whisper turbo q5_0 (2 vCPU),0.004299,0.3989,RTF measured
+ASR CPU small q5_1 (2 vCPU),0.000711,0.0660,RTF measured; Indic quality too low
+ASR API Groq whisper turbo,0.000667,0.0619,list
+ASR API Sarvam STT,0.005281,0.4900,list
+ASR API ElevenLabs Scribe,0.003333,0.3093,list
+ASR API AssemblyAI Universal-2,0.002500,0.2320,list
+ASR API Deepgram Nova-3 multi,0.005800,0.5382,list
+ASR API Google Chirp 3,0.016000,1.4846,list
+Translit Rust rules (ours),0.000000,0.0000,CPU microseconds
+LLM polish (gpt-6-luna),0.000260,0.0241,token estimate
+Transient ASR audio in R2 (1 day + 2 Class A),0.000010,0.0009,egress $0
+Cloud export 1080p30 multi-track (CPU),0.006738,0.6252,MEASURED (contended) / util
+Cloud export 4K30 multi-track (CPU) - not offered,0.026952,2.5008,estimate; 4K renders on device
+"BYOK server alignment fallback (CPU, worst util)",0.000446,0.0414,estimate
+BYOK platform per minute,0.000020,0.0019,estimate
+POOL minute AVERAGE (GPU avg util + 30% LLM polish + transient audio),0.000388,0.0360,scenario (storage row is per GB-month)
+POOL minute WORST (GPU 10% util; 10% Sarvam fallback cap; 100% LLM polish; transient audio),0.001608,0.1492,scenario (storage row is per GB-month)
+POOL minute CPU-only launch (whisper turbo CPU measured + 30% polish + transient),0.004388,0.4071,scenario (storage row is per GB-month)
+POOL minute STRESS (not a policy case): 100% Deepgram + 100% polish,0.006070,0.5633,scenario (storage row is per GB-month)
+"CLOUD EXPORT minute (1080p30 multi-track, CPU, measured contended)",0.006738,0.6252,scenario (storage row is per GB-month)
+CLOUD EXPORT minute at 4K (stress only; 4K is device-only by policy),0.026952,2.5008,scenario (storage row is per GB-month)
+"STORAGE per GB-month worst (R2 Standard + 18 Class A/GB + 5,000 Class B/GB-month)",0.020381,1.8912,scenario (storage row is per GB-month)
+BYOK minute needing server alignment (worst),0.000446,0.0414,scenario (storage row is per GB-month)
+BYOK minute platform only (provider returned word times / on-device model),0.000020,0.0019,scenario (storage row is per GB-month)
+contribution per paying user/month INR,,186.20,BreakEven
+break-even: lean: part-time GPU pod + render box + Workers Paid + Neon + email (ESTIMATE),,fixed 25000 -> 135 paying / 1485 total,BreakEven
+break-even: small team tooling + infra (ESTIMATE),,fixed 100000 -> 538 paying / 5918 total,BreakEven
+break-even: with 3-4 salaries (ESTIMATE),,fixed 500000 -> 2686 paying / 29546 total,BreakEven

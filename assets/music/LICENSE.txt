@@ -1,0 +1,5 @@
+Vaakya Originals music library
+
+These tracks were synthesised from scratch with ffmpeg (scripts/make_music.py); they contain no samples or
+third-party recordings. To the extent possible under law, the Vaakya authors waive all copyright and related
+rights to these tracks under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,3039 @@
+{
+ "backend": "whisper",
+ "measured": "2026-12-24 21:06 UTC",
+ "host": "aarch64, 2 vCPU, 7 GB RAM, no GPU (shared with other jobs; see load_avg)",
+ "clip": {
+  "summary": {
+   "asr_s": 50.171763223,
+   "audio_s": 6.8730625,
+   "backend": "whisper",
+   "load_s": 10.996958089,
+   "peak_rss_mb": 945.56640625,
+   "rtf_x": 0.13699065088566023,
+   "summary": true,
+   "wall_s": 61.5,
+   "load_avg_before": [
+    "1.98",
+    "2.25",
+    "1.72"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 1,
+    "native_wer": 0.586,
+    "native_cer": 0.274,
+    "roman_wer": 0.85,
+    "roman_cer": 0.321
+   }
+  },
+  "items": [
+   {
+    "file": "hindi_test_clip.mp4",
+    "lang": "hi",
+    "audio_s": 6.87,
+    "asr_s": 50.17,
+    "hyp": "नमस्ते दोस्तो, आई फमेक नहां इवियो बनारेखें. तो चले शुरु कर्देखें, मत लग ये बहुता सांगे.",
+    "roman": "namaste dosto, aayi phamek nahan iviyo banarekhen. toh chale shuru kardekhen, mat lag ye bahuta sange.",
+    "native": {
+     "wer": 0.586,
+     "cer": 0.274
+    },
+    "roman_vs_ref": {
+     "wer": 0.85,
+     "cer": 0.321
+    },
+    "ref_roman_kind": "gold",
+    "n_words": 16,
+    "first_word": {
+     "end": 0.46,
+     "prob": 0.7568325996398926,
+     "start": 0.0,
+     "text": "नमस्ते"
+    },
+    "last_word": {
+     "end": 6.56,
+     "prob": 0.6907554268836975,
+     "start": 5.97,
+     "text": "सांगे."
+    },
+    "roman_vs_fluxocut": {
+     "wer": 0.85,
+     "cer": 0.321
+    },
+    "words": [
+     {
+      "end": 0.46,
+      "prob": 0.7568325996398926,
+      "start": 0.0,
+      "text": "नमस्ते"
+     },
+     {
+      "end": 1.0,
+      "prob": 0.8196185827255249,
+      "start": 0.46,
+      "text": "दोस्तो,"
+     },
+     {
+      "end": 1.18,
+      "prob": 0.6545990705490112,
+      "start": 1.0,
+      "text": "आई"
+     },
+     {
+      "end": 1.6,
+      "prob": 0.6428586840629578,
+      "start": 1.18,
+      "text": "फमेक"
+     },
+     {
+      "end": 1.9,
+      "prob": 0.524791955947876,
+      "start": 1.6,
+      "text": "नहां"
+     },
+     {
+      "end": 2.35,
+      "prob": 0.5764506459236145,
+      "start": 1.9,
+      "text": "इवियो"
+     },
+     {
+      "end": 3.12,
+      "prob": 0.6407918334007263,
+      "start": 2.35,
+      "text": "बनारेखें."
+     },
+     {
+      "end": 3.31,
+      "prob": 0.7569400668144226,
+      "start": 3.12,
+      "text": "तो"
+     },
+     {
+      "end": 3.6,
+      "prob": 0.8864725828170776,
+      "start": 3.31,
+      "text": "चले"
+     },
+     {
+      "end": 3.97,
+      "prob": 0.6787888407707214,
+      "start": 3.6,
+      "text": "शुरु"
+     },
+     {
+      "end": 4.92,
+      "prob": 0.7473533153533936,
+      "start": 3.97,
+      "text": "कर्देखें,"
+     },
+     {
+      "end": 5.12,
+      "prob": 0.7732440233230591,
+      "start": 4.92,
+      "text": "मत"
+     },
+     {
+      "end": 5.3,
+      "prob": 0.5993436574935913,
+      "start": 5.12,
+      "text": "लग"
+     },
+     {
+      "end": 5.49,
+      "prob": 0.48047733306884766,
+      "start": 5.3,
+      "text": "ये"
+     },
+     {
+      "end": 5.97,
+      "prob": 0.7727075219154358,
+      "start": 5.49,
+      "text": "बहुता"
+     },
+     {
+      "end": 6.56,
+      "prob": 0.6907554268836975,
+      "start": 5.97,
+      "text": "सांगे."
+     }
+    ]
+   }
+  ]
+ },
+ "fleurs_world": {
+  "summary": {
+   "backend": "whisper",
+   "model": "ggml-large-v3-turbo-q5_0.bin",
+   "summary": true,
+   "batches": 11,
+   "load_s": 32.03,
+   "audio_s": 763.58,
+   "asr_s": 5671.009528778,
+   "peak_rss_mb": 967.6484375,
+   "failed_files": 0,
+   "rtf_x": 0.1346462205935559,
+   "wall_s": 5864.9,
+   "load_avg_before": [
+    "6.76",
+    "6.95",
+    "4.61"
+   ]
+  },
+  "pooled": {
+   "en": {
+    "n": 5,
+    "native_wer": 0.078,
+    "native_cer": 0.025,
+    "audio_s": 40.9,
+    "asr_s": 434.4,
+    "rtf_x": 0.094
+   },
+   "es": {
+    "n": 5,
+    "native_wer": 0.015,
+    "native_cer": 0.003,
+    "audio_s": 63.1,
+    "asr_s": 525.8,
+    "rtf_x": 0.12
+   },
+   "fr": {
+    "n": 5,
+    "native_wer": 0.141,
+    "native_cer": 0.048,
+    "audio_s": 60.4,
+    "asr_s": 437.5,
+    "rtf_x": 0.138
+   },
+   "de": {
+    "n": 5,
+    "native_wer": 0.026,
+    "native_cer": 0.004,
+    "audio_s": 62.1,
+    "asr_s": 321.4,
+    "rtf_x": 0.193
+   },
+   "pt": {
+    "n": 5,
+    "native_wer": 0.064,
+    "native_cer": 0.03,
+    "audio_s": 63.2,
+    "asr_s": 444.5,
+    "rtf_x": 0.142
+   },
+   "ar": {
+    "n": 5,
+    "native_wer": 0.155,
+    "native_cer": 0.032,
+    "audio_s": 57.4,
+    "asr_s": 513.0,
+    "rtf_x": 0.112
+   },
+   "zh": {
+    "n": 5,
+    "native_wer": 0.75,
+    "native_cer": 0.11,
+    "audio_s": 60.8,
+    "asr_s": 339.3,
+    "rtf_x": 0.179
+   },
+   "ja": {
+    "n": 5,
+    "native_wer": 0.875,
+    "native_cer": 0.1,
+    "audio_s": 62.1,
+    "asr_s": 486.3,
+    "rtf_x": 0.128
+   },
+   "ko": {
+    "n": 5,
+    "native_wer": 0.211,
+    "native_cer": 0.041,
+    "audio_s": 56.9,
+    "asr_s": 423.7,
+    "rtf_x": 0.134
+   },
+   "ru": {
+    "n": 5,
+    "native_wer": 0.0,
+    "native_cer": 0.0,
+    "audio_s": 64.4,
+    "asr_s": 481.3,
+    "rtf_x": 0.134
+   },
+   "id": {
+    "n": 5,
+    "native_wer": 0.067,
+    "native_cer": 0.018,
+    "audio_s": 47.5,
+    "asr_s": 512.0,
+    "rtf_x": 0.093
+   },
+   "tr": {
+    "n": 5,
+    "native_wer": 0.084,
+    "native_cer": 0.026,
+    "audio_s": 70.1,
+    "asr_s": 447.6,
+    "rtf_x": 0.157
+   },
+   "vi": {
+    "n": 5,
+    "native_wer": 0.048,
+    "native_cer": 0.02,
+    "audio_s": 54.7,
+    "asr_s": 304.4,
+    "rtf_x": 0.18
+   }
+  },
+  "items": [
+   {
+    "file": "1003119935936341070.wav",
+    "lang": "en",
+    "failed": false,
+    "audio_s": 10.56,
+    "asr_s": 95.08,
+    "hyp": "However, due to the slow communication channels, styles in the West could lag behind by 25-30 years.",
+    "roman": "",
+    "native": {
+     "wer": 0.105,
+     "cer": 0.04
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "en",
+    "n_words": 17,
+    "first_word": {
+     "end": 2.07,
+     "prob": 0.8746568560600281,
+     "start": 0.02,
+     "text": "However,"
+    },
+    "last_word": {
+     "end": 10.56,
+     "prob": 0.7903326749801636,
+     "start": 10.55,
+     "text": "years."
+    }
+   },
+   {
+    "file": "10052240106321793346.wav",
+    "lang": "en",
+    "failed": false,
+    "audio_s": 8.76,
+    "asr_s": 87.86,
+    "hyp": "All nouns alongside the words say for you always begin with a capital letter even in the middle of a sentence.",
+    "roman": "",
+    "native": {
+     "wer": 0.095,
+     "cer": 0.028
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "en",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.37,
+     "prob": 0.7986240386962891,
+     "start": 0.12,
+     "text": "All"
+    },
+    "last_word": {
+     "end": 8.76,
+     "prob": 0.9172096252441406,
+     "start": 7.35,
+     "text": "sentence."
+    }
+   },
+   {
+    "file": "10167324587744183095.wav",
+    "lang": "en",
+    "failed": false,
+    "audio_s": 11.46,
+    "asr_s": 73.19,
+    "hyp": "To the north and within easy reach is the romantic and fascinating town of Cintra and which was made famous to foreigners after a glowing account of its splendor as recorded by Lord Byron.",
+    "roman": "",
+    "native": {
+     "wer": 0.091,
+     "cer": 0.022
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "en",
+    "n_words": 34,
+    "first_word": {
+     "end": 0.32,
+     "prob": 0.8743000030517578,
+     "start": 0.02,
+     "text": "To"
+    },
+    "last_word": {
+     "end": 11.46,
+     "prob": 0.9791030883789062,
+     "start": 11.01,
+     "text": "Byron."
+    }
+   },
+   {
+    "file": "10197164397713068203.wav",
+    "lang": "en",
+    "failed": false,
+    "audio_s": 5.76,
+    "asr_s": 89.49,
+    "hyp": "The cabbage juice changes color depending on how acidic, basic, alkaline the chemical is.",
+    "roman": "",
+    "native": {
+     "wer": 0.067,
+     "cer": 0.034
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "en",
+    "n_words": 14,
+    "first_word": {
+     "end": 0.3,
+     "prob": 0.9369829893112183,
+     "start": 0.02,
+     "text": "The"
+    },
+    "last_word": {
+     "end": 5.76,
+     "prob": 0.9363822340965271,
+     "start": 4.88,
+     "text": "is."
+    }
+   },
+   {
+    "file": "10233995782544396174.wav",
+    "lang": "en",
+    "failed": false,
+    "audio_s": 4.32,
+    "asr_s": 88.75,
+    "hyp": "Many people don't think about them as dinosaurs because they have feathers and can fly.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "en",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.23,
+     "prob": 0.9025954008102417,
+     "start": 0.02,
+     "text": "Many"
+    },
+    "last_word": {
+     "end": 3.74,
+     "prob": 0.9355626106262207,
+     "start": 3.4,
+     "text": "fly."
+    }
+   },
+   {
+    "file": "1001146817223348054.wav",
+    "lang": "es",
+    "failed": false,
+    "audio_s": 12.84,
+    "asr_s": 127.09,
+    "hyp": "Se recomienda enfáticamente a los viajeros que se informen sobre cualquier riesgo del clima extremo en el área que visitan, dado que ello puede afectar sus planes de viaje.",
+    "roman": "",
+    "native": {
+     "wer": 0.034,
+     "cer": 0.006
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "es",
+    "n_words": 29,
+    "first_word": {
+     "end": 0.27,
+     "prob": 0.8065567016601562,
+     "start": 0.05,
+     "text": "Se"
+    },
+    "last_word": {
+     "end": 12.84,
+     "prob": 0.9164454936981201,
+     "start": 12.33,
+     "text": "viaje."
+    }
+   },
+   {
+    "file": "10050510856477907332.wav",
+    "lang": "es",
+    "failed": false,
+    "audio_s": 21.36,
+    "asr_s": 99.57,
+    "hyp": "El uso adecuado de los blogs puede empoderar a los alumnos para que sean más analíticos y críticos a través de la respuesta activa a los contenidos de Internet. Pueden definir sus posturas en el contexto de los escritos de otros, además de establecer sus perspectivas sobre temas específicos. ORAVEC 2002",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "es",
+    "n_words": 51,
+    "first_word": {
+     "end": 0.28,
+     "prob": 0.5357067584991455,
+     "start": 0.26,
+     "text": "El"
+    },
+    "last_word": {
+     "end": 19.86,
+     "prob": 0.803489625453949,
+     "start": 18.78,
+     "text": "2002"
+    }
+   },
+   {
+    "file": "1008205615316519958.wav",
+    "lang": "es",
+    "failed": false,
+    "audio_s": 9.72,
+    "asr_s": 96.84,
+    "hyp": "Fue tanta la cantidad de gente que se concentró que no todos pudieron acceder al funeral en la plaza de San Pedro.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "es",
+    "n_words": 22,
+    "first_word": {
+     "end": 0.45,
+     "prob": 0.8486466407775879,
+     "start": 0.04,
+     "text": "Fue"
+    },
+    "last_word": {
+     "end": 8.76,
+     "prob": 0.8635798692703247,
+     "start": 8.34,
+     "text": "Pedro."
+    }
+   },
+   {
+    "file": "10084850086754329587.wav",
+    "lang": "es",
+    "failed": false,
+    "audio_s": 8.58,
+    "asr_s": 92.64,
+    "hyp": "Esto parece tener sentido, ya que en la Tierra no se percibe su movimiento, ¿cierto?",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "es",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.58,
+     "prob": 0.7412025332450867,
+     "start": 0.28,
+     "text": "Esto"
+    },
+    "last_word": {
+     "end": 6.4,
+     "prob": 0.9710733294487,
+     "start": 5.88,
+     "text": "¿cierto?"
+    }
+   },
+   {
+    "file": "10107325335956726764.wav",
+    "lang": "es",
+    "failed": false,
+    "audio_s": 10.62,
+    "asr_s": 109.62,
+    "hyp": "Carpaneo participó en dos carreras individuales del campeonato aparte de la competencia del miércoles.",
+    "roman": "",
+    "native": {
+     "wer": 0.071,
+     "cer": 0.01
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "es",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9608358144760132,
+     "start": 0.28,
+     "text": "Carpaneo"
+    },
+    "last_word": {
+     "end": 10.62,
+     "prob": 0.9386283159255981,
+     "start": 7.48,
+     "text": "miércoles."
+    }
+   },
+   {
+    "file": "10043298898524273336.wav",
+    "lang": "fr",
+    "failed": false,
+    "audio_s": 10.2,
+    "asr_s": 78.91,
+    "hyp": "L'accident a eu lieu en terrain montagneux et il semblerait que cela ait été causé par un incendie malveillant.",
+    "roman": "",
+    "native": {
+     "wer": 0.1,
+     "cer": 0.009
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "fr",
+    "n_words": 19,
+    "first_word": {
+     "end": 1.26,
+     "prob": 0.9484585523605347,
+     "start": 0.12,
+     "text": "L'accident"
+    },
+    "last_word": {
+     "end": 8.68,
+     "prob": 0.990523636341095,
+     "start": 7.89,
+     "text": "malveillant."
+    }
+   },
+   {
+    "file": "10097171356371990207.wav",
+    "lang": "fr",
+    "failed": false,
+    "audio_s": 23.4,
+    "asr_s": 116.18,
+    "hyp": "Nous sommes d'accord avec la déclaration de l'USOC, Comité Olympique des Etats-Unis, selon laquelle les intérêts de nos athlètes et de nos clubs ainsi que de leur sport pour être mieux servis. Cela peut être fait en allant de l'avant et en procédant plutôt à des changements significatifs au sein de notre organisation qu'à la révocation d'accréditation.",
+    "roman": "",
+    "native": {
+     "wer": 0.034,
+     "cer": 0.02
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "fr",
+    "n_words": 57,
+    "first_word": {
+     "end": 0.47,
+     "prob": 0.833015501499176,
+     "start": 0.03,
+     "text": "Nous"
+    },
+    "last_word": {
+     "end": 20.7,
+     "prob": 0.9738444089889526,
+     "start": 19.91,
+     "text": "d'accréditation."
+    }
+   },
+   {
+    "file": "10138021779681596478.wav",
+    "lang": "fr",
+    "failed": false,
+    "audio_s": 8.28,
+    "asr_s": 78.35,
+    "hyp": "Il a ajouté qu'on ne devrait cependant pas leur demander d'assumer des obligations qui dépassent leur stade de développement, leurs responsabilités et leurs capacités.",
+    "roman": "",
+    "native": {
+     "wer": 0.231,
+     "cer": 0.025
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "fr",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.11,
+     "prob": 0.8231598734855652,
+     "start": 0.0,
+     "text": "Il"
+    },
+    "last_word": {
+     "end": 8.28,
+     "prob": 0.9952033162117004,
+     "start": 7.49,
+     "text": "capacités."
+    }
+   },
+   {
+    "file": "10143749263702132703.wav",
+    "lang": "fr",
+    "failed": false,
+    "audio_s": 10.2,
+    "asr_s": 98.65,
+    "hyp": "L'urgissement du tigre ne ressemble pas au gissement en plus du lion, mais plutôt à une phrase dans les mots sur les cris et des grondements.",
+    "roman": "",
+    "native": {
+     "wer": 0.308,
+     "cer": 0.131
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "fr",
+    "n_words": 26,
+    "first_word": {
+     "end": 0.68,
+     "prob": 0.6808974742889404,
+     "start": 0.05,
+     "text": "L'urgissement"
+    },
+    "last_word": {
+     "end": 8.26,
+     "prob": 0.7714120149612427,
+     "start": 7.45,
+     "text": "grondements."
+    }
+   },
+   {
+    "file": "10166091086920486572.wav",
+    "lang": "fr",
+    "failed": false,
+    "audio_s": 8.34,
+    "asr_s": 65.42,
+    "hyp": "Le même mois, un autre avion de ligne a fait une sortie de piste à Machad et heurté un mur, tuant ainsi 17 personnes.",
+    "roman": "",
+    "native": {
+     "wer": 0.154,
+     "cer": 0.098
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "fr",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.16,
+     "prob": 0.5360614061355591,
+     "start": 0.11,
+     "text": "Le"
+    },
+    "last_word": {
+     "end": 8.34,
+     "prob": 0.9338339567184448,
+     "start": 7.47,
+     "text": "personnes."
+    }
+   },
+   {
+    "file": "10004059102127011984.wav",
+    "lang": "de",
+    "failed": false,
+    "audio_s": 17.94,
+    "asr_s": 75.37,
+    "hyp": "Für die besten Aussichten auf Hongkong sollten sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "de",
+    "n_words": 18,
+    "first_word": {
+     "end": 0.8,
+     "prob": 0.713290274143219,
+     "start": 0.0,
+     "text": "Für"
+    },
+    "last_word": {
+     "end": 17.94,
+     "prob": 0.9751492142677307,
+     "start": 15.7,
+     "text": "fahren."
+    }
+   },
+   {
+    "file": "10009182821551087671.wav",
+    "lang": "de",
+    "failed": false,
+    "audio_s": 11.16,
+    "asr_s": 64.93,
+    "hyp": "Er griff auch alles an, was ins Wasser kam. Selbst ein großer Dinosaurier wie der T-Rex war ihm nicht gewachsen.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "de",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.29,
+     "prob": 0.8897857666015625,
+     "start": 0.11,
+     "text": "Er"
+    },
+    "last_word": {
+     "end": 11.16,
+     "prob": 0.9875314831733704,
+     "start": 9.92,
+     "text": "gewachsen."
+    }
+   },
+   {
+    "file": "10014044777125235464.wav",
+    "lang": "de",
+    "failed": false,
+    "audio_s": 12.42,
+    "asr_s": 54.37,
+    "hyp": "Wenn Sie den Film \"Das Vermächtnis der Tempelritter\" gesehen haben, denken Sie vielleicht, dass auf der Rückseite der Unabhängigkeitserklärung eine Schatzkarte gezeichnet wurde.",
+    "roman": "",
+    "native": {
+     "wer": 0.043,
+     "cer": 0.012
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "de",
+    "n_words": 23,
+    "first_word": {
+     "end": 0.4,
+     "prob": 0.8993638157844543,
+     "start": 0.0,
+     "text": "Wenn"
+    },
+    "last_word": {
+     "end": 12.42,
+     "prob": 0.9437370300292969,
+     "start": 11.83,
+     "text": "wurde."
+    }
+   },
+   {
+    "file": "10030056357041867775.wav",
+    "lang": "de",
+    "failed": false,
+    "audio_s": 10.68,
+    "asr_s": 56.64,
+    "hyp": "Es leben noch viele Männer und Frauen, die ihre Zeit hier überlebt haben und viele weitere Mitangehörigen, die dort ermordet wurden oder sich zu Tode arbeiteten, Juden und Nichtjuden gleichermaßen.",
+    "roman": "",
+    "native": {
+     "wer": 0.065,
+     "cer": 0.005
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "de",
+    "n_words": 30,
+    "first_word": {
+     "end": 0.29,
+     "prob": 0.8781790733337402,
+     "start": 0.03,
+     "text": "Es"
+    },
+    "last_word": {
+     "end": 10.68,
+     "prob": 0.9953047633171082,
+     "start": 9.32,
+     "text": "gleichermaßen."
+    }
+   },
+   {
+    "file": "10058186628567796965.wav",
+    "lang": "de",
+    "failed": false,
+    "audio_s": 9.9,
+    "asr_s": 70.08,
+    "hyp": "Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist vom Rest der Welt völlig isoliert.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "de",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.33,
+     "prob": 0.8235830664634705,
+     "start": 0.15,
+     "text": "Die"
+    },
+    "last_word": {
+     "end": 9.9,
+     "prob": 0.8813583254814148,
+     "start": 7.62,
+     "text": "isoliert."
+    }
+   },
+   {
+    "file": "10008174856218516817.wav",
+    "lang": "pt",
+    "failed": false,
+    "audio_s": 17.76,
+    "asr_s": 77.99,
+    "hyp": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, embora eu não tivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima.",
+    "roman": "",
+    "native": {
+     "wer": 0.028,
+     "cer": 0.009
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "pt",
+    "n_words": 36,
+    "first_word": {
+     "end": 0.69,
+     "prob": 0.8647921681404114,
+     "start": 0.0,
+     "text": "Segundo"
+    },
+    "last_word": {
+     "end": 17.76,
+     "prob": 0.9984036684036255,
+     "start": 16.9,
+     "text": "vítima."
+    }
+   },
+   {
+    "file": "10047022047800689031.wav",
+    "lang": "pt",
+    "failed": false,
+    "audio_s": 13.62,
+    "asr_s": 95.6,
+    "hyp": "Construída pelos egípcios no século 3 a.C., a Grande Pirâmide é uma das muitas grandes estruturas da pirâmide construídas para honrar faraós mortos.",
+    "roman": "",
+    "native": {
+     "wer": 0.042,
+     "cer": 0.007
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "pt",
+    "n_words": 23,
+    "first_word": {
+     "end": 1.74,
+     "prob": 0.8544619679450989,
+     "start": 0.0,
+     "text": "Construída"
+    },
+    "last_word": {
+     "end": 13.62,
+     "prob": 0.9870081543922424,
+     "start": 12.61,
+     "text": "mortos."
+    }
+   },
+   {
+    "file": "10083615766068544069.wav",
+    "lang": "pt",
+    "failed": false,
+    "audio_s": 8.4,
+    "asr_s": 118.11,
+    "hyp": "Jean Carlos fez aquela, perdeu o controle do carro e acabou a corrida logo após a largada.",
+    "roman": "",
+    "native": {
+     "wer": 0.267,
+     "cer": 0.128
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "pt",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.84,
+     "prob": 0.5415182709693909,
+     "start": 0.0,
+     "text": "Jean"
+    },
+    "last_word": {
+     "end": 8.4,
+     "prob": 0.9559037089347839,
+     "start": 6.78,
+     "text": "largada."
+    }
+   },
+   {
+    "file": "10103427908302527934.wav",
+    "lang": "pt",
+    "failed": false,
+    "audio_s": 10.68,
+    "asr_s": 68.83,
+    "hyp": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Skelegio.",
+    "roman": "",
+    "native": {
+     "wer": 0.059,
+     "cer": 0.035
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "pt",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.25,
+     "prob": 0.9679123163223267,
+     "start": 0.0,
+     "text": "O"
+    },
+    "last_word": {
+     "end": 9.5,
+     "prob": 0.6576141715049744,
+     "start": 8.41,
+     "text": "Skelegio."
+    }
+   },
+   {
+    "file": "10116774789336634117.wav",
+    "lang": "pt",
+    "failed": false,
+    "audio_s": 12.72,
+    "asr_s": 84.01,
+    "hyp": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto.",
+    "roman": "",
+    "native": {
+     "wer": 0.03,
+     "cer": 0.026
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "pt",
+    "n_words": 32,
+    "first_word": {
+     "end": 0.26,
+     "prob": 0.5598946809768677,
+     "start": 0.0,
+     "text": "O"
+    },
+    "last_word": {
+     "end": 12.1,
+     "prob": 0.9700180292129517,
+     "start": 11.3,
+     "text": "projeto."
+    }
+   },
+   {
+    "file": "10019390257075855641.wav",
+    "lang": "ar",
+    "failed": false,
+    "audio_s": 8.16,
+    "asr_s": 89.67,
+    "hyp": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مسمى لموسم الأعاصير الأطلسية العاصفة شبه الاستوائية جيري",
+    "roman": "",
+    "native": {
+     "wer": 0.125,
+     "cer": 0.03
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ar",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.47,
+     "prob": 0.999269425868988,
+     "start": 0.0,
+     "text": "تشكلت"
+    },
+    "last_word": {
+     "end": 8.16,
+     "prob": 0.9918122887611389,
+     "start": 7.62,
+     "text": "جيري"
+    }
+   },
+   {
+    "file": "10035416633083120372.wav",
+    "lang": "ar",
+    "failed": false,
+    "audio_s": 14.16,
+    "asr_s": 103.87,
+    "hyp": "تغادر حافلات المحطة الداخلية بين المناطق عبر النهر في خلال اليوم على الرغم من أن معظمها وخاصة المتجه منها إلى الشرق وجاكارا بومثانج تغادر بين 36 و 37",
+    "roman": "",
+    "native": {
+     "wer": 0.233,
+     "cer": 0.076
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ar",
+    "n_words": 28,
+    "first_word": {
+     "end": 0.55,
+     "prob": 0.9985129237174988,
+     "start": 0.0,
+     "text": "تغادر"
+    },
+    "last_word": {
+     "end": 13.14,
+     "prob": 0.5054634213447571,
+     "start": 12.62,
+     "text": "37"
+    }
+   },
+   {
+    "file": "10080665469720750912.wav",
+    "lang": "ar",
+    "failed": false,
+    "audio_s": 16.02,
+    "asr_s": 130.14,
+    "hyp": "يتم دعم التعلم التفاعلي في البرنامج داخلياً ويهدف إلى طرح الأسئلة والتحفيز وشرح الإجراءات التي قد يكون من الصعب على الطالب التعامل معها بمفرده",
+    "roman": "",
+    "native": {
+     "wer": 0.222,
+     "cer": 0.021
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ar",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.52,
+     "prob": 0.9635371565818787,
+     "start": 0.0,
+     "text": "يتم"
+    },
+    "last_word": {
+     "end": 14.32,
+     "prob": 0.9982734322547913,
+     "start": 13.56,
+     "text": "بمفرده"
+    }
+   },
+   {
+    "file": "1021284281927612037.wav",
+    "lang": "ar",
+    "failed": false,
+    "audio_s": 10.7,
+    "asr_s": 102.82,
+    "hyp": "نصنع بيوتنا وملابسنا من النباتات معظم الطعام الذي نتناوله من النباتات كذلك بدون النباتات لا يمكن للحيوانات البقاء",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ar",
+    "n_words": 18,
+    "first_word": {
+     "end": 0.44,
+     "prob": 0.9968845844268799,
+     "start": 0.11,
+     "text": "نصنع"
+    },
+    "last_word": {
+     "end": 10.08,
+     "prob": 0.999580442905426,
+     "start": 9.43,
+     "text": "البقاء"
+    }
+   },
+   {
+    "file": "10219273669592698682.wav",
+    "lang": "ar",
+    "failed": false,
+    "audio_s": 8.34,
+    "asr_s": 86.45,
+    "hyp": "إن عرض الصوت والضوء الهرمي واحدا من أمتع الأشياء الموجودة بالمنطقة للأطفال",
+    "roman": "",
+    "native": {
+     "wer": 0.083,
+     "cer": 0.014
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ar",
+    "n_words": 12,
+    "first_word": {
+     "end": 0.27,
+     "prob": 0.9088975787162781,
+     "start": 0.0,
+     "text": "إن"
+    },
+    "last_word": {
+     "end": 8.34,
+     "prob": 0.9992111921310425,
+     "start": 7.26,
+     "text": "للأطفال"
+    }
+   },
+   {
+    "file": "10026684690566417990.wav",
+    "lang": "zh",
+    "failed": false,
+    "audio_s": 10.38,
+    "asr_s": 57.93,
+    "hyp": "这并不是告别,这是一个篇章的结束,也是新篇章的开始。",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "zh",
+    "n_words": 1,
+    "first_word": {
+     "end": 7.24,
+     "prob": 0.9576712846755981,
+     "start": 0.0,
+     "text": "这并不是告别,这是一个篇章的结束,也是新篇章的开始。"
+    },
+    "last_word": {
+     "end": 7.24,
+     "prob": 0.9576712846755981,
+     "start": 0.0,
+     "text": "这并不是告别,这是一个篇章的结束,也是新篇章的开始。"
+    }
+   },
+   {
+    "file": "10040380210557600780.wav",
+    "lang": "zh",
+    "failed": false,
+    "audio_s": 8.28,
+    "asr_s": 59.97,
+    "hyp": "钙甲等元素属于金属,银和金等元素当然也是金属",
+    "roman": "",
+    "native": {
+     "wer": 0.667,
+     "cer": 0.087
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "zh",
+    "n_words": 1,
+    "first_word": {
+     "end": 8.28,
+     "prob": 0.9320077300071716,
+     "start": 0.0,
+     "text": "钙甲等元素属于金属,银和金等元素当然也是金属"
+    },
+    "last_word": {
+     "end": 8.28,
+     "prob": 0.9320077300071716,
+     "start": 0.0,
+     "text": "钙甲等元素属于金属,银和金等元素当然也是金属"
+    }
+   },
+   {
+    "file": "10048525650290665384.wav",
+    "lang": "zh",
+    "failed": false,
+    "audio_s": 13.86,
+    "asr_s": 67.77,
+    "hyp": "桥下垂直近空15米 该项目于2011年8月完工 但直到2017年3月才开始通车",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 0.224
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "zh",
+    "n_words": 3,
+    "first_word": {
+     "end": 4.68,
+     "prob": 0.8851143717765808,
+     "start": 0.0,
+     "text": "桥下垂直近空15米"
+    },
+    "last_word": {
+     "end": 11.24,
+     "prob": 0.9931575655937195,
+     "start": 7.42,
+     "text": "但直到2017年3月才开始通车"
+    }
+   },
+   {
+    "file": "10053956375630517392.wav",
+    "lang": "zh",
+    "failed": false,
+    "audio_s": 15.42,
+    "asr_s": 79.55,
+    "hyp": "适当使用博客可以使学生变得更善于分析和进行思辨 通过积极回忆网络材料 学生们可以在他人的文章上下文语经中找到自己的立场 并能够针对特定问题提出自己的观点 Work2002",
+    "roman": "",
+    "native": {
+     "wer": 0.857,
+     "cer": 0.124
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "zh",
+    "n_words": 5,
+    "first_word": {
+     "end": 5.02,
+     "prob": 0.9831911325454712,
+     "start": 0.0,
+     "text": "适当使用博客可以使学生变得更善于分析和进行思辨"
+    },
+    "last_word": {
+     "end": 15.42,
+     "prob": 0.8499271273612976,
+     "start": 13.44,
+     "text": "Work2002"
+    }
+   },
+   {
+    "file": "10056338555786085046.wav",
+    "lang": "zh",
+    "failed": false,
+    "audio_s": 12.9,
+    "asr_s": 74.06,
+    "hyp": "科学家们可以得出结论 暗物质对其他暗物质的影响方式与普通物质相同",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "zh",
+    "n_words": 2,
+    "first_word": {
+     "end": 4.58,
+     "prob": 0.9564555287361145,
+     "start": 0.0,
+     "text": "科学家们可以得出结论"
+    },
+    "last_word": {
+     "end": 9.02,
+     "prob": 0.966532289981842,
+     "start": 4.58,
+     "text": "暗物质对其他暗物质的影响方式与普通物质相同"
+    }
+   },
+   {
+    "file": "10020345318418093976.wav",
+    "lang": "ja",
+    "failed": false,
+    "audio_s": 10.44,
+    "asr_s": 136.31,
+    "hyp": "インターネットで敵対的環境コースについて検索すると、おそらく現地企業の住所が出てくるでしょう。",
+    "roman": "",
+    "native": {
+     "wer": 0.75,
+     "cer": 0.042
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ja",
+    "n_words": 1,
+    "first_word": {
+     "end": 8.2,
+     "prob": 0.9559747576713562,
+     "start": 0.0,
+     "text": "インターネットで敵対的環境コースについて検索すると、おそらく現地企業の住所が出てくるでしょう。"
+    },
+    "last_word": {
+     "end": 8.2,
+     "prob": 0.9559747576713562,
+     "start": 0.0,
+     "text": "インターネットで敵対的環境コースについて検索すると、おそらく現地企業の住所が出てくるでしょう。"
+    }
+   },
+   {
+    "file": "10086073819084529371.wav",
+    "lang": "ja",
+    "failed": false,
+    "audio_s": 14.22,
+    "asr_s": 90.01,
+    "hyp": "また北側に行くなら世界的に有名なマリア像の聖地であるファティマの聖母の聖域神社を訪れましょう",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 0.061
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ja",
+    "n_words": 1,
+    "first_word": {
+     "end": 11.18,
+     "prob": 0.9743098020553589,
+     "start": 0.0,
+     "text": "また北側に行くなら世界的に有名なマリア像の聖地であるファティマの聖母の聖域神社を訪れましょう"
+    },
+    "last_word": {
+     "end": 11.18,
+     "prob": 0.9743098020553589,
+     "start": 0.0,
+     "text": "また北側に行くなら世界的に有名なマリア像の聖地であるファティマの聖母の聖域神社を訪れましょう"
+    }
+   },
+   {
+    "file": "10112379500600537933.wav",
+    "lang": "ja",
+    "failed": false,
+    "audio_s": 12.84,
+    "asr_s": 75.46,
+    "hyp": "バルセアナの公用語はカタルーネ語とスペイン語です 約半数がカタルーネ語を好み 大多数がカタルーネ語を理解し ほぼ全員がスペイン語を知っています",
+    "roman": "",
+    "native": {
+     "wer": 0.75,
+     "cer": 0.095
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ja",
+    "n_words": 4,
+    "first_word": {
+     "end": 4.78,
+     "prob": 0.9277958273887634,
+     "start": 0.0,
+     "text": "バルセアナの公用語はカタルーネ語とスペイン語です"
+    },
+    "last_word": {
+     "end": 10.66,
+     "prob": 0.9997357130050659,
+     "start": 8.7,
+     "text": "ほぼ全員がスペイン語を知っています"
+    }
+   },
+   {
+    "file": "10174984673310355687.wav",
+    "lang": "ja",
+    "failed": false,
+    "audio_s": 12.54,
+    "asr_s": 94.67,
+    "hyp": "その長い顎には70本以上の鋭い歯が並び 口外には別の手術があり つまりここを通ったら ねぎめちゃわないということになります",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 0.172
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ja",
+    "n_words": 4,
+    "first_word": {
+     "end": 5.14,
+     "prob": 0.9737445712089539,
+     "start": 0.0,
+     "text": "その長い顎には70本以上の鋭い歯が並び"
+    },
+    "last_word": {
+     "end": 9.92,
+     "prob": 0.8387633562088013,
+     "start": 8.22,
+     "text": "ねぎめちゃわないということになります"
+    }
+   },
+   {
+    "file": "10193386983118883224.wav",
+    "lang": "ja",
+    "failed": false,
+    "audio_s": 12.06,
+    "asr_s": 89.86,
+    "hyp": "ロスビー数が小さいほど時期判定に関して星の活性が低下するわけです",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 0.125
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ja",
+    "n_words": 1,
+    "first_word": {
+     "end": 8.78,
+     "prob": 0.9505330920219421,
+     "start": 0.0,
+     "text": "ロスビー数が小さいほど時期判定に関して星の活性が低下するわけです"
+    },
+    "last_word": {
+     "end": 8.78,
+     "prob": 0.9505330920219421,
+     "start": 0.0,
+     "text": "ロスビー数が小さいほど時期判定に関して星の活性が低下するわけです"
+    }
+   },
+   {
+    "file": "10015989594226850325.wav",
+    "lang": "ko",
+    "failed": false,
+    "audio_s": 12.48,
+    "asr_s": 91.6,
+    "hyp": "다리 및 수직 간격은 15m이며 공사는 2011년 8월에 마무리되었으며 해당 다리의 통행금지는 2017년 3월까지이다.",
+    "roman": "",
+    "native": {
+     "wer": 0.143,
+     "cer": 0.045
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ko",
+    "n_words": 14,
+    "first_word": {
+     "end": 0.42,
+     "prob": 0.938676655292511,
+     "start": 0.0,
+     "text": "다리"
+    },
+    "last_word": {
+     "end": 10.14,
+     "prob": 0.9871346354484558,
+     "start": 8.97,
+     "text": "3월까지이다."
+    }
+   },
+   {
+    "file": "1007237877117014760.wav",
+    "lang": "ko",
+    "failed": false,
+    "audio_s": 10.8,
+    "asr_s": 107.68,
+    "hyp": "델포트로가 2세트에서 먼저 어드벤티즈를 얻었지만 6대6이 된 후 다시 타이 브레이크가 필요했다.",
+    "roman": "",
+    "native": {
+     "wer": 0.4,
+     "cer": 0.091
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ko",
+    "n_words": 12,
+    "first_word": {
+     "end": 1.36,
+     "prob": 0.9322301745414734,
+     "start": 0.0,
+     "text": "델포트로가"
+    },
+    "last_word": {
+     "end": 10.8,
+     "prob": 0.9207791686058044,
+     "start": 9.58,
+     "text": "필요했다."
+    }
+   },
+   {
+    "file": "10107571163062229727.wav",
+    "lang": "ko",
+    "failed": false,
+    "audio_s": 8.94,
+    "asr_s": 62.22,
+    "hyp": "염소사육은 대략 1만 년 전에 이란의 자그로스 산맥에서 시작한 것으로 보입니다.",
+    "roman": "",
+    "native": {
+     "wer": 0.455,
+     "cer": 0.07
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ko",
+    "n_words": 11,
+    "first_word": {
+     "end": 1.35,
+     "prob": 0.9149178862571716,
+     "start": 0.0,
+     "text": "염소사육은"
+    },
+    "last_word": {
+     "end": 8.94,
+     "prob": 0.9736619591712952,
+     "start": 6.57,
+     "text": "보입니다."
+    }
+   },
+   {
+    "file": "10107840715193359973.wav",
+    "lang": "ko",
+    "failed": false,
+    "audio_s": 12.54,
+    "asr_s": 59.58,
+    "hyp": "겨울에 북발트해를 건널 경우에는 빙판을 통과하면서 꽤 끔찍한 소음이 발생하기 때문에 객실의 위치를 확인하는 것이 좋다",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ko",
+    "n_words": 16,
+    "first_word": {
+     "end": 0.74,
+     "prob": 0.9528077840805054,
+     "start": 0.15,
+     "text": "겨울에"
+    },
+    "last_word": {
+     "end": 12.54,
+     "prob": 0.9957309365272522,
+     "start": 11.92,
+     "text": "좋다"
+    }
+   },
+   {
+    "file": "10111865575098096607.wav",
+    "lang": "ko",
+    "failed": false,
+    "audio_s": 12.12,
+    "asr_s": 102.66,
+    "hyp": "홍콩의 스카이라인을 이루는 빌딩 행렬은 빅토리아 항구의 수면에 선명히 비치는 모습 때문에 반짝이는 막대 그래프에 비유된다.",
+    "roman": "",
+    "native": {
+     "wer": 0.133,
+     "cer": 0.015
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ko",
+    "n_words": 16,
+    "first_word": {
+     "end": 0.68,
+     "prob": 0.9205731153488159,
+     "start": 0.0,
+     "text": "홍콩의"
+    },
+    "last_word": {
+     "end": 10.0,
+     "prob": 0.9668930172920227,
+     "start": 9.02,
+     "text": "비유된다."
+    }
+   },
+   {
+    "file": "10000611681338527501.wav",
+    "lang": "ru",
+    "failed": false,
+    "audio_s": 16.92,
+    "asr_s": 98.85,
+    "hyp": "В Древнем Китае использовали уникальный способ обозначения периодов времени. Каждый этап Китая или каждая семья, находившаяся у власти, были особой династией.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ru",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.2,
+     "prob": 0.9362826347351074,
+     "start": 0.12,
+     "text": "В"
+    },
+    "last_word": {
+     "end": 14.48,
+     "prob": 0.9985639452934265,
+     "start": 13.37,
+     "text": "династией."
+    }
+   },
+   {
+    "file": "10002861505982796062.wav",
+    "lang": "ru",
+    "failed": false,
+    "audio_s": 11.52,
+    "asr_s": 87.62,
+    "hyp": "мадагаскар намного больше других и является самобытным континентом в том что касается дикой природы",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ru",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.55,
+     "prob": 0.922502338886261,
+     "start": 0.16,
+     "text": "мадагаскар"
+    },
+    "last_word": {
+     "end": 9.22,
+     "prob": 0.7749319672584534,
+     "start": 8.74,
+     "text": "природы"
+    }
+   },
+   {
+    "file": "10008070632189747443.wav",
+    "lang": "ru",
+    "failed": false,
+    "audio_s": 8.64,
+    "asr_s": 87.97,
+    "hyp": "Во всех научных вопросах, включая психологию, были приняты взгляды Аристотеля.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ru",
+    "n_words": 10,
+    "first_word": {
+     "end": 0.25,
+     "prob": 0.9201412200927734,
+     "start": 0.2,
+     "text": "Во"
+    },
+    "last_word": {
+     "end": 7.3,
+     "prob": 0.9901528358459473,
+     "start": 6.48,
+     "text": "Аристотеля."
+    }
+   },
+   {
+    "file": "10011799110630615565.wav",
+    "lang": "ru",
+    "failed": false,
+    "audio_s": 7.92,
+    "asr_s": 125.3,
+    "hyp": "В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ru",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.08,
+     "prob": 0.9781009554862976,
+     "start": 0.0,
+     "text": "В"
+    },
+    "last_word": {
+     "end": 7.92,
+     "prob": 0.9843788146972656,
+     "start": 7.14,
+     "text": "церемонией."
+    }
+   },
+   {
+    "file": "10015465823387918619.wav",
+    "lang": "ru",
+    "failed": false,
+    "audio_s": 19.44,
+    "asr_s": 81.57,
+    "hyp": "Причиной дебатов стали разногласия относительно затрат на оказание материальной поддержки и восстановление зданий после урагана Катрина, который некоторые фискальные консерваторы в шутку назвали новоорлеанской сделкой Буша.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ru",
+    "n_words": 26,
+    "first_word": {
+     "end": 1.15,
+     "prob": 0.8295578956604004,
+     "start": 0.2,
+     "text": "Причиной"
+    },
+    "last_word": {
+     "end": 18.02,
+     "prob": 0.9921954870223999,
+     "start": 17.41,
+     "text": "Буша."
+    }
+   },
+   {
+    "file": "10000183170391984234.wav",
+    "lang": "id",
+    "failed": false,
+    "audio_s": 8.58,
+    "asr_s": 97.66,
+    "hyp": "Tim-tim virtual memiliki standar keunggulan yang sama dengan tim konvensional, tetapi ada sedikit perbedaan.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "id",
+    "n_words": 14,
+    "first_word": {
+     "end": 0.65,
+     "prob": 0.9747284054756165,
+     "start": 0.16,
+     "text": "Tim-tim"
+    },
+    "last_word": {
+     "end": 8.58,
+     "prob": 0.9927264451980591,
+     "start": 7.31,
+     "text": "perbedaan."
+    }
+   },
+   {
+    "file": "10002490060307670158.wav",
+    "lang": "id",
+    "failed": false,
+    "audio_s": 7.68,
+    "asr_s": 113.69,
+    "hyp": "Segera setelah permusuhan pecah, Britannia memulai blokade Laut Cerman.",
+    "roman": "",
+    "native": {
+     "wer": 0.222,
+     "cer": 0.029
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "id",
+    "n_words": 9,
+    "first_word": {
+     "end": 0.82,
+     "prob": 0.9147424697875977,
+     "start": 0.22,
+     "text": "Segera"
+    },
+    "last_word": {
+     "end": 7.68,
+     "prob": 0.8413463234901428,
+     "start": 6.72,
+     "text": "Cerman."
+    }
+   },
+   {
+    "file": "10030207972417551421.wav",
+    "lang": "id",
+    "failed": false,
+    "audio_s": 9.48,
+    "asr_s": 107.69,
+    "hyp": "Semua nomina di samping kata si untuk anda selalu dimulai dengan hukum kapital bahkan di tengah kalimat",
+    "roman": "",
+    "native": {
+     "wer": 0.118,
+     "cer": 0.029
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "id",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.97,
+     "prob": 0.8339062929153442,
+     "start": 0.0,
+     "text": "Semua"
+    },
+    "last_word": {
+     "end": 9.48,
+     "prob": 0.998590886592865,
+     "start": 8.73,
+     "text": "kalimat"
+    }
+   },
+   {
+    "file": "10032905869247911591.wav",
+    "lang": "id",
+    "failed": false,
+    "audio_s": 9.48,
+    "asr_s": 96.61,
+    "hyp": "Ini sepertinya masuk akal karena bumi tidak terasa seperti bergerak bukan begitu Oke",
+    "roman": "",
+    "native": {
+     "wer": 0.083,
+     "cer": 0.05
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "id",
+    "n_words": 13,
+    "first_word": {
+     "end": 1.58,
+     "prob": 0.4376169741153717,
+     "start": 0.01,
+     "text": "Ini"
+    },
+    "last_word": {
+     "end": 9.48,
+     "prob": 0.09667554497718811,
+     "start": 7.52,
+     "text": "Oke"
+    }
+   },
+   {
+    "file": "10041775983994836780.wav",
+    "lang": "id",
+    "failed": false,
+    "audio_s": 12.3,
+    "asr_s": 96.32,
+    "hyp": "Di sisi lain, kondisi yang dingin dan bersalju tergolong normal di banyak negara dan lalu lintas terus berlanjut tanpa gangguan sepanjang tahun.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "id",
+    "n_words": 22,
+    "first_word": {
+     "end": 0.17,
+     "prob": 0.9888775944709778,
+     "start": 0.0,
+     "text": "Di"
+    },
+    "last_word": {
+     "end": 10.9,
+     "prob": 0.8757630586624146,
+     "start": 10.38,
+     "text": "tahun."
+    }
+   },
+   {
+    "file": "10000377651956138413.wav",
+    "lang": "tr",
+    "failed": false,
+    "audio_s": 14.16,
+    "asr_s": 87.07,
+    "hyp": "Aynı ay başka bir yolcu uçağı Meşet'teki bir pisti aşarak bir duvara çarptı ve 17 kişinin ölümüne neden oldu.",
+    "roman": "",
+    "native": {
+     "wer": 0.15,
+     "cer": 0.088
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "tr",
+    "n_words": 19,
+    "first_word": {
+     "end": 0.74,
+     "prob": 0.7659161686897278,
+     "start": 0.0,
+     "text": "Aynı"
+    },
+    "last_word": {
+     "end": 11.36,
+     "prob": 0.9400781393051147,
+     "start": 11.02,
+     "text": "oldu."
+    }
+   },
+   {
+    "file": "10002518854052673247.wav",
+    "lang": "tr",
+    "failed": false,
+    "audio_s": 12.36,
+    "asr_s": 68.53,
+    "hyp": "Romantizm, Goethe, Fichte ve Şilegel gibi yazarlardan geçen geniş bir kültürel determinizm özelliği taşıyordu.",
+    "roman": "",
+    "native": {
+     "wer": 0.071,
+     "cer": 0.028
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "tr",
+    "n_words": 14,
+    "first_word": {
+     "end": 2.32,
+     "prob": 0.8369285464286804,
+     "start": 0.3,
+     "text": "Romantizm,"
+    },
+    "last_word": {
+     "end": 12.36,
+     "prob": 0.9906116724014282,
+     "start": 10.62,
+     "text": "taşıyordu."
+    }
+   },
+   {
+    "file": "10067972835475076305.wav",
+    "lang": "tr",
+    "failed": false,
+    "audio_s": 11.1,
+    "asr_s": 68.9,
+    "hyp": "Japonya'nın nükleer ajansına göre tesiste radyoaktif sezryum ve iodin tespit edilir.",
+    "roman": "",
+    "native": {
+     "wer": 0.273,
+     "cer": 0.048
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "tr",
+    "n_words": 11,
+    "first_word": {
+     "end": 1.44,
+     "prob": 0.9302685856819153,
+     "start": 0.0,
+     "text": "Japonya'nın"
+    },
+    "last_word": {
+     "end": 11.1,
+     "prob": 0.8071973323822021,
+     "start": 9.99,
+     "text": "edilir."
+    }
+   },
+   {
+    "file": "10073710776711594036.wav",
+    "lang": "tr",
+    "failed": false,
+    "audio_s": 16.62,
+    "asr_s": 98.65,
+    "hyp": "Bu teoriler bazı insanların yaptıkları şeyleri arzu etmelerine sebebiyet veren şeylere ve çevrelerindeki şeylerin onlara belirli şeyleri yapıp yapmamasına sebep olan şeyler ile ilgilenir.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "tr",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.12,
+     "prob": 0.9087458848953247,
+     "start": 0.0,
+     "text": "Bu"
+    },
+    "last_word": {
+     "end": 14.08,
+     "prob": 0.9959683418273926,
+     "start": 13.28,
+     "text": "ilgilenir."
+    }
+   },
+   {
+    "file": "101089684978402857.wav",
+    "lang": "tr",
+    "failed": false,
+    "audio_s": 15.84,
+    "asr_s": 124.41,
+    "hyp": "Avrupa nispeden küçük ama birçok bağımsız ülkenin bulunduğu bir kıtadır. Normal şartlar altında birden fazla ülkeyi gezmek, birçok vize uygulamalarından ve pasaport kontrollerinden geçmek anlamına gelmektedir.",
+    "roman": "",
+    "native": {
+     "wer": 0.038,
+     "cer": 0.005
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "tr",
+    "n_words": 26,
+    "first_word": {
+     "end": 0.7,
+     "prob": 0.982117235660553,
+     "start": 0.06,
+     "text": "Avrupa"
+    },
+    "last_word": {
+     "end": 15.84,
+     "prob": 0.9941731095314026,
+     "start": 15.07,
+     "text": "gelmektedir."
+    }
+   },
+   {
+    "file": "10057024225045006889.wav",
+    "lang": "vi",
+    "failed": false,
+    "audio_s": 11.34,
+    "asr_s": 61.44,
+    "hyp": "Văn hóa và bộ lạc cổ xưa đã bắt đầu giữ những con vật này để dễ lấy sữa, tóc, thịt và da.",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "vi",
+    "n_words": 23,
+    "first_word": {
+     "end": 0.99,
+     "prob": 0.9067015647888184,
+     "start": 0.0,
+     "text": "Văn"
+    },
+    "last_word": {
+     "end": 11.34,
+     "prob": 0.7617292404174805,
+     "start": 10.88,
+     "text": "da."
+    }
+   },
+   {
+    "file": "10072308967409148015.wav",
+    "lang": "vi",
+    "failed": false,
+    "audio_s": 7.26,
+    "asr_s": 53.36,
+    "hyp": "Đối với Spring Book, trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền.",
+    "roman": "",
+    "native": {
+     "wer": 0.125,
+     "cer": 0.039
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "vi",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.85,
+     "prob": 0.8936597108840942,
+     "start": 0.14,
+     "text": "Đối"
+    },
+    "last_word": {
+     "end": 7.26,
+     "prob": 0.8493831753730774,
+     "start": 6.71,
+     "text": "liền."
+    }
+   },
+   {
+    "file": "10078277432407694754.wav",
+    "lang": "vi",
+    "failed": false,
+    "audio_s": 10.02,
+    "asr_s": 57.8,
+    "hyp": "Nó cũng tấn công mọi thứ trong nước Ngay cả khủng long khổng lồ như Tibet Cũng không phải là đối thủ với nó",
+    "roman": "",
+    "native": {
+     "wer": 0.08,
+     "cer": 0.028
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "vi",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.27,
+     "prob": 0.9174454212188721,
+     "start": 0.0,
+     "text": "Nó"
+    },
+    "last_word": {
+     "end": 8.56,
+     "prob": 0.9914479851722717,
+     "start": 8.47,
+     "text": "nó"
+    }
+   },
+   {
+    "file": "10093159547857080890.wav",
+    "lang": "vi",
+    "failed": false,
+    "audio_s": 11.16,
+    "asr_s": 59.75,
+    "hyp": "Số người có mặt quá lớn nên việc mọi người tới được nơi tổ chức lễ tang tại quảng trường Thánh Peter là không thể",
+    "roman": "",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "vi",
+    "n_words": 25,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.8636175394058228,
+     "start": 0.0,
+     "text": "Số"
+    },
+    "last_word": {
+     "end": 9.82,
+     "prob": 0.9923958778381348,
+     "start": 9.52,
+     "text": "thể"
+    }
+   },
+   {
+    "file": "1015279164912843543.wav",
+    "lang": "vi",
+    "failed": false,
+    "audio_s": 14.88,
+    "asr_s": 72.02,
+    "hyp": "Châu Âu là luật địa tương đối nhỏ nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia đồng nghĩa với việc phải sinh thị thực và xét hộ chiếu nhiều lần.",
+    "roman": "",
+    "native": {
+     "wer": 0.054,
+     "cer": 0.03
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "vi",
+    "n_words": 37,
+    "first_word": {
+     "end": 0.38,
+     "prob": 0.9065437912940979,
+     "start": 0.0,
+     "text": "Châu"
+    },
+    "last_word": {
+     "end": 14.88,
+     "prob": 0.9125566482543945,
+     "start": 14.37,
+     "text": "lần."
+    }
+   }
+  ]
+ },
+ "fleurs:ur,ne": {
+  "summary": {
+   "backend": "whisper",
+   "model": "ggml-large-v3-turbo-q5_0.bin",
+   "summary": true,
+   "batches": 2,
+   "load_s": 0.66,
+   "audio_s": 99.0,
+   "asr_s": 499.94074578899995,
+   "peak_rss_mb": 961.1015625,
+   "failed_files": 0,
+   "rtf_x": 0.19802346744864632,
+   "wall_s": 507.7,
+   "load_avg_before": [
+    "5.99",
+    "6.35",
+    "7.63"
+   ]
+  },
+  "pooled": {
+   "ur": {
+    "n": 5,
+    "native_wer": 0.25,
+    "native_cer": 0.079,
+    "roman_wer": 0.212,
+    "roman_cer": 0.073,
+    "roman_loose_wer": 0.2,
+    "audio_s": 48.6,
+    "asr_s": 262.0,
+    "rtf_x": 0.185
+   },
+   "ne": {
+    "n": 5,
+    "native_wer": 0.402,
+    "native_cer": 0.193,
+    "roman_wer": 0.883,
+    "roman_cer": 0.193,
+    "roman_loose_wer": 0.844,
+    "audio_s": 50.4,
+    "asr_s": 237.9,
+    "rtf_x": 0.212
+   }
+  },
+  "items": [
+   {
+    "file": "10032188829272002643.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 12.24,
+    "asr_s": 70.32,
+    "hyp": "ان کے دور میں خفیب تلویس ایزا مسئلہ نہیں تھا جیسا کہ وہ آج ہے ان کی سکونت ایسے شہروں یا حوزات میں ہے جہاں تک بہتسانی پہنچا جا سکتا ہے بنسبت تین مقامات کے جو مادرن زمانے میں تعمیر کیے گئے",
+    "roman": "an ke door main khafeb talwes aeza masela nahi tha jesa ka woh aaj hai an ki sakoonat aise shaharoon ya hoozat main hai jahan tak bahatasani pahanacha ja sakata hai banasabat ten maqamat ke jo maadaran zamane main tamer kiye giye",
+    "native": {
+     "wer": 0.244,
+     "cer": 0.064
+    },
+    "roman_vs_ref": {
+     "wer": 0.182,
+     "cer": 0.044
+    },
+    "roman_loose": {
+     "wer": 0.182,
+     "cer": 0.053
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ur",
+    "n_words": 42,
+    "first_word": {
+     "end": 0.17,
+     "prob": 0.9831603765487671,
+     "start": 0.0,
+     "text": "ان"
+    },
+    "last_word": {
+     "end": 12.24,
+     "prob": 0.9998016357421875,
+     "start": 11.89,
+     "text": "گئے"
+    }
+   },
+   {
+    "file": "10095499047464363355.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 6.24,
+    "asr_s": 47.73,
+    "hyp": "فیلپائنی فوٹوگرافروں کے ساتھ چھے اگوا شدگان کو جلد رہا کر دیا گیا تھا جن میں بچوں اور بڑے شامل تھے",
+    "roman": "felapaeni footoogarafaroon ke saath chhe agwa shadagan ko jalad raha kar diya giya tha jan main bachoon aur bare shaamal the",
+    "native": {
+     "wer": 0.391,
+     "cer": 0.09
+    },
+    "roman_vs_ref": {
+     "wer": 0.3,
+     "cer": 0.088
+    },
+    "roman_loose": {
+     "wer": 0.3,
+     "cer": 0.058
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ur",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9285669922828674,
+     "start": 0.0,
+     "text": "فیلپائنی"
+    },
+    "last_word": {
+     "end": 6.24,
+     "prob": 0.9772868156433105,
+     "start": 5.92,
+     "text": "تھے"
+    }
+   },
+   {
+    "file": "10125021012985362908.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 12.12,
+    "asr_s": 50.29,
+    "hyp": "اس کے لہم پہ جھبڑوں میں ستر سے زیادہ اسٹرے سے تیز دان چھوڑے تھے اور اس کے ساتھ اس کے موں کے تالوے میں دانتوں کی ایک مزید لڑی تھی اس کے معنی یہ ہے کہ اس کے راستے میں آنے والا کوئی شیئ اس سے بھاگ نہیں سکتی",
+    "roman": "as ke laham pa jhabaroon main satar se ziyada asatare se tez daan chhoore the aur as ke saath as ke moon ke taalwe main daanatoon ki ek mazed lari thi as ke mani yeh hai ka as ke raasate main aane waala kwiyi shiyi as se bhag nahi sakati",
+    "native": {
+     "wer": 0.286,
+     "cer": 0.121
+    },
+    "roman_vs_ref": {
+     "wer": 0.265,
+     "cer": 0.126
+    },
+    "roman_loose": {
+     "wer": 0.245,
+     "cer": 0.111
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ur",
+    "n_words": 50,
+    "first_word": {
+     "end": 0.17,
+     "prob": 0.968123733997345,
+     "start": 0.0,
+     "text": "اس"
+    },
+    "last_word": {
+     "end": 11.64,
+     "prob": 0.9994233250617981,
+     "start": 11.18,
+     "text": "سکتی"
+    }
+   },
+   {
+    "file": "10333437275452354975.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 7.56,
+    "asr_s": 46.78,
+    "hyp": "اکتوبر میں شروع ہونے والے حکومت مخالف مظاہر و پرمائٹری کا ردعمل کمیشن تھا",
+    "roman": "akatoobar main sharoo hoone waale hakoomat makhalaf mazahar w paramaetari ka radamal kameshan tha",
+    "native": {
+     "wer": 0.214,
+     "cer": 0.08
+    },
+    "roman_vs_ref": {
+     "wer": 0.214,
+     "cer": 0.09
+    },
+    "roman_loose": {
+     "wer": 0.214,
+     "cer": 0.079
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ur",
+    "n_words": 14,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9603204727172852,
+     "start": 0.96,
+     "text": "اکتوبر"
+    },
+    "last_word": {
+     "end": 6.64,
+     "prob": 0.9998464584350586,
+     "start": 6.27,
+     "text": "تھا"
+    }
+   },
+   {
+    "file": "10396706355132117002.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 10.44,
+    "asr_s": 46.88,
+    "hyp": "ہسپتال نے انفیکشن پر کابو پانے کے لیے پروٹیکول کی تقلید کی ہے جس میں مریض کو دیگر سے علیہ دا کرنا شامل ہے تاکہ دیگر افراد کے ممکنہ انفیکشن سے بچا جا سکے",
+    "roman": "hasapatal ne anafekashan par kaabo paane ke liye parootekool ki taqaled ki hai jas main marez ko degar se ale da karana shaamal hai taaka degar afarad ke mamakana anafekashan se bacha ja sake",
+    "native": {
+     "wer": 0.121,
+     "cer": 0.033
+    },
+    "roman_vs_ref": {
+     "wer": 0.121,
+     "cer": 0.026
+    },
+    "roman_loose": {
+     "wer": 0.091,
+     "cer": 0.023
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ur",
+    "n_words": 34,
+    "first_word": {
+     "end": 0.54,
+     "prob": 0.9132663011550903,
+     "start": 0.0,
+     "text": "ہسپتال"
+    },
+    "last_word": {
+     "end": 9.8,
+     "prob": 0.9991975426673889,
+     "start": 9.37,
+     "text": "سکے"
+    }
+   },
+   {
+    "file": "10022685377830883165.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 9.6,
+    "asr_s": 47.94,
+    "hyp": "सेना को आगमन हुनो अगी हाईटी ले सन 18 सैको दसक पची यो रोग संग सम्मन्दित समस्यारु को सामना गर्नु परेको थिये नौ",
+    "roman": "sena ko aagman huno agi haiti le san 18 saiko dasak pachi yo rog sang sammandit samasyaru ko saamna garnu pareko thiye nau",
+    "native": {
+     "wer": 0.382,
+     "cer": 0.144
+    },
+    "roman_vs_ref": {
+     "wer": 1.267,
+     "cer": 0.205
+    },
+    "roman_loose": {
+     "wer": 1.267,
+     "cer": 0.194
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ne",
+    "n_words": 23,
+    "first_word": {
+     "end": 0.41,
+     "prob": 0.8690342903137207,
+     "start": 0.06,
+     "text": "सेना"
+    },
+    "last_word": {
+     "end": 9.6,
+     "prob": 0.6292389631271362,
+     "start": 8.41,
+     "text": "नौ"
+    }
+   },
+   {
+    "file": "10042159027559958370.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 16.32,
+    "asr_s": 48.12,
+    "hyp": "मित्रोमा नियमित गोष्नाक्याला टालान मात्र गरिंच तर योजना ब्रिद्ध अब्रोध स्वचालित प्रणालिले एस्पेनिस अंग्रेजी फ्रान्सेली अरेवी र जपानिस जस्ता सहित्त विविन्नन भासाहरु गोष्नाक्य पर्छा",
+    "roman": "mitroma niymit goshnakyala talan maatra garinch tar yojna briddh abrodh swachalit pranalile espenis angreji phraanseli arevi ra japanis jasta sahitt vivinnan bhasahru goshnakya parcha",
+    "native": {
+     "wer": 0.507,
+     "cer": 0.263
+    },
+    "roman_vs_ref": {
+     "wer": 0.714,
+     "cer": 0.215
+    },
+    "roman_loose": {
+     "wer": 0.714,
+     "cer": 0.184
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ne",
+    "n_words": 24,
+    "first_word": {
+     "end": 0.87,
+     "prob": 0.8145981431007385,
+     "start": 0.0,
+     "text": "मित्रोमा"
+    },
+    "last_word": {
+     "end": 16.32,
+     "prob": 0.7208465337753296,
+     "start": 15.13,
+     "text": "पर्छा"
+    }
+   },
+   {
+    "file": "10077924722244770965.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 12.96,
+    "asr_s": 47.46,
+    "hyp": "एक छेत्रको यात्रा बर्चुवल रूप मा साजा गर्नो पनि यात्रा पर्ति बिम्बित गर्ने र बविस्षेका कक्छे अरुसंगा अनुबब साजा गर्ने का लागि एक राम्र तरिका हो।",
+    "roman": "ek chetrako yaatra barchuval roop ma saja garno pani yaatra parti bimbit garne ra bavissheka kakche arusanga anubab saja garne ka lagi ek raamra tarika ho.",
+    "native": {
+     "wer": 0.296,
+     "cer": 0.144
+    },
+    "roman_vs_ref": {
+     "wer": 0.727,
+     "cer": 0.156
+    },
+    "roman_loose": {
+     "wer": 0.636,
+     "cer": 0.143
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ne",
+    "n_words": 26,
+    "first_word": {
+     "end": 0.2,
+     "prob": 0.9125445485115051,
+     "start": 0.0,
+     "text": "एक"
+    },
+    "last_word": {
+     "end": 12.96,
+     "prob": 0.9047666192054749,
+     "start": 11.65,
+     "text": "हो।"
+    }
+   },
+   {
+    "file": "10153402529052213066.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 5.7,
+    "asr_s": 46.51,
+    "hyp": "यो मारिया मुनी पाकलो रा हैलेंड अरुपनी पाकलो उन्छा",
+    "roman": "yo mariya muni paaklo ra hailend arupni paaklo uncha",
+    "native": {
+     "wer": 0.545,
+     "cer": 0.277
+    },
+    "roman_vs_ref": {
+     "wer": 0.875,
+     "cer": 0.222
+    },
+    "roman_loose": {
+     "wer": 0.875,
+     "cer": 0.22
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ne",
+    "n_words": 9,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.9774017333984375,
+     "start": 0.07,
+     "text": "यो"
+    },
+    "last_word": {
+     "end": 4.74,
+     "prob": 0.9002846479415894,
+     "start": 3.87,
+     "text": "उन्छा"
+    }
+   },
+   {
+    "file": "10159955177531491607.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 5.82,
+    "asr_s": 47.91,
+    "hyp": "तपाई लाई रुमन भाषा थाहाचा बने पूर्तुगाली भाषा सिकन सजी लगुने छुआ।",
+    "roman": "tapai lai ruman bhasha thahacha bane poortugali bhasha sikan saji lagune chua.",
+    "native": {
+     "wer": 0.259,
+     "cer": 0.123
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 0.176
+    },
+    "roman_loose": {
+     "wer": 0.909,
+     "cer": 0.19
+    },
+    "ref_roman_kind": "translit(ref)",
+    "detected": "ne",
+    "n_words": 12,
+    "first_word": {
+     "end": 0.41,
+     "prob": 0.8154216408729553,
+     "start": 0.05,
+     "text": "तपाई"
+    },
+    "last_word": {
+     "end": 5.82,
+     "prob": 0.6045201420783997,
+     "start": 5.06,
+     "text": "छुआ।"
+    }
+   }
+  ]
+ }
+}

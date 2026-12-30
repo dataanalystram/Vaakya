@@ -1,0 +1,3186 @@
+{
+ "backend": "indic-rnnt",
+ "measured": "2026-12-24 00:21 UTC",
+ "host": "aarch64, 2 vCPU, 7 GB RAM, no GPU (shared with other jobs; see load_avg)",
+ "clip": {
+  "summary": {
+   "asr_s": 0.774130271,
+   "audio_s": 6.8730625,
+   "backend": "indic-rnnt",
+   "load_s": 23.827972166,
+   "peak_rss_mb": 1537.2265625,
+   "rtf_x": 8.878431392589219,
+   "summary": true,
+   "wall_s": 24.9,
+   "load_avg_before": [
+    "2.38",
+    "2.67",
+    "2.30"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 1,
+    "native_wer": 0.759,
+    "native_cer": 0.712,
+    "roman_wer": 0.85,
+    "roman_cer": 0.679,
+    "roman_loose_wer": 0.85
+   }
+  },
+  "items": [
+   {
+    "file": "hindi_test_clip.mp4",
+    "lang": "hi",
+    "audio_s": 6.87,
+    "asr_s": 0.77,
+    "hyp": "नमस्ते दोस्तों में दो चाले शो है",
+    "roman": "namaste doston mein do chale sho hai",
+    "native": {
+     "wer": 0.759,
+     "cer": 0.712
+    },
+    "roman_vs_ref": {
+     "wer": 0.85,
+     "cer": 0.679
+    },
+    "roman_loose": {
+     "wer": 0.85,
+     "cer": 0.677
+    },
+    "ref_roman_kind": "gold",
+    "n_words": 7,
+    "first_word": {
+     "end": 0.4,
+     "prob": 0.9496197700500488,
+     "start": 0.0,
+     "text": "नमस्ते"
+    },
+    "last_word": {
+     "end": 4.88,
+     "prob": 0.7952932119369507,
+     "start": 4.8,
+     "text": "है"
+    },
+    "roman_vs_fluxocut": {
+     "wer": 0.85,
+     "cer": 0.679
+    },
+    "fluxocut_loose_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "words": [
+     {
+      "end": 0.4,
+      "prob": 0.9496197700500488,
+      "start": 0.0,
+      "text": "नमस्ते"
+     },
+     {
+      "end": 0.88,
+      "prob": 0.8470600843429565,
+      "start": 0.4,
+      "text": "दोस्तों"
+     },
+     {
+      "end": 1.44,
+      "prob": 0.07222792506217957,
+      "start": 1.36,
+      "text": "में"
+     },
+     {
+      "end": 3.36,
+      "prob": 0.272210955619812,
+      "start": 3.2800000000000002,
+      "text": "दो"
+     },
+     {
+      "end": 3.7600000000000002,
+      "prob": 0.2043633908033371,
+      "start": 3.52,
+      "text": "चाले"
+     },
+     {
+      "end": 4.0,
+      "prob": 0.2902286648750305,
+      "start": 3.84,
+      "text": "शो"
+     },
+     {
+      "end": 4.88,
+      "prob": 0.7952932119369507,
+      "start": 4.8,
+      "text": "है"
+     }
+    ]
+   }
+  ]
+ },
+ "espeak": {
+  "summary": {
+   "asr_s": 6.0587069620000005,
+   "audio_s": 34.097,
+   "backend": "indic-rnnt",
+   "load_s": 8.098570091,
+   "peak_rss_mb": 1244.4765625,
+   "rtf_x": 5.627768468396838,
+   "summary": true,
+   "wall_s": 18.7,
+   "load_avg_before": [
+    "2.46",
+    "2.65",
+    "2.31"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 1,
+    "native_wer": 0.692,
+    "native_cer": 0.581,
+    "roman_wer": 0.8,
+    "roman_cer": 0.612,
+    "roman_loose_wer": 0.8
+   },
+   "mr": {
+    "n": 1,
+    "native_wer": 1.0,
+    "native_cer": 1.0,
+    "roman_wer": 1.0,
+    "roman_cer": 1.0,
+    "roman_loose_wer": 1.0
+   },
+   "bn": {
+    "n": 1,
+    "native_wer": 0.455,
+    "native_cer": 0.333,
+    "roman_wer": 0.333,
+    "roman_cer": 0.226,
+    "roman_loose_wer": 0.333
+   },
+   "pa": {
+    "n": 1,
+    "native_wer": 0.0,
+    "native_cer": 0.0,
+    "roman_wer": 0.0,
+    "roman_cer": 0.0,
+    "roman_loose_wer": 0.0
+   },
+   "gu": {
+    "n": 1,
+    "native_wer": 1.0,
+    "native_cer": 1.0,
+    "roman_wer": 1.0,
+    "roman_cer": 0.905,
+    "roman_loose_wer": 1.0
+   },
+   "or": {
+    "n": 1,
+    "native_wer": 0.857,
+    "native_cer": 0.75,
+    "roman_wer": 0.833,
+    "roman_cer": 0.786,
+    "roman_loose_wer": 0.833
+   },
+   "ta": {
+    "n": 1,
+    "native_wer": 0.5,
+    "native_cer": 0.459,
+    "roman_wer": 0.833,
+    "roman_cer": 0.538,
+    "roman_loose_wer": 0.833
+   },
+   "te": {
+    "n": 1,
+    "native_wer": 0.938,
+    "native_cer": 0.903,
+    "roman_wer": 1.0,
+    "roman_cer": 0.892,
+    "roman_loose_wer": 1.0
+   },
+   "kn": {
+    "n": 1,
+    "native_wer": 1.0,
+    "native_cer": 1.0,
+    "roman_wer": 1.0,
+    "roman_cer": 1.0,
+    "roman_loose_wer": 1.0
+   },
+   "ml": {
+    "n": 1,
+    "native_wer": 1.0,
+    "native_cer": 1.0,
+    "roman_wer": 1.0,
+    "roman_cer": 1.0,
+    "roman_loose_wer": 1.0
+   },
+   "ur": {
+    "n": 1,
+    "native_wer": 0.833,
+    "native_cer": 0.875,
+    "roman_wer": 0.833,
+    "roman_cer": 0.867,
+    "roman_loose_wer": 0.833
+   }
+  },
+  "items": [
+   {
+    "file": "espeak_hi.wav",
+    "lang": "hi",
+    "audio_s": 3.87,
+    "asr_s": 0.56,
+    "hyp": "मौसम है महंगा चाव है",
+    "roman": "mausam hai mahanga chaav hai",
+    "native": {
+     "wer": 0.692,
+     "cer": 0.581
+    },
+    "roman_vs_ref": {
+     "wer": 0.8,
+     "cer": 0.612
+    },
+    "roman_loose": {
+     "wer": 0.8,
+     "cer": 0.571
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 5,
+    "first_word": {
+     "end": 0.72,
+     "prob": 0.7993329763412476,
+     "start": 0.4,
+     "text": "मौसम"
+    },
+    "last_word": {
+     "end": 3.12,
+     "prob": 0.4126631021499634,
+     "start": 3.04,
+     "text": "है"
+    }
+   },
+   {
+    "file": "espeak_mr.wav",
+    "lang": "mr",
+    "audio_s": 3.04,
+    "asr_s": 0.48,
+    "hyp": "",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 0,
+    "first_word": null,
+    "last_word": null
+   },
+   {
+    "file": "espeak_bn.wav",
+    "lang": "bn",
+    "audio_s": 3.12,
+    "asr_s": 0.52,
+    "hyp": "তুমি কেমন আছো আমি আছি",
+    "roman": "tumi kemon acho ami achi",
+    "native": {
+     "wer": 0.455,
+     "cer": 0.333
+    },
+    "roman_vs_ref": {
+     "wer": 0.333,
+     "cer": 0.226
+    },
+    "roman_loose": {
+     "wer": 0.333,
+     "cer": 0.214
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 5,
+    "first_word": {
+     "end": 0.48,
+     "prob": 0.9399051666259766,
+     "start": 0.08,
+     "text": "তুমি"
+    },
+    "last_word": {
+     "end": 2.96,
+     "prob": 0.8728349804878235,
+     "start": 2.56,
+     "text": "আছি"
+    }
+   },
+   {
+    "file": "espeak_pa.wav",
+    "lang": "pa",
+    "audio_s": 2.44,
+    "asr_s": 0.77,
+    "hyp": "ਕੀ ਹਾਲ ਹੈ ਮੈਂ ਠੀਕ ਹਾਂ",
+    "roman": "ki haal hai main theek haan",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 6,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.8634114265441895,
+     "start": 0.16,
+     "text": "ਕੀ"
+    },
+    "last_word": {
+     "end": 2.16,
+     "prob": 0.935477614402771,
+     "start": 2.0,
+     "text": "ਹਾਂ"
+    }
+   },
+   {
+    "file": "espeak_gu.wav",
+    "lang": "gu",
+    "audio_s": 2.62,
+    "asr_s": 0.45,
+    "hyp": "શું",
+    "roman": "shu",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 0.905
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 0.944
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 1,
+    "first_word": {
+     "end": 2.4,
+     "prob": 0.6663409471511841,
+     "start": 0.56,
+     "text": "શું"
+    },
+    "last_word": {
+     "end": 2.4,
+     "prob": 0.6663409471511841,
+     "start": 0.56,
+     "text": "શું"
+    }
+   },
+   {
+    "file": "espeak_or.wav",
+    "lang": "or",
+    "audio_s": 2.81,
+    "asr_s": 0.69,
+    "hyp": "ମୁଁ ବୋହେଇ",
+    "roman": "mun bohei",
+    "native": {
+     "wer": 0.857,
+     "cer": 0.75
+    },
+    "roman_vs_ref": {
+     "wer": 0.833,
+     "cer": 0.786
+    },
+    "roman_loose": {
+     "wer": 0.833,
+     "cer": 0.739
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 2,
+    "first_word": {
+     "end": 0.32,
+     "prob": 0.8077573776245117,
+     "start": 0.08,
+     "text": "ମୁଁ"
+    },
+    "last_word": {
+     "end": 1.2,
+     "prob": 0.16637501120567322,
+     "start": 0.32,
+     "text": "ବୋହେଇ"
+    }
+   },
+   {
+    "file": "espeak_ta.wav",
+    "lang": "ta",
+    "audio_s": 3.65,
+    "asr_s": 0.6,
+    "hyp": "வீட்டுக்கு போவேன் குழும்பாலு",
+    "roman": "veettukku poven kuzhumbalu",
+    "native": {
+     "wer": 0.5,
+     "cer": 0.459
+    },
+    "roman_vs_ref": {
+     "wer": 0.833,
+     "cer": 0.538
+    },
+    "roman_loose": {
+     "wer": 0.833,
+     "cer": 0.516
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 3,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.6465777158737183,
+     "start": 0.48,
+     "text": "வீட்டுக்கு"
+    },
+    "last_word": {
+     "end": 3.52,
+     "prob": 0.17694224417209625,
+     "start": 1.76,
+     "text": "குழும்பாலு"
+    }
+   },
+   {
+    "file": "espeak_te.wav",
+    "lang": "te",
+    "audio_s": 3.78,
+    "asr_s": 0.63,
+    "hyp": "మేళ్ళీ",
+    "roman": "melli",
+    "native": {
+     "wer": 0.938,
+     "cer": 0.903
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 0.892
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 0.909
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 1,
+    "first_word": {
+     "end": 3.68,
+     "prob": 0.23998978734016418,
+     "start": 1.2,
+     "text": "మేళ్ళీ"
+    },
+    "last_word": {
+     "end": 3.68,
+     "prob": 0.23998978734016418,
+     "start": 1.2,
+     "text": "మేళ్ళీ"
+    }
+   },
+   {
+    "file": "espeak_kn.wav",
+    "lang": "kn",
+    "audio_s": 3.23,
+    "asr_s": 0.44,
+    "hyp": "",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 0,
+    "first_word": null,
+    "last_word": null
+   },
+   {
+    "file": "espeak_ml.wav",
+    "lang": "ml",
+    "audio_s": 2.82,
+    "asr_s": 0.4,
+    "hyp": "",
+    "roman": "",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 0,
+    "first_word": null,
+    "last_word": null
+   },
+   {
+    "file": "espeak_ur.wav",
+    "lang": "ur",
+    "audio_s": 2.71,
+    "asr_s": 0.51,
+    "hyp": "میں",
+    "roman": "main",
+    "native": {
+     "wer": 0.833,
+     "cer": 0.875
+    },
+    "roman_vs_ref": {
+     "wer": 0.833,
+     "cer": 0.867
+    },
+    "roman_loose": {
+     "wer": 0.833,
+     "cer": 0.846
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 1,
+    "first_word": {
+     "end": 1.44,
+     "prob": 0.7391875386238098,
+     "start": 1.36,
+     "text": "میں"
+    },
+    "last_word": {
+     "end": 1.44,
+     "prob": 0.7391875386238098,
+     "start": 1.36,
+     "text": "میں"
+    }
+   }
+  ]
+ },
+ "fleurs": {
+  "summary": {
+   "backend": "indic-rnnt",
+   "model": "ggml-large-v3-turbo-q5_0.bin",
+   "summary": true,
+   "batches": 12,
+   "load_s": 12.43,
+   "audio_s": 782.8000000000001,
+   "asr_s": 98.913385528,
+   "peak_rss_mb": 1277.421875,
+   "failed_files": 0,
+   "rtf_x": 7.91399461075375,
+   "wall_s": 165.1,
+   "load_avg_before": [
+    "2.03",
+    "2.72",
+    "4.02"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 12,
+    "native_wer": 0.071,
+    "native_cer": 0.047,
+    "roman_wer": 0.1,
+    "roman_cer": 0.047,
+    "roman_loose_wer": 0.082
+   },
+   "bn": {
+    "n": 5,
+    "native_wer": 0.033,
+    "native_cer": 0.014,
+    "roman_wer": 0.105,
+    "roman_cer": 0.02,
+    "roman_loose_wer": 0.105
+   },
+   "ta": {
+    "n": 5,
+    "native_wer": 0.435,
+    "native_cer": 0.415,
+    "roman_wer": 0.581,
+    "roman_cer": 0.404,
+    "roman_loose_wer": 0.581
+   },
+   "mr": {
+    "n": 5,
+    "native_wer": 0.063,
+    "native_cer": 0.046,
+    "roman_wer": 0.1,
+    "roman_cer": 0.047,
+    "roman_loose_wer": 0.087
+   },
+   "te": {
+    "n": 4,
+    "native_wer": 0.013,
+    "native_cer": 0.009,
+    "roman_wer": 0.109,
+    "roman_cer": 0.013,
+    "roman_loose_wer": 0.109
+   },
+   "gu": {
+    "n": 5,
+    "native_wer": 0.094,
+    "native_cer": 0.061,
+    "roman_wer": 0.157,
+    "roman_cer": 0.057,
+    "roman_loose_wer": 0.157
+   },
+   "kn": {
+    "n": 5,
+    "native_wer": 0.054,
+    "native_cer": 0.044,
+    "roman_wer": 0.066,
+    "roman_cer": 0.035,
+    "roman_loose_wer": 0.066
+   },
+   "ml": {
+    "n": 5,
+    "native_wer": 0.176,
+    "native_cer": 0.137,
+    "roman_wer": 0.239,
+    "roman_cer": 0.127,
+    "roman_loose_wer": 0.211
+   },
+   "pa": {
+    "n": 5,
+    "native_wer": 0.092,
+    "native_cer": 0.046,
+    "roman_wer": 0.194,
+    "roman_cer": 0.055,
+    "roman_loose_wer": 0.176
+   },
+   "or": {
+    "n": 5,
+    "native_wer": 0.122,
+    "native_cer": 0.09,
+    "roman_wer": 0.207,
+    "roman_cer": 0.095,
+    "roman_loose_wer": 0.184
+   },
+   "as": {
+    "n": 5,
+    "native_wer": 0.064,
+    "native_cer": 0.038,
+    "roman_wer": 0.116,
+    "roman_cer": 0.036,
+    "roman_loose_wer": 0.116
+   },
+   "ur": {
+    "n": 5,
+    "native_wer": 0.165,
+    "native_cer": 0.037,
+    "roman_wer": 0.131,
+    "roman_cer": 0.032,
+    "roman_loose_wer": 0.119
+   },
+   "ne": {
+    "n": 5,
+    "native_wer": 0.127,
+    "native_cer": 0.072,
+    "roman_wer": 0.247,
+    "roman_cer": 0.072,
+    "roman_loose_wer": 0.234
+   }
+  },
+  "items": [
+   {
+    "file": "10011266027513218401.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 9.12,
+    "asr_s": 1.77,
+    "hyp": "कुछ अणुओं में अस्थिर केंद्रक होता है जिसका मतलब यह कि उनमें थोड़े या बिना किसी झटके से टूटने की प्रगति होती है",
+    "roman": "kuch anuon mein asthir kendrak hota hai jiska matlab yeh ki unmen thode ya bina kisi jhatke se tootne ki pragti hoti hai",
+    "native": {
+     "wer": 0.1,
+     "cer": 0.065
+    },
+    "roman_vs_ref": {
+     "wer": 0.083,
+     "cer": 0.063
+    },
+    "roman_loose": {
+     "wer": 0.083,
+     "cer": 0.06
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 23,
+    "first_word": {
+     "end": 0.64,
+     "prob": 0.9955066442489624,
+     "start": 0.32,
+     "text": "कुछ"
+    },
+    "last_word": {
+     "end": 8.64,
+     "prob": 0.9829878807067871,
+     "start": 8.56,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10014385262415025488.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 13.8,
+    "asr_s": 1.63,
+    "hyp": "ग्रीनलैंड को बहुत कम जगह बसाया गया था नॉर्थ सगास में वे कहते हैं कि एरिक रेड हत्या के लिए आइसलैंड से निर्वासित किया गया था और आगे पश्चिम की यात्रा करते समय ग्रीनलैंड मिला जिसे ग्रीनलैंड नाम दिया गया",
+    "roman": "greenlaind ko bahut kam jagah basaya gaya tha north sagas mein ve kahte hain ki erik red hatya ke lie aaislaind se nirwasit kiya gaya tha aur aage pashchim ki yaatra karte samay greenlaind mila jise greenlaind naam diya gaya",
+    "native": {
+     "wer": 0.014,
+     "cer": 0.006
+    },
+    "roman_vs_ref": {
+     "wer": 0.025,
+     "cer": 0.009
+    },
+    "roman_loose": {
+     "wer": 0.025,
+     "cer": 0.005
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 40,
+    "first_word": {
+     "end": 1.04,
+     "prob": 0.9984056353569031,
+     "start": 0.24,
+     "text": "ग्रीनलैंड"
+    },
+    "last_word": {
+     "end": 13.44,
+     "prob": 0.9980316758155823,
+     "start": 13.36,
+     "text": "गया"
+    }
+   },
+   {
+    "file": "10015817292782645020.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 15.0,
+    "asr_s": 1.67,
+    "hyp": "ऐसी कोई वैश्विक परिभाषा नहीं है जिसके लिए निर्मित सामान एंटिक होते हैं कुछ कर एजेंसियां सौ साल से पुराने सामान को एंटिक के तौर परिभाषित करती हैं",
+    "roman": "aisi koi vaishwik paribhasha nahi hai jiske lie nirmit saman entik hote hain kuch kar ejensiyan sau saal se purane saman ko entik ke taur paribhashit karti hain",
+    "native": {
+     "wer": 0.034,
+     "cer": 0.047
+    },
+    "roman_vs_ref": {
+     "wer": 0.069,
+     "cer": 0.043
+    },
+    "roman_loose": {
+     "wer": 0.069,
+     "cer": 0.045
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 28,
+    "first_word": {
+     "end": 1.36,
+     "prob": 0.9982099533081055,
+     "start": 1.04,
+     "text": "ऐसी"
+    },
+    "last_word": {
+     "end": 14.4,
+     "prob": 0.875719428062439,
+     "start": 14.32,
+     "text": "हैं"
+    }
+   },
+   {
+    "file": "10027305580492162464.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 5.1,
+    "asr_s": 0.66,
+    "hyp": "टेलीविज़न रिपोर्टों में प्लान से निकलने वाला सफ़ेद धुआँ दिखाया गया है",
+    "roman": "telivizan riporton mein plaan se nikalne wala safed dhuan dikhaya gaya hai",
+    "native": {
+     "wer": 0.115,
+     "cer": 0.036
+    },
+    "roman_vs_ref": {
+     "wer": 0.25,
+     "cer": 0.053
+    },
+    "roman_loose": {
+     "wer": 0.083,
+     "cer": 0.015
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 0.8,
+     "prob": 0.906287431716919,
+     "start": 0.08,
+     "text": "टेलीविज़न"
+    },
+    "last_word": {
+     "end": 4.88,
+     "prob": 0.9977014064788818,
+     "start": 4.8,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10069289676238419279.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 13.2,
+    "asr_s": 1.46,
+    "hyp": "इंटरनेट पर ये खोज शत्रुतापूर्ण पर्यावरण पाठ्यक्रम के लिए अक्सर आपको एक स्थानीय कंपनी का पता प्रदान करेगी",
+    "roman": "intarnet par ye khoj shatrutapurn paryavran paathyakram ke lie aksar aapko ek sthaniy kampani ka pata pradan karegi",
+    "native": {
+     "wer": 0.075,
+     "cer": 0.03
+    },
+    "roman_vs_ref": {
+     "wer": 0.167,
+     "cer": 0.025
+    },
+    "roman_loose": {
+     "wer": 0.111,
+     "cer": 0.018
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 2.24,
+     "prob": 0.9977219700813293,
+     "start": 1.36,
+     "text": "इंटरनेट"
+    },
+    "last_word": {
+     "end": 11.68,
+     "prob": 0.9985062479972839,
+     "start": 11.200000000000001,
+     "text": "करेगी"
+    }
+   },
+   {
+    "file": "10107687492910459268.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 10.62,
+    "asr_s": 1.2,
+    "hyp": "अपनी सरकार के अलावा आप अन्य देशों की सरकारों की सलाह ले सकते हैं हालांकि उनकी सलाह उनके नागरिकों को ध्यान में रखकर दी जाती है",
+    "roman": "apni sarkar ke alava aap anya deshon ki sarkaron ki salah le sakte hain halanki unki salah unke naagrikon ko dhyaan mein rakhkar di jati hai",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.038,
+     "cer": 0.007
+    },
+    "roman_loose": {
+     "wer": 0.038,
+     "cer": 0.008
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 26,
+    "first_word": {
+     "end": 0.72,
+     "prob": 0.9995013475418091,
+     "start": 0.32,
+     "text": "अपनी"
+    },
+    "last_word": {
+     "end": 9.76,
+     "prob": 0.995901882648468,
+     "start": 9.68,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10128382631186456345.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 17.1,
+    "asr_s": 2.04,
+    "hyp": "चीन काल से ही लोग सोने चांदी और तांबे जैसे रासायनिक तत्वों के बारे में ही जानकारी रखते हैं क्योंकि इन्हें प्रकृति में मूल स्वरूप में ढूंढा जा सकता है और इन्हें प्राथमिक उपकरणों के ज़रिए ढूंढना अपेक्षाकृत आसान है",
+    "roman": "cheen kaal se hi log sone chandi aur tambe jaise rasaynik tatwon ke bare mein hi jaankari rakhte hain kyonki inhen prakriti mein mool swarup mein dhundha ja sakta hai aur inhen praathmik upkarnon ke zarie dhundhana apekshakrit aasan hai",
+    "native": {
+     "wer": 0.053,
+     "cer": 0.029
+    },
+    "roman_vs_ref": {
+     "wer": 0.051,
+     "cer": 0.03
+    },
+    "roman_loose": {
+     "wer": 0.051,
+     "cer": 0.018
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 40,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9995500445365906,
+     "start": 0.64,
+     "text": "चीन"
+    },
+    "last_word": {
+     "end": 16.4,
+     "prob": 0.9956322312355042,
+     "start": 16.32,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10135688561274120767.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 8.22,
+    "asr_s": 0.96,
+    "hyp": "इसे केमिकल का पीएच कहा जाता है आप लाल गोभी के जूस को इस्तेमाल करके एक संकेतक बना सकते हैं",
+    "roman": "ise kemikal ka piech kaha jata hai aap laal gobhi ke joos ko istemal karke ek sanketak bana sakte hain",
+    "native": {
+     "wer": 0.065,
+     "cer": 0.054
+    },
+    "roman_vs_ref": {
+     "wer": 0.1,
+     "cer": 0.04
+    },
+    "roman_loose": {
+     "wer": 0.1,
+     "cer": 0.055
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.8,
+     "prob": 0.9989705681800842,
+     "start": 0.48,
+     "text": "इसे"
+    },
+    "last_word": {
+     "end": 7.6000000000000005,
+     "prob": 0.9786887764930725,
+     "start": 7.5200000000000005,
+     "text": "हैं"
+    }
+   },
+   {
+    "file": "10200643191519059428.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 7.8,
+    "asr_s": 0.95,
+    "hyp": "सबसे नज़दीकी सिरे पर कृष्ट की मोटाई करीब सत्तर किलोमीटर है और सबसे दूर के सिरे पर यह सौ किलोमीटर है",
+    "roman": "sabse nazdiki sire par krisht ki motai karib sattar kilomitar hai aur sabse door ke sire par yeh sau kilomitar hai",
+    "native": {
+     "wer": 0.108,
+     "cer": 0.112
+    },
+    "roman_vs_ref": {
+     "wer": 0.143,
+     "cer": 0.101
+    },
+    "roman_loose": {
+     "wer": 0.143,
+     "cer": 0.085
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9719101786613464,
+     "start": 0.24,
+     "text": "सबसे"
+    },
+    "last_word": {
+     "end": 7.36,
+     "prob": 0.9915519952774048,
+     "start": 7.28,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10245365873747218908.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 13.68,
+    "asr_s": 1.67,
+    "hyp": "यह संबंधित है लेकिन आमतौर पर इसमें अल्पाइन शैली की स्की टूरिंग या माउंटेनियरिंग शामिल नहीं होती है जिसे खड़े इलाकों में किया जाता है और जिसके लिए बहुत कड़ी स्की और बूट की जरूरत होती है",
+    "roman": "yeh sambandhit hai lekin aamtaur par ismen alpain shaili ki ski turing ya maunteniyring shamil nahi hoti hai jise khade ilakon mein kiya jata hai aur jiske lie bahut kadi ski aur boot ki jarurat hoti hai",
+    "native": {
+     "wer": 0.057,
+     "cer": 0.013
+    },
+    "roman_vs_ref": {
+     "wer": 0.079,
+     "cer": 0.01
+    },
+    "roman_loose": {
+     "wer": 0.053,
+     "cer": 0.005
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 37,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9818111062049866,
+     "start": 0.48,
+     "text": "यह"
+    },
+    "last_word": {
+     "end": 13.280000000000001,
+     "prob": 0.9973950982093811,
+     "start": 13.200000000000001,
+     "text": "है"
+    }
+   },
+   {
+    "file": "10286778291956788434.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 14.28,
+    "asr_s": 1.71,
+    "hyp": "पुरुषों के स्टैंडिंग सुपर जी में आस्ट्रेलिया के मिशेल गॉर्ले ग्यारहवें स्थान पर रहे चेक प्रतियोगी ऑलड्रिज जेलिनेक पुरुषों के सिटिंग सुपर जी में सोलहवें स्थान पर रहे",
+    "roman": "purushon ke stainding supar ji mein aastreliya ke mishel gorle gyarahven sthaan par rahe chek pratiyogi oladrij jelinek purushon ke siting supar ji mein solahven sthaan par rahe",
+    "native": {
+     "wer": 0.097,
+     "cer": 0.043
+    },
+    "roman_vs_ref": {
+     "wer": 0.107,
+     "cer": 0.045
+    },
+    "roman_loose": {
+     "wer": 0.107,
+     "cer": 0.036
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 28,
+    "first_word": {
+     "end": 1.04,
+     "prob": 0.9861588478088379,
+     "start": 0.4,
+     "text": "पुरुषों"
+    },
+    "last_word": {
+     "end": 13.76,
+     "prob": 0.9905236959457397,
+     "start": 13.6,
+     "text": "रहे"
+    }
+   },
+   {
+    "file": "10291152526359423424.wav",
+    "lang": "hi",
+    "failed": false,
+    "audio_s": 12.9,
+    "asr_s": 1.43,
+    "hyp": "दो हफ्तों में अमेरिकों और बलों ने दक्षिणी फ्रांस को मुक्त कर दिया था जर्मनी की ओर बढ़ रहे थे",
+    "roman": "do haphton mein amerikon aur balon ne dakshini phraans ko mukt kar diya tha jarmani ki or badh rahe the",
+    "native": {
+     "wer": 0.225,
+     "cer": 0.217
+    },
+    "roman_vs_ref": {
+     "wer": 0.292,
+     "cer": 0.218
+    },
+    "roman_loose": {
+     "wer": 0.208,
+     "cer": 0.183
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 2.48,
+     "prob": 0.9405174255371094,
+     "start": 2.4,
+     "text": "दो"
+    },
+    "last_word": {
+     "end": 12.4,
+     "prob": 0.9546203017234802,
+     "start": 12.24,
+     "text": "थे"
+    }
+   },
+   {
+    "file": "10012315972427481934.wav",
+    "lang": "bn",
+    "failed": false,
+    "audio_s": 16.2,
+    "asr_s": 2.05,
+    "hyp": "জার্মানির অনেক বেক করা খাবারগুলিতে বাদাম হ্যাজনেল্ট এবং অন্যান্য বাদামের উপাদান পাওয়া যায় পছন্দের কেকগুলি প্রায়শই একটি কাপ ধরা কফির সাথে ভালো বানায়",
+    "roman": "jarmanir onek bek kora khabargulite badam hyajnelt ebang onyanya badamer upadan paoya jay pochonder kekguli prayshoi ekti kap dhora kophir sathe bhalo banay",
+    "native": {
+     "wer": 0.066,
+     "cer": 0.022
+    },
+    "roman_vs_ref": {
+     "wer": 0.174,
+     "cer": 0.026
+    },
+    "roman_loose": {
+     "wer": 0.174,
+     "cer": 0.028
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 23,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9881846308708191,
+     "start": 0.32,
+     "text": "জার্মানির"
+    },
+    "last_word": {
+     "end": 15.040000000000001,
+     "prob": 0.6533463597297668,
+     "start": 14.56,
+     "text": "বানায়"
+    }
+   },
+   {
+    "file": "10025278611427771211.wav",
+    "lang": "bn",
+    "failed": false,
+    "audio_s": 10.44,
+    "asr_s": 1.18,
+    "hyp": "একজন শুধুমাত্র আশ্চর্য হতে পারে এই ভেবে যে যখন নতুন কিছু আসে তখন কিবোর্ড কী রকম হবে",
+    "roman": "ekjon shudhumatra ashchorya hote pare ei bhebe je jokhon notun kichu ase tokhon kibord ki rokom hobe",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.176,
+     "cer": 0.03
+    },
+    "roman_loose": {
+     "wer": 0.176,
+     "cer": 0.034
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.983101487159729,
+     "start": 0.48,
+     "text": "একজন"
+    },
+    "last_word": {
+     "end": 9.52,
+     "prob": 0.9975948929786682,
+     "start": 9.44,
+     "text": "হবে"
+    }
+   },
+   {
+    "file": "10059008353469041076.wav",
+    "lang": "bn",
+    "failed": false,
+    "audio_s": 14.58,
+    "asr_s": 1.76,
+    "hyp": "হাইতিয়ান ইনস্টিটিউট ফর জাস্টিস অ্যান্ড ডেমোক্রেসি এর স্বতন্ত্র সমীক্ষাতে উল্লেখ করা হয়েছে যে নেপালি জাতিসংঘের শান্তিরক্ষা বাহিনী অজান্তেই হাইতিতে এই রোগটি নিয়ে এসেছিল",
+    "roman": "haitiyan inostitiut phor jastis jand demokresi er sbotontra somikshate ullekh kora hoyeche je nepali jatisonggher shantiroksha bahini ojantei haitite ei rogti niye esechil",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 23,
+    "first_word": {
+     "end": 1.28,
+     "prob": 0.8783223032951355,
+     "start": 0.32,
+     "text": "হাইতিয়ান"
+    },
+    "last_word": {
+     "end": 13.68,
+     "prob": 0.9973715543746948,
+     "start": 13.280000000000001,
+     "text": "এসেছিল"
+    }
+   },
+   {
+    "file": "10100521488104977460.wav",
+    "lang": "bn",
+    "failed": false,
+    "audio_s": 10.32,
+    "asr_s": 1.24,
+    "hyp": "দুটি পয়েন্টের মাঝে দুজন ড্রাইভার এবং তাদের যানের মধ্যে যে চলন ও কথাবার্তা চলে সেই বিদ্যাকেই ট্রাফিক ফ্লো বলে",
+    "roman": "duti poyenter majhe dujon draibhar ebang tader janer modhye je cholon o kothabarta chole sei bidyakei traphik phlo bole",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 19,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.9955624341964722,
+     "start": 0.56,
+     "text": "দুটি"
+    },
+    "last_word": {
+     "end": 9.76,
+     "prob": 0.9941814541816711,
+     "start": 9.68,
+     "text": "বলে"
+    }
+   },
+   {
+    "file": "10104859715102207297.wav",
+    "lang": "bn",
+    "failed": false,
+    "audio_s": 10.56,
+    "asr_s": 1.26,
+    "hyp": "পুলিশ সুপার চন্দ্রশেখর সোজসি জানিয়েছিলেন অভিযুক্তরা মুখ ঢাকা অবস্থায় আদালতে হাজির হয়েছিল",
+    "roman": "pulish supar chondroshekhor sojsi janiyechilen obhijuktora mukh dhaka obosthay adalte hajir hoyechil",
+    "native": {
+     "wer": 0.103,
+     "cer": 0.057
+    },
+    "roman_vs_ref": {
+     "wer": 0.231,
+     "cer": 0.058
+    },
+    "roman_loose": {
+     "wer": 0.231,
+     "cer": 0.057
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 1.04,
+     "prob": 0.9898077845573425,
+     "start": 0.56,
+     "text": "পুলিশ"
+    },
+    "last_word": {
+     "end": 9.52,
+     "prob": 0.995011568069458,
+     "start": 9.120000000000001,
+     "text": "হয়েছিল"
+    }
+   },
+   {
+    "file": "10015420708072669120.wav",
+    "lang": "ta",
+    "failed": false,
+    "audio_s": 7.8,
+    "asr_s": 1.25,
+    "hyp": "இது வேதியியல் பீகச் என அழைக்கப்படுகிறது நீங்கள் சிவப்பு முட்டைக்கோ சாற்றைப் பயன்படுத்தி ஒரு குறியாட்டியை உருவாக்கலாம்",
+    "roman": "idhu vedhiyiyal peegas ena azhaikkappadugiradhu neengal sivappu muttaikko saatraip payanbadutthi oru kuriyattiyai uruvakkalam",
+    "native": {
+     "wer": 0.089,
+     "cer": 0.067
+    },
+    "roman_vs_ref": {
+     "wer": 0.231,
+     "cer": 0.057
+    },
+    "roman_loose": {
+     "wer": 0.231,
+     "cer": 0.07
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 13,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9974300265312195,
+     "start": 0.4,
+     "text": "இது"
+    },
+    "last_word": {
+     "end": 7.68,
+     "prob": 0.9988951683044434,
+     "start": 6.96,
+     "text": "உருவாக்கலாம்"
+    }
+   },
+   {
+    "file": "10072217146537983584.wav",
+    "lang": "ta",
+    "failed": false,
+    "audio_s": 6.96,
+    "asr_s": 0.92,
+    "hyp": "ிங் பஜனையை வழங்கினார் பாடகர் ராஜு கண்டல்வாலும் அவருடன் வந்திருந்தார்",
+    "roman": "in pajanaiyai vazhanginar paadagar raaju kandalvalum avarudan vandhirundhar",
+    "native": {
+     "wer": 0.222,
+     "cer": 0.136
+    },
+    "roman_vs_ref": {
+     "wer": 0.333,
+     "cer": 0.098
+    },
+    "roman_loose": {
+     "wer": 0.333,
+     "cer": 0.081
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 8,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.9666141867637634,
+     "start": 0.8,
+     "text": "ிங்"
+    },
+    "last_word": {
+     "end": 6.88,
+     "prob": 0.9875844717025757,
+     "start": 6.16,
+     "text": "வந்திருந்தார்"
+    }
+   },
+   {
+    "file": "10072241588933076862.wav",
+    "lang": "ta",
+    "failed": false,
+    "audio_s": 25.44,
+    "asr_s": 3.07,
+    "hyp": "நீங்கள் உங்கள் சொந்த கருத்தைத் தவிர அரசாங்கங்களில் ஆலோசனையைப் பெற விரும்பலாம் ஆனால் அவர்களின் ஆலோசனை அவர்களின் குடிமக்களுக்கென உருவாக்கப்பட்டுள்ளது நீங்கள் உங்கள் சொந்த கருத்தைத் தவிர நீங்கள் உங்கள் சொந்த கருத்தைத் தவிர அரசாங்கங்களில் ஆலோசனையைப் பெற விரும்பலாம் ஆனால் அவர்களின் ஆலோசனை அவர்களின் குடிமக்களுக்கென உருவாக்கப்பட்டுள்ளது",
+    "roman": "neengal ungal sondha karutthaidh thavira arasangangalil aalosanaiyaip pera virumbalam aanal avarkalin aalosanai avarkalin kudimakkalukkena uruvakkappattulladhu neengal ungal sondha karutthaidh thavira neengal ungal sondha karutthaidh thavira arasangangalil aalosanaiyaip pera virumbalam aanal avarkalin aalosanai avarkalin kudimakkalukkena uruvakkappattulladhu",
+    "native": {
+     "wer": 1.296,
+     "cer": 1.284
+    },
+    "roman_vs_ref": {
+     "wer": 1.467,
+     "cer": 1.278
+    },
+    "roman_loose": {
+     "wer": 1.467,
+     "cer": 1.263
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 35,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9788568019866943,
+     "start": 0.64,
+     "text": "நீங்கள்"
+    },
+    "last_word": {
+     "end": 24.400000000000002,
+     "prob": 0.9781129360198975,
+     "start": 23.28,
+     "text": "உருவாக்கப்பட்டுள்ளது"
+    }
+   },
+   {
+    "file": "10151944176129497809.wav",
+    "lang": "ta",
+    "failed": false,
+    "audio_s": 14.88,
+    "asr_s": 1.71,
+    "hyp": "முக்கியமான மேடைகளில் இசை நிகழ்ச்சி முடிந்திருந்தாலும் விழாவின் சில பிரிவுகள் இரவு இசைப்பதை தொடரும்",
+    "roman": "mukkiyamana medaigalil isai nigazhcchi mudindhirundhalum vizhavin sila pirivugal iravu isaippadhai thodarum",
+    "native": {
+     "wer": 0.024,
+     "cer": 0.022
+    },
+    "roman_vs_ref": {
+     "wer": 0.091,
+     "cer": 0.018
+    },
+    "roman_loose": {
+     "wer": 0.091,
+     "cer": 0.011
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 11,
+    "first_word": {
+     "end": 2.4,
+     "prob": 0.9991148114204407,
+     "start": 1.76,
+     "text": "முக்கியமான"
+    },
+    "last_word": {
+     "end": 11.6,
+     "prob": 0.983974039554596,
+     "start": 10.96,
+     "text": "தொடரும்"
+    }
+   },
+   {
+    "file": "10170056955437280049.wav",
+    "lang": "ta",
+    "failed": false,
+    "audio_s": 10.24,
+    "asr_s": 1.31,
+    "hyp": "அந்த பாலம் செப்டம்பர் இரண்டாயிரத்தி பதினேழில் பிரேசீலிய சுங்கத்துறை சோதனைச் சாவடிகள் தயாரானதும் முழுவதுமாக செயல்பட திட்டமிடப்பட்டுள்ளது",
+    "roman": "andha paalam septambar irandayiratthi padhinezhil piresiliya sungatthurai sodhanais saavadigal thayaranadhum muzhuvadhumaga seyalpada thittamidappattulladhu",
+    "native": {
+     "wer": 0.255,
+     "cer": 0.191
+    },
+    "roman_vs_ref": {
+     "wer": 0.5,
+     "cer": 0.199
+    },
+    "roman_loose": {
+     "wer": 0.5,
+     "cer": 0.21
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 13,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.9988458156585693,
+     "start": 0.08,
+     "text": "அந்த"
+    },
+    "last_word": {
+     "end": 9.36,
+     "prob": 0.9886720776557922,
+     "start": 7.92,
+     "text": "திட்டமிடப்பட்டுள்ளது"
+    }
+   },
+   {
+    "file": "10029086309791186826.wav",
+    "lang": "mr",
+    "failed": false,
+    "audio_s": 8.16,
+    "asr_s": 1.24,
+    "hyp": "पोलीस अधीक्षक चंद्रशेखर सोळंकी यांनी सांगितले की आरोपी चेहरा जाकून घेऊन कोर्टात हजर झाला",
+    "roman": "polis adhikshak chandrashekhar solanki yanni sangitle ki aropi chehra jakun gheun kortat hajar jhala",
+    "native": {
+     "wer": 0.111,
+     "cer": 0.037
+    },
+    "roman_vs_ref": {
+     "wer": 0.2,
+     "cer": 0.02
+    },
+    "roman_loose": {
+     "wer": 0.133,
+     "cer": 0.011
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.36,
+     "prob": 0.8291719555854797,
+     "start": 0.8,
+     "text": "पोलीस"
+    },
+    "last_word": {
+     "end": 8.16,
+     "prob": 0.9916893243789673,
+     "start": 7.92,
+     "text": "झाला"
+    }
+   },
+   {
+    "file": "10102690465248397569.wav",
+    "lang": "mr",
+    "failed": false,
+    "audio_s": 7.2,
+    "asr_s": 0.85,
+    "hyp": "जीवांचा विचार केल्यास मादागास्कर आतापर्यंत सर्वात मोठे आहे आणि एक स्वतःच खंड आहे",
+    "roman": "jivancha vichar kelyas madagaskar ataparyant sarwat mothe aahe ani ek swatahch khand aahe",
+    "native": {
+     "wer": 0.059,
+     "cer": 0.051
+    },
+    "roman_vs_ref": {
+     "wer": 0.077,
+     "cer": 0.053
+    },
+    "roman_loose": {
+     "wer": 0.077,
+     "cer": 0.058
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 13,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9032052159309387,
+     "start": 0.72,
+     "text": "जीवांचा"
+    },
+    "last_word": {
+     "end": 7.04,
+     "prob": 0.9917505979537964,
+     "start": 6.96,
+     "text": "आहे"
+    }
+   },
+   {
+    "file": "10127057899818603603.wav",
+    "lang": "mr",
+    "failed": false,
+    "audio_s": 12.66,
+    "asr_s": 1.66,
+    "hyp": "जे कोणी उच्च भागात किंवा पर्वतांवरील रस्त्यावरून गाडी चालवणार आहेत त्यांनी हिम बर्फ किंवा गोठणबिंदूखालील तापमानाची शक्यता विचारात घ्यावी",
+    "roman": "je koni ucch bhagat kinva parwatanvaril rastyavrun gadi chalavnar aahet tyanni him barph kinva gothanbindukhalil tapmanachi shakyata vicharat ghyavi",
+    "native": {
+     "wer": 0.019,
+     "cer": 0.008
+    },
+    "roman_vs_ref": {
+     "wer": 0.053,
+     "cer": 0.007
+    },
+    "roman_loose": {
+     "wer": 0.053,
+     "cer": 0.008
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 19,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9997553825378418,
+     "start": 0.4,
+     "text": "जे"
+    },
+    "last_word": {
+     "end": 11.92,
+     "prob": 0.9995932579040527,
+     "start": 11.52,
+     "text": "घ्यावी"
+    }
+   },
+   {
+    "file": "10145858997746778240.wav",
+    "lang": "mr",
+    "failed": false,
+    "audio_s": 10.62,
+    "asr_s": 1.23,
+    "hyp": "एकोणीसशे शहात्तरपर्यंत माचू पिचूची तीस टक्के पुनर्स्थापना करण्यात आली होती आणि आजही जीर्णोद्धार सुरू आहे",
+    "roman": "ekonisshe shahattarparyant machu pichuchi tis takke punarsthapna karanyat ali hoti ani ajhi jirnoddhar suru aahe",
+    "native": {
+     "wer": 0.171,
+     "cer": 0.169
+    },
+    "roman_vs_ref": {
+     "wer": 0.133,
+     "cer": 0.184
+    },
+    "roman_loose": {
+     "wer": 0.133,
+     "cer": 0.159
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9592078328132629,
+     "start": 0.24,
+     "text": "एकोणीसशे"
+    },
+    "last_word": {
+     "end": 9.76,
+     "prob": 0.9971154928207397,
+     "start": 9.68,
+     "text": "आहे"
+    }
+   },
+   {
+    "file": "10162428938523103233.wav",
+    "lang": "mr",
+    "failed": false,
+    "audio_s": 11.28,
+    "asr_s": 1.34,
+    "hyp": "तुम्ही सामान्यत नेहमीच पर्यटक आणि विक्रेत्यांचे आवाज ऐकता आवाज आणि प्रकाशाची गोष्ट ही अगदी एखाद्या गोष्टींच्या पुस्तकासारखी आहे",
+    "roman": "tumhi samanyat nehmich paryatak ani vikretyanche avaj aikta avaj ani prakashachi gosht hi agdi ekhadya goshtinchya pustakasarkhi aahe",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.056,
+     "cer": 0.008
+    },
+    "roman_loose": {
+     "wer": 0.056,
+     "cer": 0.008
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9793740510940552,
+     "start": 0.4,
+     "text": "तुम्ही"
+    },
+    "last_word": {
+     "end": 10.88,
+     "prob": 0.987994372844696,
+     "start": 10.8,
+     "text": "आहे"
+    }
+   },
+   {
+    "file": "10054709042905280078.wav",
+    "lang": "te",
+    "failed": false,
+    "audio_s": 8.28,
+    "asr_s": 1.25,
+    "hyp": "చిన్న ద్వీపాలలో చాలా వరకు స్వతంత్ర దేశాలు లేదా ఫ్రాన్స్తో సంబంధం కలిగి ఉన్నాయి ఇంకా వీటిని లగ్జరీ బీచ్ రెసార్ట్స్ అని పిలుస్తారు",
+    "roman": "chinna dvipalalo chala varaku svathanthra deshalu leda phranstho sambandham kaligi unnayi inka vitini lagjari bich resarts ani pilustharu",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.2,
+     "cer": 0.022
+    },
+    "roman_loose": {
+     "wer": 0.2,
+     "cer": 0.025
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.9962693452835083,
+     "start": 0.0,
+     "text": "చిన్న"
+    },
+    "last_word": {
+     "end": 8.0,
+     "prob": 0.998500645160675,
+     "start": 7.36,
+     "text": "పిలుస్తారు"
+    }
+   },
+   {
+    "file": "10085601229183142282.wav",
+    "lang": "te",
+    "failed": false,
+    "audio_s": 6.72,
+    "asr_s": 0.82,
+    "hyp": "కొన్ని క్రియలు అబ్జెక్టులు మధ్య తేడాను గుర్తించడానికి ఇది ఒక ముఖ్యమైన మార్గం",
+    "roman": "konni kriyalu abjektulu madhya thedanu gurthinchadaniki idi oka mukhyamaina margam",
+    "native": {
+     "wer": 0.032,
+     "cer": 0.015
+    },
+    "roman_vs_ref": {
+     "wer": 0.1,
+     "cer": 0.012
+    },
+    "roman_loose": {
+     "wer": 0.1,
+     "cer": 0.014
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 10,
+    "first_word": {
+     "end": 0.4,
+     "prob": 0.9983705282211304,
+     "start": 0.16,
+     "text": "కొన్ని"
+    },
+    "last_word": {
+     "end": 6.24,
+     "prob": 0.9969087243080139,
+     "start": 5.68,
+     "text": "మార్గం"
+    }
+   },
+   {
+    "file": "10097262201978333927.wav",
+    "lang": "te",
+    "failed": false,
+    "audio_s": 10.08,
+    "asr_s": 1.2,
+    "hyp": "మీరు మీ సొంతం ఆలోచనలతో కాకుండా ప్రభుత్వాల సలహా కూడా తీసుకోవాలని అనుకోవచ్చు అయితే వారి సలహా వారి పౌరుల కోసం రూపొందించబడింది",
+    "roman": "miru mi sontham alochanalatho kakunda prabhuthvala salaha kuda thisukovalani anukovacchu ayithe vari salaha vari paurula kosam rupondinchabadindi",
+    "native": {
+     "wer": 0.022,
+     "cer": 0.019
+    },
+    "roman_vs_ref": {
+     "wer": 0.059,
+     "cer": 0.014
+    },
+    "roman_loose": {
+     "wer": 0.059,
+     "cer": 0.016
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.48,
+     "prob": 0.9985188245773315,
+     "start": 0.24,
+     "text": "మీరు"
+    },
+    "last_word": {
+     "end": 10.08,
+     "prob": 0.9955826997756958,
+     "start": 8.96,
+     "text": "రూపొందించబడింది"
+    }
+   },
+   {
+    "file": "10145424547032356574.wav",
+    "lang": "te",
+    "failed": false,
+    "audio_s": 5.94,
+    "asr_s": 0.8,
+    "hyp": "ఈ దృశ్యాలు పిరమిడ్లపై ప్రదర్శించబడతాయి మరియు వేరే పిరమిడ్లను వెలిగించబడ్డాయి",
+    "roman": "i drishyalu piramidlapai pradarshinchabadathayi mariyu vere piramidlanu veliginchabaddayi",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 8,
+    "first_word": {
+     "end": 0.08,
+     "prob": 0.996612548828125,
+     "start": 0.0,
+     "text": "ఈ"
+    },
+    "last_word": {
+     "end": 5.6000000000000005,
+     "prob": 0.9864212870597839,
+     "start": 4.4,
+     "text": "వెలిగించబడ్డాయి"
+    }
+   },
+   {
+    "file": "10022069032386256914.wav",
+    "lang": "gu",
+    "failed": false,
+    "audio_s": 11.16,
+    "asr_s": 1.56,
+    "hyp": "ચોળ ઓક્સિજન બનાવે છે જેનાથી મનુષ્યોનું શ્વસન લે છે અને તેઓ કાર્બન ડાયોક્સાઇડ લે છે જેને મનુષ્ય શ્વાસથી બહાર કાઢે છે એટલે કે શ્વાસ બહાર કાઢે",
+    "roman": "chol oksijan banave che jenathi manushyonu shwasan le che ane teo karban dayoksaid le che jene manushya shwasthi bahar kadhe che etle ke shwas bahar kadhe",
+    "native": {
+     "wer": 0.093,
+     "cer": 0.05
+    },
+    "roman_vs_ref": {
+     "wer": 0.154,
+     "cer": 0.047
+    },
+    "roman_loose": {
+     "wer": 0.154,
+     "cer": 0.053
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 26,
+    "first_word": {
+     "end": 0.48,
+     "prob": 0.7622279524803162,
+     "start": 0.16,
+     "text": "ચોળ"
+    },
+    "last_word": {
+     "end": 10.72,
+     "prob": 0.9956943392753601,
+     "start": 10.24,
+     "text": "કાઢે"
+    }
+   },
+   {
+    "file": "10033981969112827295.wav",
+    "lang": "gu",
+    "failed": false,
+    "audio_s": 8.4,
+    "asr_s": 1.04,
+    "hyp": "દરેક વ્યક્તિ સમાજનો હિસ્સો બને છે અને પરિવહન પ્રણાલીઓનો ઉપયોગ કરે છે પરિવહન પ્રણાલી વિશે લગભગ દરેકની ફરિયાદ હોય છે",
+    "roman": "darek vyakti samajno hisso bane che ane parivhan pranaliono upyog kare che parivhan pranali vishe lagbhag darekni phariyad hoy che",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.48,
+     "prob": 0.9996504187583923,
+     "start": 0.16,
+     "text": "દરેક"
+    },
+    "last_word": {
+     "end": 8.0,
+     "prob": 0.9975682497024536,
+     "start": 7.92,
+     "text": "છે"
+    }
+   },
+   {
+    "file": "10047845673272040697.wav",
+    "lang": "gu",
+    "failed": false,
+    "audio_s": 19.08,
+    "asr_s": 2.15,
+    "hyp": "ઓગણત્રીસ વર્ષીય ડો મલાર બાલાસુબ્રમણ્યમ ઓહિયાના બ્લૂ એશમાં મળી આવ્યા હતા સિન્સિનાટેથી લગભગ પંદર માઇલ ઉત્તરમાં એક ઉપનગરો રસ્તાની બાજુમાં ટીશર્ટ અને અંડરવેરમાં જમીન પર પડેલા અને તે દેખી રીતે ભારે દવાની સ્થિતિમાં હતા",
+    "roman": "ognatris varshiy do malar balasubramanyam ohiyana blu eshma mali avya hata sinsinatethi lagbhag pandar mail uttarma ek upnagro rastani bajuma tishart ane andarverma jamin par padela ane te dekhi rite bhare davani sthitima hata",
+    "native": {
+     "wer": 0.155,
+     "cer": 0.095
+    },
+    "roman_vs_ref": {
+     "wer": 0.278,
+     "cer": 0.095
+    },
+    "roman_loose": {
+     "wer": 0.278,
+     "cer": 0.109
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 34,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.9689574241638184,
+     "start": 0.16,
+     "text": "ઓગણત્રીસ"
+    },
+    "last_word": {
+     "end": 18.400000000000002,
+     "prob": 0.98502516746521,
+     "start": 18.32,
+     "text": "હતા"
+    }
+   },
+   {
+    "file": "10051332836083130420.wav",
+    "lang": "gu",
+    "failed": false,
+    "audio_s": 7.8,
+    "asr_s": 0.96,
+    "hyp": "આ પોપડો નજીકની બાજુએ લગભગ સિત્તેર કિલોમીટર જાડો અને દૂરની બાજુએ સો કિલોમીટર જાડો છે",
+    "roman": "a popdo najikni bajue lagbhag sitter kilomitar jado ane durni bajue so kilomitar jado che",
+    "native": {
+     "wer": 0.167,
+     "cer": 0.139
+    },
+    "roman_vs_ref": {
+     "wer": 0.133,
+     "cer": 0.105
+    },
+    "roman_loose": {
+     "wer": 0.133,
+     "cer": 0.084
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.16,
+     "prob": 0.999496579170227,
+     "start": 0.08,
+     "text": "આ"
+    },
+    "last_word": {
+     "end": 7.5200000000000005,
+     "prob": 0.9989296197891235,
+     "start": 7.44,
+     "text": "છે"
+    }
+   },
+   {
+    "file": "10054314118491272104.wav",
+    "lang": "gu",
+    "failed": false,
+    "audio_s": 7.8,
+    "asr_s": 0.93,
+    "hyp": "ઉત્તરમાં આ વિસ્તાર સાહેલ અને એટલાન્ટિક મહાસાગરની દક્ષિણ અને પશ્ચિમમાં બંધાયેલો",
+    "roman": "uttarma a vistar sahel ane etlantik mahasagarni dakshin ane pashchimma bandhayelo",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.091,
+     "cer": 0.012
+    },
+    "roman_loose": {
+     "wer": 0.091,
+     "cer": 0.014
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 11,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9879688024520874,
+     "start": 0.24,
+     "text": "ઉત્તરમાં"
+    },
+    "last_word": {
+     "end": 7.36,
+     "prob": 0.9132749438285828,
+     "start": 6.5600000000000005,
+     "text": "બંધાયેલો"
+    }
+   },
+   {
+    "file": "10010482195448774909.wav",
+    "lang": "kn",
+    "failed": false,
+    "audio_s": 11.34,
+    "asr_s": 1.54,
+    "hyp": "ಆದರೆ ನಾಯಕನ ವಿಕೆಟ್ ಕಳೆದುಕೊಂಡ ನಂತರ ಭಾರತ ಏಳು ವಿಕೆಟ್ ಕಳೆದುಕೊಂಡು ಕೇವಲ ಮೂವತ್ತಾರು ರನ್ಗಳಿಗೆ ತನ್ನ ಇನ್ನಿಂಗ್ಸ್ ಮುಗಿಸಿತು",
+    "roman": "aadare naayakana viket kaledukonda nanthara bhaaratha elu viket kaledukondu kevala moovattaru rangalige thanna innings mugisithu",
+    "native": {
+     "wer": 0.132,
+     "cer": 0.112
+    },
+    "roman_vs_ref": {
+     "wer": 0.133,
+     "cer": 0.11
+    },
+    "roman_loose": {
+     "wer": 0.133,
+     "cer": 0.11
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 15,
+    "first_word": {
+     "end": 1.52,
+     "prob": 0.994492769241333,
+     "start": 1.04,
+     "text": "ಆದರೆ"
+    },
+    "last_word": {
+     "end": 10.8,
+     "prob": 0.9900862574577332,
+     "start": 10.08,
+     "text": "ಮುಗಿಸಿತು"
+    }
+   },
+   {
+    "file": "10019512818416747761.wav",
+    "lang": "kn",
+    "failed": false,
+    "audio_s": 9.3,
+    "asr_s": 1.11,
+    "hyp": "ಪಿರಮಿಡ್ ಧ್ವನಿ ಮತ್ತು ಬೆಳಕಿನ ಪ್ರದರ್ಶನವು ಈ ಭಾಗದ ಮಕ್ಕಳಿಗೆ ಅತ್ಯಂತ ಆಸಕ್ತಿದಾಯಕ ವಿಷಯವಾಗಿದೆ",
+    "roman": "piramid dhvani mattu belakina pradarshanavu ee bhaagada makkalige athyantha aasakthidayaka vishayavagide",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 11,
+    "first_word": {
+     "end": 2.24,
+     "prob": 0.9772747159004211,
+     "start": 1.28,
+     "text": "ಪಿರಮಿಡ್"
+    },
+    "last_word": {
+     "end": 9.28,
+     "prob": 0.9973764419555664,
+     "start": 8.56,
+     "text": "ವಿಷಯವಾಗಿದೆ"
+    }
+   },
+   {
+    "file": "10030110443681949241.wav",
+    "lang": "kn",
+    "failed": false,
+    "audio_s": 6.42,
+    "asr_s": 0.84,
+    "hyp": "ಸಹ ಕುಸ್ತಿಪಟುಗಳು ಸಹ ಲೂನಾ ಅವರಿಗೆ ಗೌರವ ಸಲ್ಲಿಸಿದರು",
+    "roman": "saha kusthipatugalu saha loona avarige gaurava sallisidaru",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 7,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.997613787651062,
+     "start": 0.32,
+     "text": "ಸಹ"
+    },
+    "last_word": {
+     "end": 5.12,
+     "prob": 0.9969149231910706,
+     "start": 4.32,
+     "text": "ಸಲ್ಲಿಸಿದರು"
+    }
+   },
+   {
+    "file": "10037507429482066681.wav",
+    "lang": "kn",
+    "failed": false,
+    "audio_s": 11.04,
+    "asr_s": 1.5,
+    "hyp": "ಮಹಿಳೆ ಮಹಿಳಾ ಪ್ರವಾಸಿಗರು ತಮ್ಮ ನಿಜವಾದ ವೈವಾಹಿಕ ಸ್ಥಾನಮಾನ ಏನೇ ಇದ್ದರೂ ತಾ ವಿವಾಹಿತರು ಎಂದು ಹೇಳಿಕೊಳ್ಳುವುದು ಸೂಕ್ತವಾಗಿದೆ",
+    "roman": "mahile mahila pravasigaru thamma nijavada vaivahika sthaanamana ene iddaru thaa vivahitharu endu helikolluvudu sookthavagide",
+    "native": {
+     "wer": 0.045,
+     "cer": 0.03
+    },
+    "roman_vs_ref": {
+     "wer": 0.071,
+     "cer": 0.016
+    },
+    "roman_loose": {
+     "wer": 0.071,
+     "cer": 0.018
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.52,
+     "prob": 0.9979621767997742,
+     "start": 0.8,
+     "text": "ಮಹಿಳೆ"
+    },
+    "last_word": {
+     "end": 10.08,
+     "prob": 0.9981544017791748,
+     "start": 9.040000000000001,
+     "text": "ಸೂಕ್ತವಾಗಿದೆ"
+    }
+   },
+   {
+    "file": "10083774488634257161.wav",
+    "lang": "kn",
+    "failed": false,
+    "audio_s": 11.76,
+    "asr_s": 1.63,
+    "hyp": "ಿಂಗ್ ಸಹಯೋಗವನ್ನು ಪ್ರೇರೇಪಿಸುವ ಒಂದು ಸಾಧನವಾಗಿದೆ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಶಾಲಾ ಕಲಿಕೆಯನ್ನು ಮೀರಿ ಕಲಿಕೆಯನ್ನು ವಿಸ್ತರಿಸಲು ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಪ್ರೋತ್ಸಾಹಿಸುತ್ತದೆ",
+    "roman": "ing sahayogavannu prerepisuva ondu saadhanavagide mattu saampradayika shaala kalikeyannu meeri kalikeyannu vistharisalu vidyarthigalannu prothsahisuttade",
+    "native": {
+     "wer": 0.053,
+     "cer": 0.046
+    },
+    "roman_vs_ref": {
+     "wer": 0.071,
+     "cer": 0.032
+    },
+    "roman_loose": {
+     "wer": 0.071,
+     "cer": 0.03
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.44,
+     "prob": 0.804689884185791,
+     "start": 1.12,
+     "text": "ಿಂಗ್"
+    },
+    "last_word": {
+     "end": 11.44,
+     "prob": 0.9541246294975281,
+     "start": 10.16,
+     "text": "ಪ್ರೋತ್ಸಾಹಿಸುತ್ತದೆ"
+    }
+   },
+   {
+    "file": "10013487754489332324.wav",
+    "lang": "ml",
+    "failed": false,
+    "audio_s": 11.4,
+    "asr_s": 1.72,
+    "hyp": "ഈ നഗരം രാജ്യത്തെ മറ്റു നഗരങ്ങളിൽ നിന്ന് പൂർണ്ണമായും വ്യത്യസ്തമാണ് കാരണം ഇതിന് ആഫ്രിക്കൻ വാസനയെക്കാൾ അറബി വാസനയാണ് കൂടുതൽ",
+    "roman": "i nagaram rajyatthe mattu nagarannalil ninnu purnnamayum vyathyasthamanu karanam ithinu aphrikkan vasanayekkal arabi vasanayanu kututhal",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.143,
+     "cer": 0.007
+    },
+    "roman_loose": {
+     "wer": 0.143,
+     "cer": 0.008
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 15,
+    "first_word": {
+     "end": 0.8,
+     "prob": 0.9961076378822327,
+     "start": 0.56,
+     "text": "ഈ"
+    },
+    "last_word": {
+     "end": 10.64,
+     "prob": 0.9893760681152344,
+     "start": 10.08,
+     "text": "കൂടുതൽ"
+    }
+   },
+   {
+    "file": "10069218717188856999.wav",
+    "lang": "ml",
+    "failed": false,
+    "audio_s": 23.58,
+    "asr_s": 2.58,
+    "hyp": "പാലത്തിൻ്റെ താഴെയുള്ള കുത്തനെയുള്ള ഉയരം പതിനഞ്ച് മീറ്ററാണ് ഇതിൻ്റെ നിർമ്മാണം രണ്ടായിരത്തി പതിനൊന്ന് ഓഗസ്റ്റിൽ പൂർത്തിയാക്കിയതാണ് എന്നാൽ ഇത് രണ്ടായിരത്തി പതിനേഴ് മാർച്ച് വരെ ഗതാഗതത്തിനായി തുറന്ന് കൊടുത്തിട്ടില്ല",
+    "roman": "palatthinte thazheyulla kutthaneyulla uyaram pathinanjchu mittaranu ithinte nirmmanam rantayiratthi pathinonnu ogasttil purtthiyakkiyathanu ennal ithu rantayiratthi pathinezhu marcchu vare gathagathatthinayi thurannu kotutthittilla",
+    "native": {
+     "wer": 0.348,
+     "cer": 0.312
+    },
+    "roman_vs_ref": {
+     "wer": 0.316,
+     "cer": 0.344
+    },
+    "roman_loose": {
+     "wer": 0.316,
+     "cer": 0.357
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 21,
+    "first_word": {
+     "end": 1.84,
+     "prob": 0.8469448685646057,
+     "start": 0.8,
+     "text": "പാലത്തിൻ്റെ"
+    },
+    "last_word": {
+     "end": 22.240000000000002,
+     "prob": 0.9258657693862915,
+     "start": 21.04,
+     "text": "കൊടുത്തിട്ടില്ല"
+    }
+   },
+   {
+    "file": "10078044035084322628.wav",
+    "lang": "ml",
+    "failed": false,
+    "audio_s": 25.44,
+    "asr_s": 3.1,
+    "hyp": "എന്നാൽ സാധാരണയായി ആൽപ്പൈൻ ശൈലിയിലുള്ള സ്കീ ടൂറിംഗോ പർവതാരോഹണമോ ഉൾപ്പെടുന്നില്ല ഇതിൽ രണ്ടാമത്തേത് കുത്തനെയുള്ള ഭൂപ്രദേശങ്ങളിൽ ചെയ്യുന്നതും കൂടുതൽ കട്ടിയുള്ള സ്കീകളും ബൂട്ടുകളും ആവശ്യമായതുമാണ്",
+    "roman": "ennal sadharanayayi alppain shailiyilulla ski turingo parvatharohanamo ulppetunnilla ithil rantamatthethu kutthaneyulla bhupradeshannalil cheyyunnathum kututhal kattiyulla skikalum buttukalum avashyamayathumanu",
+    "native": {
+     "wer": 0.163,
+     "cer": 0.144
+    },
+    "roman_vs_ref": {
+     "wer": 0.2,
+     "cer": 0.119
+    },
+    "roman_loose": {
+     "wer": 0.1,
+     "cer": 0.106
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 3.84,
+     "prob": 0.9959766268730164,
+     "start": 3.2800000000000002,
+     "text": "എന്നാൽ"
+    },
+    "last_word": {
+     "end": 24.400000000000002,
+     "prob": 0.9929355978965759,
+     "start": 22.96,
+     "text": "ആവശ്യമായതുമാണ്"
+    }
+   },
+   {
+    "file": "10101537866226983572.wav",
+    "lang": "ml",
+    "failed": false,
+    "audio_s": 6.84,
+    "asr_s": 0.79,
+    "hyp": "സഹഗുസ്തിക്കാരും ലൂണയ്ക്ക് ആദരാഞ്ജലികള് അര്പ്പിച്ചു",
+    "roman": "sahagusthikkarum lunaykku adaranjjalikalu arppicchu",
+    "native": {
+     "wer": 0.263,
+     "cer": 0.089
+    },
+    "roman_vs_ref": {
+     "wer": 0.6,
+     "cer": 0.039
+    },
+    "roman_loose": {
+     "wer": 0.6,
+     "cer": 0.047
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 4,
+    "first_word": {
+     "end": 2.24,
+     "prob": 0.939915657043457,
+     "start": 0.56,
+     "text": "സഹഗുസ്തിക്കാരും"
+    },
+    "last_word": {
+     "end": 5.44,
+     "prob": 0.909278392791748,
+     "start": 4.72,
+     "text": "അര്പ്പിച്ചു"
+    }
+   },
+   {
+    "file": "10134676116368565149.wav",
+    "lang": "ml",
+    "failed": false,
+    "audio_s": 11.94,
+    "asr_s": 1.3,
+    "hyp": "മുറിവുകൾക്കായി അദ്ദേഹം ഒരു ചിത്രം സജ്ജമാക്കിയിട്ടില്ല ചൈനയുടെ സാമ്പത്തിക ഉല്പാദനത്തെ അടിസ്ഥാനമാക്കിയാണ് അവ നിര്മ്മിക്കുകയെന്ന് പറഞ്ഞു",
+    "roman": "murivukalkkayi addeham oru chithram sajjamakkiyittilla chainayute sampatthika ulpadanatthe atisthanamakkiyanu ava nirmmikkukayennu parannju",
+    "native": {
+     "wer": 0.094,
+     "cer": 0.041
+    },
+    "roman_vs_ref": {
+     "wer": 0.154,
+     "cer": 0.007
+    },
+    "roman_loose": {
+     "wer": 0.154,
+     "cer": 0.009
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 2.0,
+     "prob": 0.928860604763031,
+     "start": 0.88,
+     "text": "മുറിവുകൾക്കായി"
+    },
+    "last_word": {
+     "end": 10.48,
+     "prob": 0.9947808384895325,
+     "start": 10.08,
+     "text": "പറഞ്ഞു"
+    }
+   },
+   {
+    "file": "10005878200211190857.wav",
+    "lang": "pa",
+    "failed": false,
+    "audio_s": 7.14,
+    "asr_s": 1.09,
+    "hyp": "ਪਿਰਾਮਿਡ ਦਾ ਸਾਊਂਡ ਅਤੇ ਲਾਈਟ ਸ਼ੋਅ ਇਸ ਖੇਤਰ ਅੰਦਰ ਬੱਚਿਆਂ ਲਈ ਕਰਨ ਵਾਲੀਆਂ ਸਭ ਤੋਂ ਮਜ਼ੇਦਾਰ ਚੀਜ਼ਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ",
+    "roman": "piramid da saund ate lait soa is khetar andar bachian lai karan valian sabh ton mazedar chizan vichon ik hai",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.05,
+     "cer": 0.009
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 1.04,
+     "prob": 0.9973618388175964,
+     "start": 0.24,
+     "text": "ਪਿਰਾਮਿਡ"
+    },
+    "last_word": {
+     "end": 6.8,
+     "prob": 0.9884948134422302,
+     "start": 6.72,
+     "text": "ਹੈ"
+    }
+   },
+   {
+    "file": "10019901230699518471.wav",
+    "lang": "pa",
+    "failed": false,
+    "audio_s": 10.32,
+    "asr_s": 1.2,
+    "hyp": "ਅਲਹੀਦਾ ਕਰਨਾ ਅਤੇ ਮੁੜ ਸਮੇਲ ਕਰਨਾ ਹਰ ਇੱਕ ਪੀੜ੍ਹੀ ਦੇ ਦੋ ਪੁੱਲਾਂ ਵਿਚਕਾਰ ਪਰਿਵਰਤ ਰੂਪ ਨੂੰ ਅੱਗੇ ਪਿੱਛੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬੇਤਰਬ ਕਰ ਦਿੰਦਾ ਹੈ",
+    "roman": "alhida karna ate mur samel karna har ik peerhi de do pulan vichkar parivrat roop noon age piche puri tarhan betrab kar dinda hai",
+    "native": {
+     "wer": 0.14,
+     "cer": 0.069
+    },
+    "roman_vs_ref": {
+     "wer": 0.217,
+     "cer": 0.069
+    },
+    "roman_loose": {
+     "wer": 0.217,
+     "cer": 0.076
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 24,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.7642024755477905,
+     "start": 0.24,
+     "text": "ਅਲਹੀਦਾ"
+    },
+    "last_word": {
+     "end": 10.0,
+     "prob": 0.9956436157226562,
+     "start": 9.92,
+     "text": "ਹੈ"
+    }
+   },
+   {
+    "file": "10033020277327712096.wav",
+    "lang": "pa",
+    "failed": false,
+    "audio_s": 6.48,
+    "asr_s": 0.81,
+    "hyp": "ਇੰਟਰਨੈੱਟ ਬਹੁਗਿਣਤੀ ਅਤੇ ਅੰਤਰ ਵਿਅਕਤੀ ਸੰਚਾਰ ਦੋਵਾਂ ਤੱਤਾਂ ਦਾ ਸੁਮੇਲ ਕਰਦਾ ਹੈ",
+    "roman": "intarnait bahuginti ate antar viakti sanchar dovan tatan da sumel karda hai",
+    "native": {
+     "wer": 0.087,
+     "cer": 0.018
+    },
+    "roman_vs_ref": {
+     "wer": 0.333,
+     "cer": 0.027
+    },
+    "roman_loose": {
+     "wer": 0.333,
+     "cer": 0.027
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 0.88,
+     "prob": 0.9768378138542175,
+     "start": 0.16,
+     "text": "ਇੰਟਰਨੈੱਟ"
+    },
+    "last_word": {
+     "end": 6.16,
+     "prob": 0.9993736147880554,
+     "start": 6.08,
+     "text": "ਹੈ"
+    }
+   },
+   {
+    "file": "10036619286088483.wav",
+    "lang": "pa",
+    "failed": false,
+    "audio_s": 12.96,
+    "asr_s": 1.71,
+    "hyp": "ਰੱਦ ਕਰਨ ਸੰਬੰਧੀ ਨੀਤੀਆਂ ਵੱਖ ਵੱਖ ਹੁੰਦੀਆਂ ਹਨ ਪਰ ਮਾਰਚ ਦੀ ਅੰਤ ਤੱਕ ਜ਼ਿਆਦਾਤਰ ਕੋਰੋਨਾ ਵਾਇਰਸ ਸੰਬੰਧੀ ਰੱਦ ਕਰਨ ਨੀਤੀਆਂ ਦਾ ਵਿਸਥਾਰ ਦੋ ਹਜ਼ਾਰ ਵੀਹ ਤੱਕ ਨਹੀਂ ਹੋਇਆ ਜਦੋਂ ਓਲੰਪਿਕ ਦੀ ਸਮਾਂ ਸੂਚੀ ਤਿਆਰ ਕੀਤੀ ਗਈ ਸੀ",
+    "roman": "rad karan sambandhi nitian vakh vakh hundian han par marach di ant tak ziadatar korona vairas sambandhi rad karan nitian da visthar do hazar veeh tak nahi hoia jadon olampik di saman suchi tiar kiti gai si",
+    "native": {
+     "wer": 0.156,
+     "cer": 0.086
+    },
+    "roman_vs_ref": {
+     "wer": 0.303,
+     "cer": 0.103
+    },
+    "roman_loose": {
+     "wer": 0.273,
+     "cer": 0.092
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 37,
+    "first_word": {
+     "end": 0.4,
+     "prob": 0.9848727583885193,
+     "start": 0.0,
+     "text": "ਰੱਦ"
+    },
+    "last_word": {
+     "end": 11.92,
+     "prob": 0.9993688464164734,
+     "start": 11.84,
+     "text": "ਸੀ"
+    }
+   },
+   {
+    "file": "10045745942478893252.wav",
+    "lang": "pa",
+    "failed": false,
+    "audio_s": 6.96,
+    "asr_s": 0.92,
+    "hyp": "ਬਿੱਲੀਆਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਸਮਾਜਿਕ ਸ਼ੇਅਰ ਹਨ ਜਿਹੜੇ ਵੱਡੇ ਸਮੂਹਾਂ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਪ੍ਰਾਈਡ ਕਿਹਾ ਜਾਂਦਾ ਹੈ",
+    "roman": "bilian vich sabh ton vadh samajik sear han jihre vade samuhan vich rahinde han jinhan noon praid kiha janda hai",
+    "native": {
+     "wer": 0.026,
+     "cer": 0.012
+    },
+    "roman_vs_ref": {
+     "wer": 0.05,
+     "cer": 0.018
+    },
+    "roman_loose": {
+     "wer": 0.05,
+     "cer": 0.01
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.64,
+     "prob": 0.5828651189804077,
+     "start": 0.16,
+     "text": "ਬਿੱਲੀਆਂ"
+    },
+    "last_word": {
+     "end": 6.72,
+     "prob": 0.9808182120323181,
+     "start": 6.640000000000001,
+     "text": "ਹੈ"
+    }
+   },
+   {
+    "file": "10032896167284103272.wav",
+    "lang": "or",
+    "failed": false,
+    "audio_s": 10.86,
+    "asr_s": 1.55,
+    "hyp": "ଯେଉଁ ଯୁଗରେ ଘଟଣାଗୁଡ଼ିକ ଘଟିଥିଲା ତାହାକୁ ସାଧାରଣତଃ ଏକାଦଶ ଦ୍ଵାଦଶ ଏବଂ ତ୍ରୟୋଦଶ ଶତାବ୍ଦୀରେ ଖ୍ରୀଷ୍ଟପୂର୍ବ ହଜାରରୁ ତେରଶହରେ ୟୁରୋପୀୟ ଇତିହାସର ଉଚ୍ଚ ମଧ୍ୟଯୁଗ ବୋଲି କୁହାଯାଏ",
+    "roman": "yeun yugare ghatanagudika ghatithila tahaku sadharanatah ekadasha dvadasha eban trayodasha shatabdire khrishtapurba hajararu terashahare yuropiya itihasara uccha madhyayuga boli kuhayae",
+    "native": {
+     "wer": 0.362,
+     "cer": 0.303
+    },
+    "roman_vs_ref": {
+     "wer": 0.333,
+     "cer": 0.297
+    },
+    "roman_loose": {
+     "wer": 0.333,
+     "cer": 0.328
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.48,
+     "prob": 0.9996580481529236,
+     "start": 0.16,
+     "text": "ଯେଉଁ"
+    },
+    "last_word": {
+     "end": 10.8,
+     "prob": 0.9994680285453796,
+     "start": 10.24,
+     "text": "କୁହାଯାଏ"
+    }
+   },
+   {
+    "file": "10042972962571758875.wav",
+    "lang": "or",
+    "failed": false,
+    "audio_s": 13.2,
+    "asr_s": 1.54,
+    "hyp": "ମାଓ ଗତିବିଧି ଦ୍ୱାରା ଆୟୋଜିତ ସ୍ୱତନ୍ତ୍ରତା ପାଇଁ ସଂଘର୍ଷ ବେଳେ ସହରରେ କରାଯାଉଥିବା ଏକ ଶାନ୍ତିମୟ ସମାଗମ ସର୍ବୋପରି ମୁଖିଆ ଟୋପ ତାମସେସ୍ ଲେପିଙ୍କ ହତ୍ୟା କରାଯାଇଥିଲା",
+    "roman": "mao gatibidhi dvara ayojita svatantrata pain sangharsha bele saharare karayauthiba eka shantimaya samagama sarbopari mukhia topa tamases lepinka hatya karayaithila",
+    "native": {
+     "wer": 0.158,
+     "cer": 0.08
+    },
+    "roman_vs_ref": {
+     "wer": 0.35,
+     "cer": 0.081
+    },
+    "roman_loose": {
+     "wer": 0.35,
+     "cer": 0.09
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 20,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9976397752761841,
+     "start": 0.24,
+     "text": "ମାଓ"
+    },
+    "last_word": {
+     "end": 12.16,
+     "prob": 0.9940729141235352,
+     "start": 11.52,
+     "text": "କରାଯାଇଥିଲା"
+    }
+   },
+   {
+    "file": "10106093150868045045.wav",
+    "lang": "or",
+    "failed": false,
+    "audio_s": 8.16,
+    "asr_s": 1.04,
+    "hyp": "କେତେକ କ୍ରିୟାପଦ ଓ କର୍ମପଦ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ଜାଣିବା ପାଇଁ ଏହା ଏକ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଉପାୟ",
+    "roman": "keteka kriyapada o karmapada madhyare parthakya janiba pain eha eka gurutvapurnna upaya",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.9964854121208191,
+     "start": 0.64,
+     "text": "କେତେକ"
+    },
+    "last_word": {
+     "end": 7.44,
+     "prob": 0.9983789920806885,
+     "start": 7.12,
+     "text": "ଉପାୟ"
+    }
+   },
+   {
+    "file": "10113119252315535970.wav",
+    "lang": "or",
+    "failed": false,
+    "audio_s": 9.18,
+    "asr_s": 1.14,
+    "hyp": "ଏହାକୁ ଏକ ରାସାୟନିକ ପଦାର୍ଥର ପିଏଚ୍ କୁହାଯାଏ ଆପଣ ଲାଲ ବନ୍ଧାକୋବି ରସ ବ୍ୟବହାର କରି ଏକ ସୂଚକ ତିଆରି କରିପାରିବେ",
+    "roman": "ehaku eka rasayanika padarthara piech kuhayae apana lala bandhakobi rasa byabahara kari eka suchaka tiari kariparibe",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.235,
+     "cer": 0.026
+    },
+    "roman_loose": {
+     "wer": 0.118,
+     "cer": 0.01
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 16,
+    "first_word": {
+     "end": 0.56,
+     "prob": 0.9988561868667603,
+     "start": 0.16,
+     "text": "ଏହାକୁ"
+    },
+    "last_word": {
+     "end": 8.64,
+     "prob": 0.9957185983657837,
+     "start": 7.92,
+     "text": "କରିପାରିବେ"
+    }
+   },
+   {
+    "file": "10121846850557682937.wav",
+    "lang": "or",
+    "failed": false,
+    "audio_s": 8.16,
+    "asr_s": 1.01,
+    "hyp": "ଏହି ନଗର ଦେଶର ଅନ୍ୟ ସହର ତୁଳନାରେ ପୂର୍ଣ୍ଣ ରୂପରେ ବିପରୀତ କାରଣ ଏଥିରେ ଆଫ୍ରିକୀୟ ଅପେକ୍ଷା ଆରବୀୟଙ୍କ ସ୍ୱଭାବ ଅଧିକ ରହିଛି",
+    "roman": "ehi nagara deshara anya sahara tulanare purnna rupare biparita karana ethire aphrikiya apeksha arabiyanka svabhaba adhika rahichi",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 17,
+    "first_word": {
+     "end": 0.16,
+     "prob": 0.9980002641677856,
+     "start": 0.08,
+     "text": "ଏହି"
+    },
+    "last_word": {
+     "end": 8.0,
+     "prob": 0.9981729388237,
+     "start": 7.68,
+     "text": "ରହିଛି"
+    }
+   },
+   {
+    "file": "10007973808011083086.wav",
+    "lang": "as",
+    "failed": false,
+    "audio_s": 9.48,
+    "asr_s": 1.43,
+    "hyp": "প্ৰতিবেদনটোত ইৰাকৰ কাৰ্যপালিকাৰ বৰ্তমানৰ প্ৰতিটো নীতিৰ অতি বেছি সমালোচনা কৰা হৈছে আৰু ইয়াত ততালিকে নিৰ্দেশ সলনি কৰাৰ বাবে অনুৰোধ জনোৱা হৈছে",
+    "roman": "protibedontot irakor karyopalikar bortomanor protito nitir oti bechi somalochna kora haiche aru iyat totalike nirdesh solni korar babe onurodh jonoba haiche",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 21,
+    "first_word": {
+     "end": 0.96,
+     "prob": 0.9935139417648315,
+     "start": 0.08,
+     "text": "প্ৰতিবেদনটোত"
+    },
+    "last_word": {
+     "end": 9.200000000000001,
+     "prob": 0.9933569431304932,
+     "start": 9.120000000000001,
+     "text": "হৈছে"
+    }
+   },
+   {
+    "file": "10025377740714651614.wav",
+    "lang": "as",
+    "failed": false,
+    "audio_s": 11.52,
+    "asr_s": 1.6,
+    "hyp": "ইয়াত ভিচি ফ্ৰেঞ্চ লোকে শাসন কৰিছিল এওঁলোক ফ্ৰান্সৰ লোক আছিল যিয়ে জাৰ্মানসকলৰ লগত নাইনটিন ফ'ৰ্টি চানত শান্তি স্থাপন কৰিছিল আৰু আক্ৰমণকাৰীসকলৰ লগত যুদ্ধ কৰাৰ পৰিৱৰ্তে একেলগে কাম কৰিছিল",
+    "roman": "iyat bhichi phrenych loke shason korichil eonlok phransor lok achil jiye jarmansoklor logot naintin pha'rti chanot shanti sthapon korichil aru akromonkarisoklor logot juddh korar poriborte ekelge kam korichil",
+    "native": {
+     "wer": 0.172,
+     "cer": 0.11
+    },
+    "roman_vs_ref": {
+     "wer": 0.192,
+     "cer": 0.103
+    },
+    "roman_loose": {
+     "wer": 0.192,
+     "cer": 0.101
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 28,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.9916524887084961,
+     "start": 0.0,
+     "text": "ইয়াত"
+    },
+    "last_word": {
+     "end": 11.28,
+     "prob": 0.9981273412704468,
+     "start": 11.040000000000001,
+     "text": "কৰিছিল"
+    }
+   },
+   {
+    "file": "1003211011223090716.wav",
+    "lang": "as",
+    "failed": false,
+    "audio_s": 8.34,
+    "asr_s": 1.09,
+    "hyp": "দুৰ্ঘটনাৰ পিছত গীপচনক হস্পিটেলত পঠিওৱা হ'ল কিন্তু কিছু সময় পিছতেই তেওঁৰ মৃত্যু হ'ল",
+    "roman": "durghotnar pichot gipochnok hospitelot pothioba ha'la kintu kichu somoy pichtei teonr mrityu ha'la",
+    "native": {
+     "wer": 0.032,
+     "cer": 0.026
+    },
+    "roman_vs_ref": {
+     "wer": 0.077,
+     "cer": 0.01
+    },
+    "roman_loose": {
+     "wer": 0.077,
+     "cer": 0.011
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 13,
+    "first_word": {
+     "end": 1.28,
+     "prob": 0.9839303493499756,
+     "start": 0.4,
+     "text": "দুৰ্ঘটনাৰ"
+    },
+    "last_word": {
+     "end": 7.68,
+     "prob": 0.9927327036857605,
+     "start": 7.36,
+     "text": "হ'ল"
+    }
+   },
+   {
+    "file": "10034701086497817897.wav",
+    "lang": "as",
+    "failed": false,
+    "audio_s": 17.28,
+    "asr_s": 1.92,
+    "hyp": "প্ৰবল বতাহ শিলাবৃষ্টি তুষাৰপাত আৰু বন জুই অতি প্ৰতিকূল বতৰৰ প্ৰভাৱ একেদৰে ঢেৰেকণী ঘূৰ্ণী বতাহ ডাৱৰ বিস্ফোৰণ আৰু ধুমুহাও",
+    "roman": "probol botah shilabrishti tusharpat aru bon jui oti protikul botror probhab ekedre dherekni ghurni botah dabor bisphoron aru dhumuhao",
+    "native": {
+     "wer": 0.065,
+     "cer": 0.018
+    },
+    "roman_vs_ref": {
+     "wer": 0.294,
+     "cer": 0.031
+    },
+    "roman_loose": {
+     "wer": 0.294,
+     "cer": 0.034
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 19,
+    "first_word": {
+     "end": 1.44,
+     "prob": 0.9188297390937805,
+     "start": 0.88,
+     "text": "প্ৰবল"
+    },
+    "last_word": {
+     "end": 16.240000000000002,
+     "prob": 0.9639715552330017,
+     "start": 15.280000000000001,
+     "text": "ধুমুহাও"
+    }
+   },
+   {
+    "file": "10041524874893156910.wav",
+    "lang": "as",
+    "failed": false,
+    "audio_s": 11.28,
+    "asr_s": 1.33,
+    "hyp": "জাহাজে এই সেৱাটো প্ৰায়ে ব্যৱহাৰ কৰে যেনে আমোদ বাহন বা অভিযানসমূহত য'ত মাত আৰু দূৰণিৰ অঞ্চলৰ বিৱৰণৰ প্ৰয়োজন",
+    "roman": "jahaje ei sebato praye byobhar kore jene amod bahon ba obhijanosmuhot ja'ta mat aru durnir onycholor bibornor proyojon",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9963631629943848,
+     "start": 0.4,
+     "text": "জাহাজে"
+    },
+    "last_word": {
+     "end": 10.8,
+     "prob": 0.9771048426628113,
+     "start": 10.32,
+     "text": "প্ৰয়োজন"
+    }
+   },
+   {
+    "file": "10032188829272002643.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 12.24,
+    "asr_s": 1.69,
+    "hyp": "ان کے دور میں خفیف تلوث ایسا مسئلہ نہیں تھا جیسا کہ وہ آج ہے ان کی سکونت ایسے شہروں یا حوضات میں ہے جہاں تک بآسانی پہنچا جا سکتا ہے بہ نسبت ان مقامات کے جو ماڈرن زمانے میں تعمیر کئے گئے",
+    "roman": "an ke door main khafef taloos aesa masela nahi tha jesa ka woh aaj hai an ki sakoonat aise shaharoon ya hoozat main hai jahan tak baaasani pahanacha ja sakata hai ba nasabat an maqamat ke jo maadaran zamane main tamer kiye giye",
+    "native": {
+     "wer": 0.133,
+     "cer": 0.021
+    },
+    "roman_vs_ref": {
+     "wer": 0.091,
+     "cer": 0.013
+    },
+    "roman_loose": {
+     "wer": 0.068,
+     "cer": 0.01
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 43,
+    "first_word": {
+     "end": 0.24,
+     "prob": 0.9913544058799744,
+     "start": 0.16,
+     "text": "ان"
+    },
+    "last_word": {
+     "end": 12.08,
+     "prob": 0.9752321243286133,
+     "start": 11.92,
+     "text": "گئے"
+    }
+   },
+   {
+    "file": "10095499047464363355.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 6.24,
+    "asr_s": 0.85,
+    "hyp": "فلپائنی فوٹو گرافروں کے ساتھ چھ اغوا شدگان کو جلد رہا کر دیا گیا تھا جن میں بچوں اور بوڑھے شامل تھے",
+    "roman": "falapaeni footo garafaroon ke saath chh aghwa shadagan ko jalad raha kar diya giya tha jan main bachoon aur boorhe shaamal the",
+    "native": {
+     "wer": 0.435,
+     "cer": 0.06
+    },
+    "roman_vs_ref": {
+     "wer": 0.35,
+     "cer": 0.056
+    },
+    "roman_loose": {
+     "wer": 0.3,
+     "cer": 0.058
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 22,
+    "first_word": {
+     "end": 0.64,
+     "prob": 0.9370914697647095,
+     "start": 0.0,
+     "text": "فلپائنی"
+    },
+    "last_word": {
+     "end": 6.16,
+     "prob": 0.9921656250953674,
+     "start": 6.0,
+     "text": "تھے"
+    }
+   },
+   {
+    "file": "10125021012985362908.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 12.12,
+    "asr_s": 1.63,
+    "hyp": "اس کے لمبے جبڑوں میں ستر سے زیادہ استرے سے تیز دانت جڑے تھے اور اس کے ساتھ اس کے منہ کے تالبے میں دانتوں کی ایک مزید لڑی تھی اس کے معنی یہ ہے کہ اس کے راستے میں آنے والا کوئی شے اس سے بھاگ نہیں سکتی",
+    "roman": "as ke lamabe jabaroon main satar se ziyada asatare se tez daanat jare the aur as ke saath as ke mana ke taalabe main daanatoon ki ek mazed lari thi as ke mani yeh hai ka as ke raasate main aane waala kwiyi she as se bhag nahi sakati",
+    "native": {
+     "wer": 0.143,
+     "cer": 0.06
+    },
+    "roman_vs_ref": {
+     "wer": 0.143,
+     "cer": 0.061
+    },
+    "roman_loose": {
+     "wer": 0.143,
+     "cer": 0.062
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 49,
+    "first_word": {
+     "end": 0.16,
+     "prob": 0.9937046766281128,
+     "start": 0.08,
+     "text": "اس"
+    },
+    "last_word": {
+     "end": 11.92,
+     "prob": 0.9867580533027649,
+     "start": 11.6,
+     "text": "سکتی"
+    }
+   },
+   {
+    "file": "10333437275452354975.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 7.56,
+    "asr_s": 0.99,
+    "hyp": "اکتوبر میں شروع ہونے والے حکومت مخالف مظاہروں پر مارٹلی کا ردعمل کمیشن تھا",
+    "roman": "akatoobar main sharoo hoone waale hakoomat makhalaf mazaharoon par maaratali ka radamal kameshan tha",
+    "native": {
+     "wer": 0.071,
+     "cer": 0.013
+    },
+    "roman_vs_ref": {
+     "wer": 0.071,
+     "cer": 0.01
+    },
+    "roman_loose": {
+     "wer": 0.071,
+     "cer": 0.011
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 14,
+    "first_word": {
+     "end": 1.36,
+     "prob": 0.9993187785148621,
+     "start": 0.64,
+     "text": "اکتوبر"
+    },
+    "last_word": {
+     "end": 6.96,
+     "prob": 0.9998044967651367,
+     "start": 6.8,
+     "text": "تھا"
+    }
+   },
+   {
+    "file": "10396706355132117002.wav",
+    "lang": "ur",
+    "failed": false,
+    "audio_s": 10.44,
+    "asr_s": 1.4,
+    "hyp": "ہسپتال نے انفیکشن پر قابو پانے کے لئے پروٹوکال کی تقدید کی ہے جس میں مریض کو دیگر سے علیحدہ کرنا شامل ہے تاکہ دیگر افراد کے ممکنہ انفیکشن سے بچا جا سکے",
+    "roman": "hasapatal ne anafekashan par qaabo paane ke liye parootookal ki taqaded ki hai jas main marez ko degar se alehada karana shaamal hai taaka degar afarad ke mamakana anafekashan se bacha ja sake",
+    "native": {
+     "wer": 0.091,
+     "cer": 0.02
+    },
+    "roman_vs_ref": {
+     "wer": 0.061,
+     "cer": 0.016
+    },
+    "roman_loose": {
+     "wer": 0.061,
+     "cer": 0.011
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 33,
+    "first_word": {
+     "end": 0.64,
+     "prob": 0.9980562329292297,
+     "start": 0.16,
+     "text": "ہسپتال"
+    },
+    "last_word": {
+     "end": 10.32,
+     "prob": 0.8570944666862488,
+     "start": 10.08,
+     "text": "سکے"
+    }
+   },
+   {
+    "file": "10022685377830883165.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 9.6,
+    "asr_s": 1.46,
+    "hyp": "सेनाको आक्रमण हुनुअघि हाइटिले सन् अठार सयको दशकपछि यो रोगसँग सम्बन्धित समस्याहरूको सामना गर्नुभएको थिएन",
+    "roman": "senako aakraman hunuaghi haitile san athar sayko dashkapchi yo rogsang sambandhit samasyahruko saamna garnubhaeko thien",
+    "native": {
+     "wer": 0.206,
+     "cer": 0.144
+    },
+    "roman_vs_ref": {
+     "wer": 0.267,
+     "cer": 0.125
+    },
+    "roman_loose": {
+     "wer": 0.267,
+     "cer": 0.117
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 15,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9982926249504089,
+     "start": 0.64,
+     "text": "सेनाको"
+    },
+    "last_word": {
+     "end": 9.28,
+     "prob": 0.8251132965087891,
+     "start": 8.88,
+     "text": "थिएन"
+    }
+   },
+   {
+    "file": "10042159027559958370.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 16.32,
+    "asr_s": 2.12,
+    "hyp": "मेट्रोमा नियमित घोषणा क्याल टालानमा मात्र गरिन्छ तर योजना विरुद्ध अवरोध स्वचालित प्रणालीले स्पेनिस अङ्ग्रेजी फ्रान्सेली अरेबी र जापानिज जस्ता सहित विभिन्न भाषाहरू घोषणा गर्छ",
+    "roman": "metroma niymit ghoshna kyaal talanma maatra garinch tar yojna viruddh avrodh swachalit pranalile spenis angreji phraanseli arebi ra japanij jasta sahit vibhinn bhashahru ghoshna garch",
+    "native": {
+     "wer": 0.179,
+     "cer": 0.105
+    },
+    "roman_vs_ref": {
+     "wer": 0.476,
+     "cer": 0.11
+    },
+    "roman_loose": {
+     "wer": 0.429,
+     "cer": 0.109
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 25,
+    "first_word": {
+     "end": 1.2,
+     "prob": 0.9977272152900696,
+     "start": 0.32,
+     "text": "मेट्रोमा"
+    },
+    "last_word": {
+     "end": 15.52,
+     "prob": 0.9960978627204895,
+     "start": 15.120000000000001,
+     "text": "गर्छ"
+    }
+   },
+   {
+    "file": "10077924722244770965.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 12.96,
+    "asr_s": 1.63,
+    "hyp": "एक क्षेत्रको यात्रा भर्चुअल रूपमा साझा गर्नु पनि यात्रा प्रतिबिम्बित गर्ने र भविष्यका कक्षहरूसँग अनुभव साझा गर्नेका लागि एक राम्रो तरिका हो",
+    "roman": "ek kshetrako yaatra bharchual roopma sajha garnu pani yaatra pratibimbit garne ra bhavishyaka kakshahrusang anubhav sajha garneka lagi ek raamro tarika ho",
+    "native": {
+     "wer": 0.037,
+     "cer": 0.008
+    },
+    "roman_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_loose": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 22,
+    "first_word": {
+     "end": 0.88,
+     "prob": 0.996046245098114,
+     "start": 0.8,
+     "text": "एक"
+    },
+    "last_word": {
+     "end": 12.08,
+     "prob": 0.9991363286972046,
+     "start": 12.0,
+     "text": "हो"
+    }
+   },
+   {
+    "file": "10153402529052213066.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 5.7,
+    "asr_s": 0.86,
+    "hyp": "यो मारिया मुनिपात्लो र हाइल्यान्डहरू पनि पाक्लो हुन्छ",
+    "roman": "yo mariya munipatlo ra hailyandahru pani paaklo hunch",
+    "native": {
+     "wer": 0.227,
+     "cer": 0.085
+    },
+    "roman_vs_ref": {
+     "wer": 0.5,
+     "cer": 0.111
+    },
+    "roman_loose": {
+     "wer": 0.5,
+     "cer": 0.1
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 8,
+    "first_word": {
+     "end": 0.16,
+     "prob": 0.9986647963523865,
+     "start": 0.08,
+     "text": "यो"
+    },
+    "last_word": {
+     "end": 4.88,
+     "prob": 0.9989638924598694,
+     "start": 4.5600000000000005,
+     "text": "हुन्छ"
+    }
+   },
+   {
+    "file": "10159955177531491607.wav",
+    "lang": "ne",
+    "failed": false,
+    "audio_s": 5.82,
+    "asr_s": 0.89,
+    "hyp": "तपाईँलाई रोमन भाषा थाह छ भने पोर्तुगाली भाषा सिक्न सजिलो हुनेछ",
+    "roman": "tapainlai roman bhasha thaah cha bhane portugali bhasha sikn sajilo hunech",
+    "native": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "roman_vs_ref": {
+     "wer": 0.091,
+     "cer": 0.027
+    },
+    "roman_loose": {
+     "wer": 0.091,
+     "cer": 0.016
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 11,
+    "first_word": {
+     "end": 0.88,
+     "prob": 0.9738937616348267,
+     "start": 0.24,
+     "text": "तपाईँलाई"
+    },
+    "last_word": {
+     "end": 5.5200000000000005,
+     "prob": 0.9847269058227539,
+     "start": 5.12,
+     "text": "हुनेछ"
+    }
+   }
+  ]
+ }
+}

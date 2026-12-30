@@ -1,0 +1,1 @@
+/ mobile performance=47 accessibility=96 best-practices=100 seo=100

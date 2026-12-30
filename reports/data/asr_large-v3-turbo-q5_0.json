@@ -1,0 +1,159 @@
+[
+ {
+  "clip": "espeak_en.wav",
+  "lang": "en",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 6.5,
+  "asr_s": 43.8,
+  "rtf_x_realtime": 0.15,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Today we are going to talk about captions. Good captions make short videos easier to follow."
+ },
+ {
+  "clip": "espeak_hi.wav",
+  "lang": "hi",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.9,
+  "asr_s": 43.9,
+  "rtf_x_realtime": 0.09,
+  "wer": 0.692,
+  "cer": 0.484,
+  "hyp": "आप मोसम बफटा शाहे में आप आपाव।"
+ },
+ {
+  "clip": "espeak_mr.wav",
+  "lang": "mr",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.0,
+  "asr_s": 44.3,
+  "rtf_x_realtime": 0.07,
+  "wer": 0.545,
+  "cer": 0.36,
+  "hyp": "मला माहितागी, आपयो धेटू"
+ },
+ {
+  "clip": "espeak_bn.wav",
+  "lang": "bn",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.1,
+  "asr_s": 51.8,
+  "rtf_x_realtime": 0.06,
+  "wer": 1.0,
+  "cer": 0.958,
+  "hyp": "合my kemola zo,� hot gibt' ár ju"
+ },
+ {
+  "clip": "espeak_pa.wav",
+  "lang": "pa",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 2.4,
+  "asr_s": 52.8,
+  "rtf_x_realtime": 0.05,
+  "wer": 1.125,
+  "cer": 2.133,
+  "hyp": "antibody iphоль Hot ཅོ ཅོན ད interim hot"
+ },
+ {
+  "clip": "espeak_gu.wav",
+  "lang": "gu",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 2.6,
+  "asr_s": 54.7,
+  "rtf_x_realtime": 0.05,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "cheating..."
+ },
+ {
+  "clip": "espeak_or.wav",
+  "lang": "or",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 2.8,
+  "asr_s": 44.1,
+  "rtf_x_realtime": 0.06,
+  "wer": 1.0,
+  "cer": 1.188,
+  "hyp": "Mubolochi. Tumonacono."
+ },
+ {
+  "clip": "espeak_ta.wav",
+  "lang": "ta",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.6,
+  "asr_s": 44.8,
+  "rtf_x_realtime": 0.08,
+  "wer": 0.333,
+  "cer": 0.297,
+  "hyp": "நான் விட்டுக்கு போன் வண்டும் நலைக்கு"
+ },
+ {
+  "clip": "espeak_te.wav",
+  "lang": "te",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.8,
+  "asr_s": 50.1,
+  "rtf_x_realtime": 0.08,
+  "wer": 0.875,
+  "cer": 0.71,
+  "hyp": "ిరా్వాడ్anhి శ్రాలా తరా్తతి."
+ },
+ {
+  "clip": "espeak_kn.wav",
+  "lang": "kn",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 3.2,
+  "asr_s": 49.0,
+  "rtf_x_realtime": 0.07,
+  "wer": 1.0,
+  "cer": 0.96,
+  "hyp": "han u cen ha gittini. Ōta a įtā."
+ },
+ {
+  "clip": "espeak_ml.wav",
+  "lang": "ml",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 2.8,
+  "asr_s": 52.4,
+  "rtf_x_realtime": 0.05,
+  "wer": 1.0,
+  "cer": 1.273,
+  "hyp": "إلي عريلغ, ngoan wannP automobile"
+ },
+ {
+  "clip": "espeak_ur.wav",
+  "lang": "ur",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 2.7,
+  "asr_s": 44.5,
+  "rtf_x_realtime": 0.06,
+  "wer": 1.0,
+  "cer": 0.667,
+  "hyp": "اب کے سئے مردی کھون"
+ },
+ {
+  "clip": "trim_fixture_en.wav",
+  "lang": "en",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 13.9,
+  "asr_s": 44.2,
+  "rtf_x_realtime": 0.31,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Welcome back to the channel. Um. Today I want to show you. Today I want to show you a quick editing trick. Let's get started.",
+  "onset_err_ms_mean": 498,
+  "onset_matched": "3/5"
+ },
+ {
+  "clip": "venus_transiens_librivox.ogg",
+  "lang": "en",
+  "model": "large-v3-turbo-q5_0",
+  "audio_s": 74.8,
+  "asr_s": 179.9,
+  "rtf_x_realtime": 0.42,
+  "wer": 0.242,
+  "cer": 0.234,
+  "hyp": "venus transients by amy lowell read for librivox dot org by miss avarice tell me was venus more beautiful than you are when she talked the crinkled waves drifting shoreward on her plaited shell was botticelli's vision fairer than mine and were the painted rosebuds he tossed his lady of better worth than the words i blow about you to cover your too great loveliness as with a gauze of misted silver for me you stand poised in the blue and buoyant air sinctured by bright winds treading the sunlight and the waves which precede you ripple and stir the sands at my feet this recording is in the public domain",
+  "wer_poem_span": 0.022
+ }
+]

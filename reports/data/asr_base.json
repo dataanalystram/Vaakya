@@ -1,0 +1,159 @@
+[
+ {
+  "clip": "espeak_en.wav",
+  "lang": "en",
+  "model": "base",
+  "audio_s": 6.5,
+  "asr_s": 2.0,
+  "rtf_x_realtime": 3.25,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Today we are going to talk about captions. Good captions make short videos easier to follow."
+ },
+ {
+  "clip": "espeak_hi.wav",
+  "lang": "hi",
+  "model": "base",
+  "audio_s": 3.9,
+  "asr_s": 2.2,
+  "rtf_x_realtime": 1.77,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "آئے موصم بھو پوٹھا شاہے میکن شاہ رہا حو"
+ },
+ {
+  "clip": "espeak_mr.wav",
+  "lang": "mr",
+  "model": "base",
+  "audio_s": 3.0,
+  "asr_s": 2.2,
+  "rtf_x_realtime": 1.36,
+  "wer": 1.0,
+  "cer": 0.92,
+  "hyp": "مغاما فتحاقی, اپنود يا ميطو."
+ },
+ {
+  "clip": "espeak_bn.wav",
+  "lang": "bn",
+  "model": "base",
+  "audio_s": 3.1,
+  "asr_s": 2.1,
+  "rtf_x_realtime": 1.48,
+  "wer": 1.0,
+  "cer": 0.875,
+  "hyp": "tumi ke mo hacho, amimara.t."
+ },
+ {
+  "clip": "espeak_pa.wav",
+  "lang": "pa",
+  "model": "base",
+  "audio_s": 2.4,
+  "asr_s": 2.0,
+  "rtf_x_realtime": 1.2,
+  "wer": 1.0,
+  "cer": 0.933,
+  "hyp": "ihaalhe matikha"
+ },
+ {
+  "clip": "espeak_gu.wav",
+  "lang": "gu",
+  "model": "base",
+  "audio_s": 2.6,
+  "asr_s": 3.4,
+  "rtf_x_realtime": 0.76,
+  "wer": 1.0,
+  "cer": 1.214,
+  "hyp": "kinsho fumadama suu."
+ },
+ {
+  "clip": "espeak_or.wav",
+  "lang": "or",
+  "model": "base",
+  "audio_s": 2.8,
+  "asr_s": 4.6,
+  "rtf_x_realtime": 0.61,
+  "wer": 1.0,
+  "cer": 1.0,
+  "hyp": "(Mumumuki) (Mumumaka)"
+ },
+ {
+  "clip": "espeak_ta.wav",
+  "lang": "ta",
+  "model": "base",
+  "audio_s": 3.6,
+  "asr_s": 2.2,
+  "rtf_x_realtime": 1.64,
+  "wer": 0.5,
+  "cer": 0.297,
+  "hyp": "அம்மீட்டுக்குபோமேன்... ரும்பமலாயிருக்கும்..."
+ },
+ {
+  "clip": "espeak_te.wav",
+  "lang": "te",
+  "model": "base",
+  "audio_s": 3.8,
+  "asr_s": 2.1,
+  "rtf_x_realtime": 1.81,
+  "wer": 1.125,
+  "cer": 0.71,
+  "hyp": "நணنும் பிக்கிமேல் தும்மானும் چாரா்பா தும்பி"
+ },
+ {
+  "clip": "espeak_kn.wav",
+  "lang": "kn",
+  "model": "base",
+  "audio_s": 3.2,
+  "asr_s": 7.1,
+  "rtf_x_realtime": 0.45,
+  "wer": 1.0,
+  "cer": 0.96,
+  "hyp": "だוח Hani"
+ },
+ {
+  "clip": "espeak_ml.wav",
+  "lang": "ml",
+  "model": "base",
+  "audio_s": 2.8,
+  "asr_s": 2.3,
+  "rtf_x_realtime": 1.22,
+  "wer": 1.1,
+  "cer": 0.773,
+  "hyp": "நே لிக்கு ஆள் ஏல் ஏல் ஓர் மாலாம்"
+ },
+ {
+  "clip": "espeak_ur.wav",
+  "lang": "ur",
+  "model": "base",
+  "audio_s": 2.7,
+  "asr_s": 2.1,
+  "rtf_x_realtime": 1.29,
+  "wer": 0.833,
+  "cer": 0.458,
+  "hyp": "آپ کے سیتے میٹیگ اون"
+ },
+ {
+  "clip": "trim_fixture_en.wav",
+  "lang": "en",
+  "model": "base",
+  "audio_s": 13.9,
+  "asr_s": 2.2,
+  "rtf_x_realtime": 6.32,
+  "wer": 0.0,
+  "cer": 0.0,
+  "hyp": "Welcome back to the channel. Um... Today I want to show you... Today I want to show you a quick editing trick. Let's get started.",
+  "onset_err_ms_mean": 418,
+  "onset_matched": "3/5"
+ },
+ {
+  "clip": "venus_transiens_librivox.ogg",
+  "lang": "en",
+  "model": "base",
+  "audio_s": 74.8,
+  "asr_s": 7.1,
+  "rtf_x_realtime": 10.54,
+  "wer": 0.352,
+  "cer": 0.299,
+  "hyp": "Venus Transians by Amy Lowell, read for LibriVox.org by Miss Averis. Tell me, was Venus more beautiful than you are when she topped the crinkled waves, drifting shoreward on her plated shell, was bought at Shelley's vision fairer than mine, and were the painted rose buds he tossed to his lady of better worth than the words I blow about you to cover your too great loveliness as with the gauze of misted silver. For me, you stand poised in the blue and buoyant air, seem churred by bright winds, treading the sunlight, and the waves which precede you, ripple and stir, the sands at my feet. End of recording. This recording is in the public domain.",
+  "wer_poem_span": 0.11
+ }
+]

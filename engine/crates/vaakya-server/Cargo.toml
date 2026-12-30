@@ -1,0 +1,29 @@
+[package]
+name = "vaakya-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vaakya-server"
+path = "src/main.rs"
+
+[dependencies]
+vaakya-core = { path = "../vaakya-core" }
+vaakya-asr = { path = "../vaakya-asr" }
+vaakya-render = { path = "../vaakya-render" }
+vaakya-providers = { path = "../vaakya-providers" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+# remote media_url fetch / upload_url PUT (same ureq + rustls the providers crate already builds)
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+tower = { workspace = true }
+tempfile = { workspace = true }
+http-body-util = "0.1"

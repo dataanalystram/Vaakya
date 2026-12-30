@@ -1,0 +1,124 @@
+{
+ "espeak_en.wav": {
+  "lang": "en",
+  "text": "Today we are going to talk about captions. Good captions make short videos easier to follow.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_hi.wav": {
+  "lang": "hi",
+  "text": "आज मौसम बहुत अच्छा है। मैं घर जा रहा हूँ।",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_mr.wav": {
+  "lang": "mr",
+  "text": "मला माहित नाही. आपण उद्या भेटू.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_bn.wav": {
+  "lang": "bn",
+  "text": "তুমি কেমন আছো। আমি বাড়ি যাচ্ছি।",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_pa.wav": {
+  "lang": "pa",
+  "text": "ਕੀ ਹਾਲ ਹੈ। ਮੈਂ ਠੀਕ ਹਾਂ।",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_gu.wav": {
+  "lang": "gu",
+  "text": "કેમ છો. હું મજામાં છું.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_or.wav": {
+  "lang": "or",
+  "text": "ମୁଁ ଭଲ ଅଛି। ତୁମ ନାଁ କଣ।",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_ta.wav": {
+  "lang": "ta",
+  "text": "நான் வீட்டுக்கு போறேன். ரொம்ப நல்லா இருக்கு.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_te.wav": {
+  "lang": "te",
+  "text": "నేను ఇంటికి వెళ్తున్నాను. చాలా బాగుంది.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_kn.wav": {
+  "lang": "kn",
+  "text": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ. ಊಟ ಆಯ್ತಾ.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_ml.wav": {
+  "lang": "ml",
+  "text": "എനിക്ക് അറിയില്ല. ഞാൻ വരാം.",
+  "source": "espeak-ng synthetic"
+ },
+ "espeak_ur.wav": {
+  "lang": "ur",
+  "text": "آپ کیسے ہیں۔ میں ٹھیک ہوں۔",
+  "source": "espeak-ng synthetic"
+ },
+ "trim_fixture_en.wav": {
+  "lang": "en",
+  "text": "Welcome back to the channel. Um today I want to show you today I want to show you a quick editing trick. Let's get started.",
+  "source": "espeak-ng synthetic",
+  "trim_truth": {
+   "silences": [
+    [
+     1.983,
+     3.583
+    ],
+    [
+     4.343,
+     4.643
+    ],
+    [
+     6.611,
+     7.011
+    ],
+    [
+     10.247,
+     12.247
+    ]
+   ],
+   "filler": [
+    3.583,
+    4.343
+   ],
+   "repeat": [
+    4.643,
+    6.611
+   ],
+   "segments": [
+    {
+     "text": "Welcome back to the channel.",
+     "start": 0.0,
+     "end": 1.983
+    },
+    {
+     "text": "Um",
+     "start": 3.583,
+     "end": 4.343
+    },
+    {
+     "text": "today I want to show you",
+     "start": 4.643,
+     "end": 6.611
+    },
+    {
+     "text": "today I want to show you a quick editing trick.",
+     "start": 7.011,
+     "end": 10.247
+    },
+    {
+     "text": "Let's get started.",
+     "start": 12.247,
+     "end": 13.868
+    }
+   ],
+   "duration": 13.868,
+   "reference_text": "Welcome back to the channel. Um today I want to show you today I want to show you a quick editing trick. Let's get started."
+  }
+ }
+}

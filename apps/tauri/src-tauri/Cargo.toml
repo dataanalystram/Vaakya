@@ -1,0 +1,68 @@
+# Tauri 2 shell for desktop (macOS/Windows/Linux), iOS and Android.
+#
+# Deliberately NOT a member of the engine workspace (`engine/Cargo.toml`): the empty `[workspace]`
+# table below makes this crate its own workspace root, so `cargo build/test --workspace` in `engine/`
+# never compiles Tauri/WebKit. The engine crates are consumed as path dependencies; their
+# `*.workspace = true` fields still resolve against `engine/Cargo.toml`.
+# Cargo.lock was seeded from engine/Cargo.lock so shared crates (whisper-rs, ureq, ...) resolve to the
+# same versions and can reuse artifacts in a shared CARGO_TARGET_DIR.
+
+[workspace]
+
+[package]
+name = "vaakya-app"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Native shell: loads the web app and exposes on-device transcription, export and probe."
+rust-version = "1.77"
+
+[lib]
+# staticlib → iOS, cdylib → Android, rlib → desktop binary (src/main.rs).
+name = "vaakya_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = ["local-asr"]
+# whisper.cpp on device (vaakya-asr `whisper`). Metal is switched on for Apple targets below.
+local-asr = ["vaakya-asr/whisper", "dep:whisper-rs"]
+# IndicConformer via ONNX Runtime (desktop only; needs ORT_DYLIB_PATH at run time). Off by default.
+indic-onnx = ["vaakya-asr/indic-onnx"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json = "1"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+sha2 = "0.10"
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+# TLS via rustls + ring (no aws-lc C build; cross-compiles cleanly to iOS/Android). The ring
+# provider is installed as the process default in `run()`; ureq picks it up.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+
+vaakya-core = { path = "../../../engine/crates/vaakya-core" }
+vaakya-render = { path = "../../../engine/crates/vaakya-render" }
+vaakya-asr = { path = "../../../engine/crates/vaakya-asr", default-features = false }
+
+# Feature unification: on Apple targets the same whisper-rs that vaakya-asr uses is built with Metal.
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+whisper-rs = { version = "0.16", optional = true, features = ["metal"] }
+[target.'cfg(not(any(target_os = "macos", target_os = "ios")))'.dependencies]
+whisper-rs = { version = "0.16", optional = true }
+
+# Mirror engine/Cargo.toml so dependency artifacts can be shared in one target dir.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

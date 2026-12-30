@@ -1,0 +1,306 @@
+[
+  {
+    "name": "desktop-sign-in",
+    "url": "/sign-in",
+    "errors": []
+  },
+  {
+    "name": "desktop-sign-up",
+    "url": "/sign-up?plan=pro&lang=hi",
+    "errors": []
+  },
+  {
+    "name": "desktop-forgot-password",
+    "url": "/forgot-password",
+    "errors": []
+  },
+  {
+    "name": "desktop-reset-password",
+    "url": "/reset-password?token=invalid-token-for-screenshot",
+    "errors": []
+  },
+  {
+    "name": "desktop-verify-email",
+    "url": "/verify-email?token=invalid-token-for-screenshot",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ]
+  },
+  {
+    "name": "desktop-plans-signed-out",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "desktop-welcome",
+    "url": "/welcome",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard-tour",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-dashboard",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-ai",
+    "url": "/settings/ai",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-language-ai",
+    "url": "/settings",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-apikeys-empty",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-apikeys-created",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "desktop-settings-apikeys-revoke",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "desktop-new",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "desktop-new-language-picker",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "desktop-plans",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "desktop-styles",
+    "url": "/styles",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor",
+    "url": "/editor/1",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-style",
+    "url": "/editor/1?tool=style",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-font",
+    "url": "/editor/1?tool=font",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-trim",
+    "url": "/editor/1?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-music",
+    "url": "/editor/1?tool=music",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-export",
+    "url": "/editor/1?tool=export",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-ai",
+    "url": "/editor/1?tool=ai",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-text",
+    "url": "/editor/1?tool=text",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-captions",
+    "url": "/editor/1?tool=captions",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-trim-cuts",
+    "url": "/editor/1?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-word-edit",
+    "url": "/editor/1",
+    "errors": []
+  },
+  {
+    "name": "desktop-editor-tour",
+    "url": "/editor/1",
+    "errors": []
+  },
+  {
+    "name": "mobile-sign-in",
+    "url": "/sign-in",
+    "errors": []
+  },
+  {
+    "name": "mobile-sign-up",
+    "url": "/sign-up?plan=pro&lang=hi",
+    "errors": []
+  },
+  {
+    "name": "mobile-forgot-password",
+    "url": "/forgot-password",
+    "errors": []
+  },
+  {
+    "name": "mobile-reset-password",
+    "url": "/reset-password?token=invalid-token-for-screenshot",
+    "errors": []
+  },
+  {
+    "name": "mobile-verify-email",
+    "url": "/verify-email?token=invalid-token-for-screenshot",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ]
+  },
+  {
+    "name": "mobile-plans-signed-out",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "mobile-welcome",
+    "url": "/welcome",
+    "errors": []
+  },
+  {
+    "name": "mobile-dashboard-tour",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "mobile-dashboard",
+    "url": "/dashboard",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-ai",
+    "url": "/settings/ai",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-language-ai",
+    "url": "/settings",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-apikeys-empty",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-apikeys-created",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "mobile-settings-apikeys-revoke",
+    "url": "/settings#api-keys",
+    "errors": []
+  },
+  {
+    "name": "mobile-new",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "mobile-new-language-picker",
+    "url": "/new",
+    "errors": []
+  },
+  {
+    "name": "mobile-plans",
+    "url": "/plans",
+    "errors": []
+  },
+  {
+    "name": "mobile-styles",
+    "url": "/styles",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor",
+    "url": "/editor/2",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-style",
+    "url": "/editor/2?tool=style",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-font",
+    "url": "/editor/2?tool=font",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-trim",
+    "url": "/editor/2?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-music",
+    "url": "/editor/2?tool=music",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-export",
+    "url": "/editor/2?tool=export",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-ai",
+    "url": "/editor/2?tool=ai",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-text",
+    "url": "/editor/2?tool=text",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-captions",
+    "url": "/editor/2?tool=captions",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-trim-cuts",
+    "url": "/editor/2?tool=trim",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-word-edit",
+    "url": "/editor/2",
+    "errors": []
+  },
+  {
+    "name": "mobile-editor-tour",
+    "url": "/editor/2",
+    "errors": []
+  }
+]

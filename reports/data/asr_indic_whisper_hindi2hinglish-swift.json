@@ -1,0 +1,629 @@
+{
+ "backend": "whisper@ggml-hindi2hinglish-swift.bin",
+ "measured": "2026-12-23 04:57 UTC",
+ "host": "aarch64, 2 vCPU, 7 GB RAM, no GPU (shared with other jobs; see load_avg)",
+ "clip": {
+  "summary": {
+   "asr_s": 2.41661088,
+   "audio_s": 6.8730625,
+   "backend": "whisper",
+   "load_s": 12.18686434,
+   "peak_rss_mb": 321.625,
+   "rtf_x": 2.844091515469797,
+   "summary": true,
+   "wall_s": 15.0,
+   "load_avg_before": [
+    "5.26",
+    "4.71",
+    "3.70"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 1,
+    "native_wer": 1.0,
+    "native_cer": 1.26,
+    "roman_wer": 0.6,
+    "roman_cer": 0.387,
+    "roman_loose_wer": 0.6
+   }
+  },
+  "items": [
+   {
+    "file": "hindi_test_clip.mp4",
+    "lang": "hi",
+    "audio_s": 6.87,
+    "asr_s": 2.42,
+    "hyp": "Namaste doston aaj kaam ek namaami virodh mein rahte hain. To chale showroom karte hain. Maksha mera hota saamne",
+    "roman": "Namaste doston aaj kaam ek namaami virodh mein rahte hain. To chale showroom karte hain. Maksha mera hota saamne",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.26
+    },
+    "roman_vs_ref": {
+     "wer": 0.6,
+     "cer": 0.387
+    },
+    "roman_loose": {
+     "wer": 0.6,
+     "cer": 0.343
+    },
+    "ref_roman_kind": "gold",
+    "n_words": 19,
+    "first_word": {
+     "end": 2.13,
+     "prob": 0.9797420501708984,
+     "start": 0.0,
+     "text": "Namaste"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.6890942454338074,
+     "start": 6.87,
+     "text": "saamne"
+    },
+    "roman_vs_fluxocut": {
+     "wer": 0.6,
+     "cer": 0.387
+    },
+    "fluxocut_loose_vs_ref": {
+     "wer": 0.0,
+     "cer": 0.0
+    },
+    "words": [
+     {
+      "end": 2.13,
+      "prob": 0.9797420501708984,
+      "start": 0.0,
+      "text": "Namaste"
+     },
+     {
+      "end": 3.95,
+      "prob": 0.968596875667572,
+      "start": 2.13,
+      "text": "doston"
+     },
+     {
+      "end": 4.86,
+      "prob": 0.7644013166427612,
+      "start": 3.95,
+      "text": "aaj"
+     },
+     {
+      "end": 6.08,
+      "prob": 0.43814897537231445,
+      "start": 4.86,
+      "text": "kaam"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.5791293978691101,
+      "start": 6.08,
+      "text": "ek"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.3409034013748169,
+      "start": 6.87,
+      "text": "namaami"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.49791035056114197,
+      "start": 6.87,
+      "text": "virodh"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.3965336084365845,
+      "start": 6.87,
+      "text": "mein"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.6096781492233276,
+      "start": 6.87,
+      "text": "rahte"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.8914188742637634,
+      "start": 6.87,
+      "text": "hain."
+     },
+     {
+      "end": 6.87,
+      "prob": 0.7923792600631714,
+      "start": 6.87,
+      "text": "To"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.7076528668403625,
+      "start": 6.87,
+      "text": "chale"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.47583824396133423,
+      "start": 6.87,
+      "text": "showroom"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.9626744985580444,
+      "start": 6.87,
+      "text": "karte"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.9548389315605164,
+      "start": 6.87,
+      "text": "hain."
+     },
+     {
+      "end": 6.87,
+      "prob": 0.5764694809913635,
+      "start": 6.87,
+      "text": "Maksha"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.2805517613887787,
+      "start": 6.87,
+      "text": "mera"
+     },
+     {
+      "end": 6.87,
+      "prob": 0.8350147604942322,
+      "start": 6.87,
+      "text": "hota"
+     },
+     {
+      "end": 30.0,
+      "prob": 0.6890942454338074,
+      "start": 6.87,
+      "text": "saamne"
+     }
+    ]
+   }
+  ]
+ },
+ "fleurs:hi": {
+  "summary": {
+   "asr_s": 34.044661473,
+   "audio_s": 140.82,
+   "backend": "whisper",
+   "load_s": 0.105495505,
+   "peak_rss_mb": 336.609375,
+   "rtf_x": 4.136331333818107,
+   "summary": true,
+   "wall_s": 39.3,
+   "load_avg_before": [
+    "5.13",
+    "4.71",
+    "3.72"
+   ]
+  },
+  "pooled": {
+   "hi": {
+    "n": 12,
+    "native_wer": 0.998,
+    "native_cer": 1.118,
+    "roman_wer": 0.483,
+    "roman_cer": 0.226,
+    "roman_loose_wer": 0.364
+   }
+  },
+  "items": [
+   {
+    "file": "10011266027513218401.wav",
+    "lang": "hi",
+    "audio_s": 9.12,
+    "asr_s": 2.46,
+    "hyp": "agrook mein aaj sthiti kendr ko hota hai jiska matlab yahaan ki unmen thode ya bina kisi jhatke se tootne ki pravatti hoti hai.",
+    "roman": "agrook mein aaj sthiti kendr ko hota hai jiska matlab yahaan ki unmen thode ya bina kisi jhatke se tootne ki pravatti hoti hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.108
+    },
+    "roman_vs_ref": {
+     "wer": 0.375,
+     "cer": 0.173
+    },
+    "roman_loose": {
+     "wer": 0.375,
+     "cer": 0.162
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 24,
+    "first_word": {
+     "end": 1.73,
+     "prob": 0.34519675374031067,
+     "start": 0.0,
+     "text": "agrook"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9776687622070312,
+     "start": 9.11,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10014385262415025488.wav",
+    "lang": "hi",
+    "audio_s": 13.8,
+    "asr_s": 3.64,
+    "hyp": "Greenland ko bahut kam jagah basaaya gaya tha. North se sagha samay vya kahte hain ki ehric red hatya ke lie Iceland se nirvaasit kiya gaya tha aur aage pashchim ki yaatra karte samay Greenland mila jise Greenland naam diya gaya.",
+    "roman": "Greenland ko bahut kam jagah basaaya gaya tha. North se sagha samay vya kahte hain ki ehric red hatya ke lie Iceland se nirvaasit kiya gaya tha aur aage pashchim ki yaatra karte samay Greenland mila jise Greenland naam diya gaya.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.107
+    },
+    "roman_vs_ref": {
+     "wer": 0.3,
+     "cer": 0.112
+    },
+    "roman_loose": {
+     "wer": 0.25,
+     "cer": 0.093
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 41,
+    "first_word": {
+     "end": 1.39,
+     "prob": 0.8036763668060303,
+     "start": 0.0,
+     "text": "Greenland"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9995570778846741,
+     "start": 13.79,
+     "text": "gaya."
+    }
+   },
+   {
+    "file": "10015817292782645020.wav",
+    "lang": "hi",
+    "audio_s": 15.0,
+    "asr_s": 2.33,
+    "hyp": "ayisi koi vo asvik paribhaasha nahin hai jiske lie nirmit samaan antique hote hain kuchh kar againchhiyaan shav saal se puraane samaan ko antique ke taur par paribhaashit karti hai.",
+    "roman": "ayisi koi vo asvik paribhaasha nahin hai jiske lie nirmit samaan antique hote hain kuchh kar againchhiyaan shav saal se puraane samaan ko antique ke taur par paribhaashit karti hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.171
+    },
+    "roman_vs_ref": {
+     "wer": 0.517,
+     "cer": 0.207
+    },
+    "roman_loose": {
+     "wer": 0.31,
+     "cer": 0.136
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 30,
+    "first_word": {
+     "end": 0.95,
+     "prob": 0.24533233046531677,
+     "start": 0.0,
+     "text": "ayisi"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9494016766548157,
+     "start": 14.99,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10027305580492162464.wav",
+    "lang": "hi",
+    "audio_s": 5.1,
+    "asr_s": 2.54,
+    "hyp": "Television report mein plant se niklane vaala saphed dhuaan dikhaaya gaya hai.",
+    "roman": "Television report mein plant se niklane vaala saphed dhuaan dikhaaya gaya hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.179
+    },
+    "roman_vs_ref": {
+     "wer": 0.583,
+     "cer": 0.184
+    },
+    "roman_loose": {
+     "wer": 0.25,
+     "cer": 0.136
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 12,
+    "first_word": {
+     "end": 4.32,
+     "prob": 0.9894337058067322,
+     "start": 0.0,
+     "text": "Television"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9945119619369507,
+     "start": 5.09,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10069289676238419279.wav",
+    "lang": "hi",
+    "audio_s": 13.2,
+    "asr_s": 2.92,
+    "hyp": "Internet par yah khoj satrtaapur pariyaavran paathyakram ke lie aksar aapko ek sthaaniy company ka pata pradaan karegi.",
+    "roman": "Internet par yah khoj satrtaapur pariyaavran paathyakram ke lie aksar aapko ek sthaaniy company ka pata pradaan karegi.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.01
+    },
+    "roman_vs_ref": {
+     "wer": 0.444,
+     "cer": 0.127
+    },
+    "roman_loose": {
+     "wer": 0.333,
+     "cer": 0.091
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 18,
+    "first_word": {
+     "end": 2.3,
+     "prob": 0.36772722005844116,
+     "start": 0.02,
+     "text": "Internet"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9961680173873901,
+     "start": 13.19,
+     "text": "karegi."
+    }
+   },
+   {
+    "file": "10107687492910459268.wav",
+    "lang": "hi",
+    "audio_s": 10.62,
+    "asr_s": 2.34,
+    "hyp": "Apni sarkaar ke alaava any deshon ki sarkaaron ki salaah le sakte hain. Haalaanki unki salaah unke naagrikon ko dhyaan mein rakhakar di jaati hai.",
+    "roman": "Apni sarkaar ke alaava any deshon ki sarkaaron ki salaah le sakte hain. Haalaanki unki salaah unke naagrikon ko dhyaan mein rakhakar di jaati hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.2
+    },
+    "roman_vs_ref": {
+     "wer": 0.423,
+     "cer": 0.099
+    },
+    "roman_loose": {
+     "wer": 0.115,
+     "cer": 0.047
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 25,
+    "first_word": {
+     "end": 0.31,
+     "prob": 0.9742770791053772,
+     "start": 0.0,
+     "text": "Apni"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9695776104927063,
+     "start": 10.61,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10128382631186456345.wav",
+    "lang": "hi",
+    "audio_s": 17.1,
+    "asr_s": 2.47,
+    "hyp": "Praachin kaal se hi log sone shaadi aur taambe jaise rasaayen ek tatvon ke baare mein hi jaankaari rakhate hain kyonki inhen prakrti mein mool svarg mein dhoondha ja sakta hai aur inhen praathamik upkaranon ke jarie dhoondhana apeksha krtt aasaan hai.",
+    "roman": "Praachin kaal se hi log sone shaadi aur taambe jaise rasaayen ek tatvon ke baare mein hi jaankaari rakhate hain kyonki inhen prakrti mein mool svarg mein dhoondha ja sakta hai aur inhen praathamik upkaranon ke jarie dhoondhana apeksha krtt aasaan hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.208
+    },
+    "roman_vs_ref": {
+     "wer": 0.513,
+     "cer": 0.119
+    },
+    "roman_loose": {
+     "wer": 0.308,
+     "cer": 0.064
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 42,
+    "first_word": {
+     "end": 1.12,
+     "prob": 0.9035656452178955,
+     "start": 0.0,
+     "text": "Praachin"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9631726145744324,
+     "start": 17.09,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10135688561274120767.wav",
+    "lang": "hi",
+    "audio_s": 8.22,
+    "asr_s": 2.32,
+    "hyp": "eyaamd. Ise chemical ka PH kaha jaata hai. Aap laal gobhi ke juice ko istemaal karke ek sanketak bana sakte hain.",
+    "roman": "eyaamd. Ise chemical ka PH kaha jaata hai. Aap laal gobhi ke juice ko istemaal karke ek sanketak bana sakte hain.",
+    "native": {
+     "wer": 0.968,
+     "cer": 1.189
+    },
+    "roman_vs_ref": {
+     "wer": 0.3,
+     "cer": 0.172
+    },
+    "roman_loose": {
+     "wer": 0.2,
+     "cer": 0.121
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 21,
+    "first_word": {
+     "end": 2.7,
+     "prob": 0.1751217097043991,
+     "start": 0.0,
+     "text": "eyaamd."
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9982827305793762,
+     "start": 8.21,
+     "text": "hain."
+    }
+   },
+   {
+    "file": "10200643191519059428.wav",
+    "lang": "hi",
+    "audio_s": 7.8,
+    "asr_s": 4.29,
+    "hyp": "while",
+    "roman": "while",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.0
+    },
+    "roman_vs_ref": {
+     "wer": 1.0,
+     "cer": 0.972
+    },
+    "roman_loose": {
+     "wer": 1.0,
+     "cer": 0.972
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 1,
+    "first_word": {
+     "end": 8.67,
+     "prob": 0.5850508213043213,
+     "start": 0.88,
+     "text": "while"
+    },
+    "last_word": {
+     "end": 8.67,
+     "prob": 0.5850508213043213,
+     "start": 0.88,
+     "text": "while"
+    }
+   },
+   {
+    "file": "10245365873747218908.wav",
+    "lang": "hi",
+    "audio_s": 13.68,
+    "asr_s": 2.57,
+    "hyp": "Yah sambandhit hai lekin haam taur par ismen alpayan chhahli ki skin, touring ya mountain ear rang saamil nahin hoti hai. Jise khade ilaakon mein kiya jaata hai aur jiske lie bahut khadi iski aur boot ki zaroorat hoti hai.",
+    "roman": "Yah sambandhit hai lekin haam taur par ismen alpayan chhahli ki skin, touring ya mountain ear rang saamil nahin hoti hai. Jise khade ilaakon mein kiya jaata hai aur jiske lie bahut khadi iski aur boot ki zaroorat hoti hai.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.154
+    },
+    "roman_vs_ref": {
+     "wer": 0.421,
+     "cer": 0.127
+    },
+    "roman_loose": {
+     "wer": 0.289,
+     "cer": 0.098
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 40,
+    "first_word": {
+     "end": 0.32,
+     "prob": 0.9763848781585693,
+     "start": 0.0,
+     "text": "Yah"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9968335628509521,
+     "start": 13.67,
+     "text": "hai."
+    }
+   },
+   {
+    "file": "10286778291956788434.wav",
+    "lang": "hi",
+    "audio_s": 14.28,
+    "asr_s": 3.81,
+    "hyp": "�samparaashtra ke standing super g mein Australia ke mishal gaurle gyaarhavin sthaan par rahe, check pratiyogi aur drsht jaylinayak purushon ke sitting super g mein sol mein sthaan par rahe.",
+    "roman": "�samparaashtra ke standing super g mein Australia ke mishal gaurle gyaarhavin sthaan par rahe, check pratiyogi aur drsht jaylinayak purushon ke sitting super g mein sol mein sthaan par rahe.",
+    "native": {
+     "wer": 1.0,
+     "cer": 1.145
+    },
+    "roman_vs_ref": {
+     "wer": 0.571,
+     "cer": 0.247
+    },
+    "roman_loose": {
+     "wer": 0.536,
+     "cer": 0.211
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 30,
+    "first_word": {
+     "end": 2.52,
+     "prob": 0.6203585863113403,
+     "start": 0.0,
+     "text": "�samparaashtra"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9999644160270691,
+     "start": 14.27,
+     "text": "rahe."
+    }
+   },
+   {
+    "file": "10291152526359423424.wav",
+    "lang": "hi",
+    "audio_s": 12.9,
+    "asr_s": 2.34,
+    "hyp": "ayakshini France ko mukt kar diya tha aur Germany ki or badh rahe the.",
+    "roman": "ayakshini France ko mukt kar diya tha aur Germany ki or badh rahe the.",
+    "native": {
+     "wer": 1.0,
+     "cer": 0.859
+    },
+    "roman_vs_ref": {
+     "wer": 0.542,
+     "cer": 0.492
+    },
+    "roman_loose": {
+     "wer": 0.542,
+     "cer": 0.522
+    },
+    "ref_roman_kind": "translit(ref)",
+    "n_words": 14,
+    "first_word": {
+     "end": 4.69,
+     "prob": 0.30797284841537476,
+     "start": 0.0,
+     "text": "ayakshini"
+    },
+    "last_word": {
+     "end": 30.0,
+     "prob": 0.9971314072608948,
+     "start": 12.89,
+     "text": "the."
+    }
+   }
+  ]
+ }
+}

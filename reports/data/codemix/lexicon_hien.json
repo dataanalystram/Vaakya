@@ -1,0 +1,9 @@
+{
+ "clips": 400,
+ "audio_min": 39.9,
+ "speed_x_rt": 29.8,
+ "english_words": 1413,
+ "english_recall_roman_captions": 0.631,
+ "english_recall_romanizer_only": 1.0,
+ "top_romanizer_misses": []
+}

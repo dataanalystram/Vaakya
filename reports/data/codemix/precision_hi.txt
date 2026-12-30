@@ -1,0 +1,27 @@
+hi: untagged words 6962, spelled English 37 (0.53%)
+  इस्कूल -> school (plain iskul) x4
+  डिज़िलॉकर -> digilocker (plain dizilokar) x3
+  यूज़ -> use (plain yooz) x2
+  ट्रांसफ़र -> transfer (plain transafar) x2
+  नम्बर -> number (plain nambar) x2
+  पी -> P (plain pi) x2
+  डॉक्टर्स -> doctors (plain doktars) x2
+  फ़ोटोग्राफी -> photography (plain fotographi) x2
+  प्लाटों -> ploton (plain platon) x1
+  वॉल -> wall (plain vol) x1
+  रिफ़ंड -> refund (plain rifand) x1
+  पॉलिसीज़ -> policies (plain polisiz) x1
+  डी -> D (plain di) x1
+  टी -> T (plain ti) x1
+  सिज़र्स -> scissors (plain sizars) x1
+  परचेज़ -> purchase (plain parchez) x1
+  फ़ोटो -> photo (plain foto) x1
+  फ़ोटोज -> photos (plain fotoj) x1
+  एक्सेसरीज़ -> accessories (plain eksesriz) x1
+  फ़ोन -> phone (plain fon) x1
+  फ़ाइनैन्स -> finance (plain fainains) x1
+  सैलून -> salon (plain sailun) x1
+  फ़ोर -> four (plain for) x1
+  फ़्लोर -> floor (plain flor) x1
+  फ़ोनपे -> phonepe (plain fonpe) x1
+  फ़िल्टर -> filter (plain filtar) x1

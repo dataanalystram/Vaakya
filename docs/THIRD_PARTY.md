@@ -1289,3 +1289,11 @@ Direct devDependencies: `@playwright/test`, `@testing-library/react`, `@types/no
 | zod | 4.6.7 | MIT |  |
 | zod-validation-error | 4.0.2 | MIT |  |
 | zwitch | 2.0.4 | MIT | yes |
+
+## IndicVoices (code-mixed lexicon data)
+
+- `engine/crates/vaakya-core/src/translit/mined/*` are derived word lists (native spelling to English spelling, and
+  frequent native words) computed from the transcript tags of AI4Bharat IndicVoices train
+  (https://huggingface.co/datasets/ai4bharat/IndicVoices), CC BY 4.0. Javed et al., "IndicVoices: Towards building an
+  Inclusive Multilingual Speech Dataset for Indian Languages", Findings of ACL 2024. No audio is redistributed.
+- Evaluation only (not shipped): IndicVoices valid (CC BY 4.0) and MUCS 2021 sub-task 2 test (OpenSLR SLR104, CC BY-SA 4.0).

@@ -19,7 +19,7 @@ mod loanwords;
 mod urdu;
 
 pub use lexicon::size as lexicon_size;
-pub use loanwords::english_lexicon_size;
+pub use loanwords::{english_lexicon_size, mined_lexicon_size};
 
 use serde::{Deserialize, Serialize};
 

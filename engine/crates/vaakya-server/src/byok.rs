@@ -298,3 +298,62 @@ fn run_text(r: TextReq) -> Result<serde_json::Value, (&'static str, String)> {
         Err(("provider_failed", errors.join("; ")))
     }
 }
+
+/// A transcript the user's device already fetched (no ASR runs on the server, no key here).
+pub struct DeviceAsr {
+    label: String,
+    tr: vaakya_core::Transcript,
+    pub needs_alignment: bool,
+}
+
+impl DeviceAsr {
+    pub fn from_request(
+        d: &crate::jobs::DeviceTranscript,
+        language: Option<&str>,
+    ) -> Result<Self, String> {
+        match d.provider.as_str() {
+            "elevenlabs" => {
+                if !d.raw.is_object() {
+                    return Err("device transcript is not a JSON object".into());
+                }
+                let dur = d
+                    .raw
+                    .get("words")
+                    .and_then(serde_json::Value::as_array)
+                    .and_then(|a| a.last())
+                    .and_then(|w| w.get("end"))
+                    .and_then(serde_json::Value::as_f64)
+                    .unwrap_or(0.0);
+                let p = vaakya_providers::elevenlabs::parse(&d.raw, dur, language.unwrap_or(""));
+                if p.transcript.words.is_empty() {
+                    return Err("device transcript has no words".into());
+                }
+                Ok(Self {
+                    label: "device:elevenlabs".into(),
+                    tr: p.transcript,
+                    needs_alignment: p.needs_alignment,
+                })
+            }
+            other => Err(format!(
+                "device transcripts from '{other}' are not supported"
+            )),
+        }
+    }
+
+    pub fn label(&self) -> &str {
+        &self.label
+    }
+}
+
+impl Asr for DeviceAsr {
+    fn name(&self) -> &str {
+        &self.label
+    }
+    fn transcribe(
+        &self,
+        _pcm: &[f32],
+        _opts: &vaakya_asr::AsrOptions,
+    ) -> Result<vaakya_core::Transcript, vaakya_asr::AsrError> {
+        Ok(self.tr.clone())
+    }
+}

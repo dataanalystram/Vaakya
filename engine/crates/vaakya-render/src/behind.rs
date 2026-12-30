@@ -2,13 +2,15 @@
 //! matte (`vaakya-matte`, MODNet) runs on captioned frames, and caption pixels are hidden where the person is in
 //! front. The video itself still goes through the normal ffmpeg overlay, so with the option off nothing changes.
 
+#[cfg(not(feature = "matte"))]
 use std::path::Path;
 
+#[cfg(not(feature = "matte"))]
 use crate::video::{RenderError, RenderRequest};
 
 /// Hide caption pixels behind the person on a straight-alpha RGBA overlay: `a' = a * (255 - p) / 255`.
 pub fn mask_straight(rgba: &mut [u8], person: &[u8]) {
-    for (px, &p) in rgba.chunks_exact_mut(4).zip(person) {
+    for (px, &p) in rgba.as_chunks_mut::<4>().0.iter_mut().zip(person) {
         if p != 0 && px[3] != 0 {
             px[3] = ((px[3] as u32 * (255 - p as u32) + 127) / 255) as u8;
         }

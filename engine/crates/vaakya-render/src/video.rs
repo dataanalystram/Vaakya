@@ -656,7 +656,8 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
     }
     drop(stdin);
     let matted = behind.as_ref().map(|b| b.matted).unwrap_or(0);
-    drop(behind);
+    #[allow(clippy::drop_non_drop)]
+    drop(behind); // stops the matte decoder before waiting on the encoder
     let status = child.wait()?;
     let log = std::fs::read_to_string(&log_path).unwrap_or_default();
     if !status.success() || write_err.is_some() {
@@ -689,6 +690,7 @@ pub fn render(db: &FontDb, req: &RenderRequest) -> Result<RenderReport, RenderEr
     })
 }
 
+#[cfg(feature = "matte")]
 pub(crate) fn fit_filter_pub(fit: Fit, w: u32, h: u32, bg: Rgba) -> String {
     fit_filter(fit, w, h, bg)
 }

@@ -25,3 +25,14 @@ Photos (CC0, Wikimedia Commons, not committed): "Black bearded man smiling, 2442
 
 Limits: still photos with synthetic jitter, not real talking-head video yet; ~0.4 s per matted frame at 320 on 2 vCPU,
 so the renderer mattes only frames that carry a caption and every 2nd frame by default.
+
+## End to end through the renderer (tests/behind_subject.rs, `--features matte`)
+
+2 s clip made from glasses.jpg with a slow drift, 720x900 (4:5), 30 fps, caption "BEHIND THE SPEAKER" across the face:
+- off: 60 frames, 56 with captions, 0 matted, 1.6 s render.
+- on: 60 frames, 56 with captions, 28 matted (every 2nd captioned frame), 17.2 s render on 2 shared vCPU.
+- At t = 1 s, 9,736 pixels changed (1.5 % of the frame) and 98.6 % of them lie on the person matte. render-behind-off.jpg / render-behind-on.jpg.
+- Option off is byte-identical to before: golden hashes (presets JSON, 5 preset stills, raw frames, decoded burn-in MP4) recorded before the change and still pass.
+
+Known limit: every person in frame is "in front" (the woman behind the speaker also covers part of "THE"); a main-subject-only mode
+(largest connected matte region) is a follow-up.

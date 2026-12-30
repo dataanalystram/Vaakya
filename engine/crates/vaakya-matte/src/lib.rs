@@ -212,7 +212,7 @@ pub fn mean_abs_diff(a: &[f32], b: &[f32]) -> f32 {
 /// Hide caption pixels behind the person: premultiplied RGBA caption overlay, alpha map at the same size.
 /// Each caption pixel is scaled by `(255 - a_person) / 255`, which keeps premultiplication valid.
 pub fn mask_overlay_premul(rgba: &mut [u8], person: &[u8]) {
-    for (px, &a) in rgba.chunks_exact_mut(4).zip(person) {
+    for (px, &a) in rgba.as_chunks_mut::<4>().0.iter_mut().zip(person) {
         if a == 0 || px[3] == 0 {
             continue;
         }

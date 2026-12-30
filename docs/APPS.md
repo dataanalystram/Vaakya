@@ -134,7 +134,7 @@ npm install                     # installs @tauri-apps/cli v2
 ./scripts/sync-product-name.sh  # only after a rename
 ```
 Optional env at build time: `VAAKYA_WEB_URL=https://…`, `VAAKYA_ENTITLEMENT_PUBKEY=<64 hex>`.
-Cargo features: default `local-asr` (whisper.cpp). Add `--features indic-onnx` on desktop for
+Cargo features: `local-asr` (whisper.cpp) is passed by the desktop scripts (`npm run build`); it is not a default so Android builds without the C++ toolchain. Add `--features indic-onnx` on desktop for
 IndicConformer (needs `ORT_DYLIB_PATH` at run time). Engine needs at build time: `cmake`, a C/C++
 toolchain and `libclang` (whisper-rs-sys bindgen; set `LIBCLANG_PATH` if it isn't found).
 

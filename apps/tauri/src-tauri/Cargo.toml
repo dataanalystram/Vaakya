@@ -23,7 +23,8 @@ name = "vaakya_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [features]
-default = ["local-asr"]
+# no default: desktop builds pass --features local-asr (package.json); the first Android build has no on-device ASR
+default = []
 # whisper.cpp on device (vaakya-asr `whisper`). Metal is switched on for Apple targets below.
 local-asr = ["vaakya-asr/whisper", "dep:whisper-rs"]
 # IndicConformer via ONNX Runtime (desktop only; needs ORT_DYLIB_PATH at run time). Off by default.

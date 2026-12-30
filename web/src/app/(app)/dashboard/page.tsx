@@ -58,23 +58,23 @@ function Dashboard() {
 
         <div className="grid c3" style={{ margin: '20px 0 28px' }} data-tour="meters">
           <div className="card">
-            {m ? <Meter label="Minutes (captions + Auto Trim)" used={m.grantedSeconds - m.seconds} total={m.grantedSeconds} testid="meter-minutes" /> : <p className="muted">…</p>}
+            {m ? <Meter label="Minutes" used={m.grantedSeconds - m.seconds} total={m.grantedSeconds} empty={u.emailVerified ? "No minutes left. Top up on Plans." : "Locked until you confirm your email."} testid="meter-minutes" /> : <p className="muted">…</p>}
             <p className="hint" style={{ marginBottom: 0 }}>
-              One allowance for everything. {m?.nextExpiry ? `Resets ${new Date(m.nextExpiry).toLocaleDateString()}.` : ''}
+              Captions and Auto Trim share one allowance. {m?.nextExpiry ? `Resets ${new Date(m.nextExpiry).toLocaleDateString()}.` : ''}
             </p>
           </div>
           <div className="card">
-            {summary ? <Meter label="Cloud storage" used={summary.storage.usedBytes} total={summary.storage.quotaBytes} unit="bytes" testid="meter-storage" /> : <p className="muted">…</p>}
+            {summary ? <Meter label="Cloud storage" used={summary.storage.usedBytes} total={summary.storage.quotaBytes} unit="bytes" show="used" testid="meter-storage" /> : <p className="muted">…</p>}
             <p className="hint" style={{ marginBottom: 0 }}>Uploaded media is kept {summary?.storage.retentionDays ?? '–'} days, then removed. Your captions and edits stay.</p>
           </div>
           <div className="card">
-            {summary ? <Meter label="Cloud exports (up to 1080p30)" used={summary.cloudExport.grantedSeconds - summary.cloudExport.seconds} total={summary.cloudExport.grantedSeconds} testid="meter-export" /> : <p className="muted">…</p>}
-            <p className="hint" style={{ marginBottom: 0 }}>4K and 60 fps export on your own device with the desktop app.</p>
+            {summary ? <Meter label="Cloud exports" used={summary.cloudExport.grantedSeconds - summary.cloudExport.seconds} total={summary.cloudExport.grantedSeconds} testid="meter-export" /> : <p className="muted">…</p>}
+            <p className="hint" style={{ marginBottom: 0 }}>Up to 1080p30 in the cloud. 4K and 60 fps export on your own device with the desktop app.</p>
           </div>
         </div>
 
         <div className="row" style={{ marginBottom: 8 }}>
-          <h2 className="vk-serif grow" style={{ fontSize: 30, margin: 0 }}>
+          <h2 className="section-title grow">
             Projects
           </h2>
           <a className="btn sm" href="/plans" data-testid="get-minutes">
@@ -132,7 +132,7 @@ function Dashboard() {
         </div>
 
         <div className="row" style={{ margin: '28px 0 8px' }} id="devices">
-          <h2 className="vk-serif grow" style={{ fontSize: 30, margin: 0 }}>
+          <h2 className="section-title grow">
             Signed-in devices
           </h2>
           <span className="faint">

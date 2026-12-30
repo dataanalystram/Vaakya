@@ -36,8 +36,11 @@ function NewProject() {
   const [summary, setSummary] = useState<any>(null)
   const [deviceKey, setDeviceKey] = useState<string | null>(null)
   const [useDevice, setUseDevice] = useState(false)
+  const [premium, setPremium] = useState<{ available: boolean; multiplier: number } | null>(null)
+  const [best, setBest] = useState(false)
   useEffect(() => {
     api('me/summary').then(setSummary).catch(() => {})
+    api('engine/premium').then(setPremium).catch(() => {})
     deviceKeyInfo('elevenlabs')
       .then((i) => {
         setDeviceKey(i?.masked ?? null)
@@ -101,7 +104,7 @@ function NewProject() {
         device = { provider: 'elevenlabs', raw }
       }
       const transcribe = () =>
-        api(`engine/projects/${id}/transcribe`, { method: 'POST', ...(device ? { body: { device_transcript: device } } : {}) }).catch((e) => toast(`Captions: ${(e as Error).message}`, 'error'))
+        api(`engine/projects/${id}/transcribe`, { method: 'POST', body: device ? { device_transcript: device } : { quality: best && premium?.available && !ownKey ? 'best' : 'standard' } }).catch((e) => toast(`Captions: ${(e as Error).message}`, 'error'))
       if (audio) {
         setMsg('Uploading the audio for captions…')
         const a = await resumableUpload(audio, { kind: 'audio', signal, onProgress: (p) => setAudioPct(Math.round((p.sent / p.total) * 100)) })
@@ -220,6 +223,12 @@ function NewProject() {
                 <label className="row" style={{ gap: 8, marginTop: 8, fontSize: 14 }} data-testid="use-device-key">
                   <input type="checkbox" checked={useDevice} onChange={(e) => setUseDevice(e.target.checked)} />
                   Use my ElevenLabs key on this device ({deviceKey}). The key never leaves this browser.
+                </label>
+              )}
+              {!ownKey && (
+                <label className="row" style={{ gap: 8, marginTop: 8, fontSize: 14, opacity: premium?.available ? 1 : 0.55 }} data-testid="best-accuracy" title={premium?.available ? undefined : 'Coming soon'}>
+                  <input type="checkbox" checked={best && Boolean(premium?.available)} disabled={!premium?.available} onChange={(e) => setBest(e.target.checked)} />
+                  Best accuracy (ElevenLabs Scribe) — uses {premium?.multiplier ?? 2}× minutes.{!premium?.available && ' Coming soon.'}
                 </label>
               )}
             </div>

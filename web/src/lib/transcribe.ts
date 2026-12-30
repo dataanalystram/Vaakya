@@ -1,6 +1,7 @@
 import path from 'node:path'
 import type { Payload } from 'payload'
 import { debitJob, minutesLeft, poolLeft } from './minutes'
+import { PREMIUM_MULTIPLIER, PREMIUM_PROVIDER, premiumProvider } from './premium'
 import { userAsrProvider, userProviders } from './byok/route'
 import { EngineClient } from './engine'
 import { byokProviderFor, routingOf } from './routing'
@@ -31,7 +32,7 @@ export function checkDeviceTranscript(v: unknown): DeviceTranscript {
   return { provider: 'elevenlabs', raw: { words, language_code: typeof d.raw.language_code === 'string' ? d.raw.language_code.slice(0, 8) : undefined } }
 }
 
-export async function startTranscription(payload: Payload, projectId: string | number, engine = new EngineClient(), device?: DeviceTranscript) {
+export async function startTranscription(payload: Payload, projectId: string | number, engine = new EngineClient(), device?: DeviceTranscript, quality: 'standard' | 'best' = 'standard') {
   const project = await payload.findByID({ collection: 'projects', id: projectId, depth: 1, overrideAccess: true })
   const media = project.media as { filename?: string } | null
   const upload = project.upload as { enginePath?: string; status?: string } | null
@@ -48,8 +49,12 @@ export async function startTranscription(payload: Payload, projectId: string | n
   // than transcription (engine JobRequest.providers; matched by name/kind)
   const providers = await userProviders({ payload }, ownerId)
   const byok = Boolean(own || device)
+  // Best accuracy (hosted ElevenLabs key) only when the user is not on their own key; costs PREMIUM_MULTIPLIER× minutes
+  const premium = !byok && quality === 'best' ? premiumProvider() : null
   const left = byok ? await poolLeft(payload, ownerId, 'byok') : await minutesLeft(payload, ownerId)
   if (left.seconds <= 0) throw new InsufficientMinutes(byok ? 'own-key fair-use limit reached this month' : 'no minutes left')
+  const quotaSecs = premium ? Math.floor(left.seconds / PREMIUM_MULTIPLIER) : left.seconds
+  if (quotaSecs <= 0) throw new InsufficientMinutes('not enough minutes for best accuracy')
 
   let mediaPath = project.engineMediaPath as string | null
   if (!mediaPath && audio?.enginePath && audio.status === 'complete') mediaPath = audio.enginePath
@@ -65,17 +70,17 @@ export async function startTranscription(payload: Payload, projectId: string | n
     script: (project.script as 'native' | 'roman' | 'both') || 'native',
     trim: project.autoTrim ? {} : null,
     // one shared pool: captions and trim of the same job are charged once (lib/minutes.ts debitJob)
-    quota: { caption_seconds: left.seconds, trim_seconds: left.seconds, translit_seconds: left.seconds },
-    idempotency_key: `project:${projectId}:${project.updatedAt}${device ? ':device' : ''}`,
+    quota: { caption_seconds: quotaSecs, trim_seconds: quotaSecs, translit_seconds: quotaSecs },
+    idempotency_key: `project:${projectId}:${project.updatedAt}${device ? ':device' : premium ? ':premium' : ''}`,
     routing, // engine RoutingProfile (vaakya-providers routing.rs); ignored by engines that predate it
     providers,
-    ...(own ? { provider: { kind: own.provider, base_url: own.baseUrl, api_key: own.key, model: own.model } } : {}),
+    ...(own ? { provider: { kind: own.provider, base_url: own.baseUrl, api_key: own.key, model: own.model } } : premium ? { provider: premium } : {}),
     ...(device ? { device_transcript: device } : {}),
   } as never)
   await payload.update({
     collection: 'projects',
     id: projectId,
-    data: { status: 'queued', engineJobId: job.id, engineMediaPath: mediaPath, error: null, asrProvider: device ? 'device:elevenlabs' : own ? own.provider : 'vaakya' },
+    data: { status: 'queued', engineJobId: job.id, engineMediaPath: mediaPath, error: null, asrProvider: device ? 'device:elevenlabs' : own ? own.provider : premium ? PREMIUM_PROVIDER : 'vaakya' },
     overrideAccess: true,
   })
   return job.id
@@ -88,7 +93,9 @@ export async function syncProject(payload: Payload, projectId: string | number, 
   const job = await engine.getJob(project.engineJobId)
   const ownerId = project.owner as string | number
   if (job.status === 'done' && job.result) {
-    await debitJob(payload, ownerId, job.result.usage, project.asrProvider && project.asrProvider !== 'vaakya' ? 'byok' : 'minutes')
+    const prem = project.asrProvider === PREMIUM_PROVIDER
+    const usage = prem ? job.result.usage.map((u) => ({ ...u, billed_seconds: u.billed_seconds * PREMIUM_MULTIPLIER })) : job.result.usage
+    await debitJob(payload, ownerId, usage, project.asrProvider && project.asrProvider !== 'vaakya' && !prem ? 'byok' : 'minutes')
     return payload.update({
       collection: 'projects',
       id: projectId,

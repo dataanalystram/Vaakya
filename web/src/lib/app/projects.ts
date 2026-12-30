@@ -9,6 +9,7 @@
 import type { PayloadRequest } from 'payload'
 import { EngineClient, type EngineWord } from '../engine'
 import { CLOUD_EXPORT_MAX, limitsFor } from '../storage'
+import { PREMIUM_MULTIPLIER, premiumAvailable, PremiumUnavailable } from '../premium'
 import { debitExport, poolLeft } from '../minutes'
 import { checkDeviceTranscript, InsufficientMinutes, startTranscription, syncProject } from '../transcribe'
 import { readBody, reply } from '../auth/endpoints'
@@ -101,6 +102,10 @@ export async function checkExportAllowed(req: PayloadRequest, userId: string | n
 }
 
 export const projectEndpoints = [
+  wrap('get', '/engine/premium', async (req) => {
+    userOf(req)
+    return reply(200, { available: premiumAvailable(), multiplier: PREMIUM_MULTIPLIER, provider: 'ElevenLabs Scribe' })
+  }),
   wrap('get', '/engine/styles', async (req) => {
     userOf(req)
     return reply(200, await engine().styles(q(req).get('q') ?? ''))
@@ -137,9 +142,11 @@ export const projectEndpoints = [
       }
     }
     try {
-      const jobId = await startTranscription(req.payload, p.id, undefined, device)
+      const quality = (b as Record<string, unknown>)?.quality === 'best' ? 'best' : 'standard'
+      const jobId = await startTranscription(req.payload, p.id, undefined, device, quality)
       return reply(202, { jobId })
     } catch (e) {
+      if (e instanceof PremiumUnavailable) return reply(503, { error: e.message, code: 'premium-off' })
       if (e instanceof InsufficientMinutes) return reply(402, { error: "You're out of minutes. Top up or upgrade to keep going.", upgrade: true })
       const m = String((e as Error)?.message ?? '')
       if (m === 'project has no media') throw new HttpError(409, 'Upload a video or audio file first.')

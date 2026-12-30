@@ -64,8 +64,25 @@ fn matte_real_photos() {
         }
         let ms = t.elapsed().as_secs_f32() * 1000.0 / runs as f32;
         let alpha = upscale(&small, iw, ih, w, h);
-        // Person is centred in every test photo: centre box should be mostly person, top corners background.
-        let centre = region_mean(&alpha, w, h, 0.40, 0.35, 0.60, 0.65);
+        // Fast tier: short side 320 (what the renderer uses by default), same frame.
+        let (fw, fh) = infer_size(w, h, 320);
+        let fast = models.entry((fw, fh)).or_insert_with(|| Matte::load(&model, fw, fh).expect("load model"));
+        let _ = fast.alpha_small(img.as_raw(), w, h).unwrap();
+        let t = Instant::now();
+        let fsmall = fast.alpha_small(img.as_raw(), w, h).unwrap();
+        let fast_ms = t.elapsed().as_secs_f32() * 1000.0;
+        let falpha = upscale(&fsmall, fw, fh, w, h);
+        let agree = alpha.iter().zip(&falpha).filter(|(a, b)| (**a >= 128) == (**b >= 128)).count() as f32 / alpha.len() as f32;
+        let m = models.get(&(iw, ih)).unwrap();
+        let name = f.file_stem().unwrap().to_string_lossy().to_string();
+        // Hand-marked face/chest box per photo (fractions of the frame); centred box for the rest. Top corners are
+        // background in every photo.
+        let (bx0, by0, bx1, by1) = match name.as_str() {
+            "headphones" => (0.25, 0.35, 0.40, 0.60),
+            "glasses" => (0.32, 0.40, 0.50, 0.70),
+            _ => (0.40, 0.35, 0.60, 0.65),
+        };
+        let centre = region_mean(&alpha, w, h, bx0, by0, bx1, by1);
         let tl = region_mean(&alpha, w, h, 0.0, 0.0, 0.12, 0.12);
         let tr = region_mean(&alpha, w, h, 0.88, 0.0, 1.0, 0.12);
         let corners = (tl + tr) / 2.0;
@@ -97,10 +114,9 @@ fn matte_real_photos() {
         }
         let fr_raw = raw_diffs.iter().sum::<f32>() / raw_diffs.len() as f32;
         let fr_sm = smooth_diffs.iter().sum::<f32>() / smooth_diffs.len() as f32;
-        let name = f.file_stem().unwrap().to_string_lossy().to_string();
-        let ok = centre > 0.8 && corners < 0.2 && fr_sm <= fr_raw + 1e-6;
+        let ok = centre > 0.8 && corners < 0.2 && fr_sm <= fr_raw + 1e-6 && agree > 0.95;
         eprintln!(
-            "{name:<12} {w}x{h} infer {iw}x{ih}: {ms:7.1} ms  centre {centre:.3}  corners {corners:.3}  flicker raw {fr_raw:.4} smoothed {fr_sm:.4}  {}",
+            "{name:<12} {w}x{h} infer {iw}x{ih}: {ms:7.1} ms  fast320 {fast_ms:6.1} ms agree {agree:.3}  centre {centre:.3}  corners {corners:.3}  flicker raw {fr_raw:.4} smoothed {fr_sm:.4}  {}",
             if ok { "PASS" } else { "FAIL" }
         );
         if ok {

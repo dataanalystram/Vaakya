@@ -45,7 +45,7 @@ pub fn infer_size(w: u32, h: u32, short: u32) -> (u32, u32) {
     }
 }
 
-type Plan = SimplePlan<TypedFact, Box<dyn TypedOp>, Graph<TypedFact, Box<dyn TypedOp>>>;
+type Plan = std::sync::Arc<TypedRunnableModel>;
 
 /// A loaded MODNet optimised for one inference size.
 pub struct Matte {
@@ -104,7 +104,7 @@ impl Matte {
             .map_err(|e| MatteError::Model(e.to_string()))?
             .into();
         let out = self.plan.run(tvec!(t.into()))?;
-        let a = out[0].to_array_view::<f32>()?;
+        let a = out[0].to_plain_array_view::<f32>()?;
         let flat: Vec<f32> = a.iter().map(|v| v.clamp(0.0, 1.0)).collect();
         if flat.len() != plane {
             return Err(MatteError::Model(format!("unexpected output size {} (want {plane})", flat.len())));

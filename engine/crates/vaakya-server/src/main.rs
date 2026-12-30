@@ -81,6 +81,8 @@ fn load_asr(kind: &str) -> anyhow::Result<Arc<dyn Asr>> {
             let threads = env("VAAKYA_THREADS", "2").parse().unwrap_or(2);
             Ok(Arc::new(vaakya_asr::TinyAsr::load_dir(&dir, threads)?))
         }
-        other => anyhow::bail!("VAAKYA_ASR={other} is not built into this engine (features: whisper, tinyasr)"),
+        other => anyhow::bail!(
+            "VAAKYA_ASR={other} is not built into this engine (features: whisper, tinyasr)"
+        ),
     }
 }

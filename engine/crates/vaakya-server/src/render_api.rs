@@ -83,6 +83,10 @@ pub struct RenderJobRequest {
     pub entitlements: Entitlements,
     #[serde(default)]
     pub duration: Option<f64>,
+    /// Captions behind the speaker (MP4 burn-in; engine built with the `matte` feature, model in
+    /// VAAKYA_MATTE_MODEL). Ignored with a warning by engines without it.
+    #[serde(default)]
+    pub behind_subject: bool,
     #[serde(default)]
     pub idempotency_key: Option<String>,
     /// Remote media instead of `media_path` (presigned R2 GET / app URL). Signed requests only.
@@ -317,6 +321,8 @@ impl AppState {
                 trim: r.trim.clone(),
                 entitlements: r.entitlements,
                 duration: r.duration,
+                behind_subject: r.behind_subject,
+                ..RenderRequest::default()
             };
             let rep = video::render(fonts, &req).map_err(|e| e.to_string())?;
             Ok((rep, file))

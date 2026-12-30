@@ -48,7 +48,7 @@ def main():
     HR = open(hrom).read().split("\n")
     RR = open(rrom).read().split("\n")  # one line per manifest row in manifest order: romanized tagged native words
     rr = {mid: RR[i].split("\t") if i < len(RR) else [] for i, mid in enumerate(M)}
-    native_mixed = all(m.get("scenario") == "tutorial" for m in M.values())  # MUCS refs mix scripts
+    native_mixed = all(m.get("scenario") in ("tutorial", "youtube") for m in M.values())  # refs mix scripts
     E = N = hits = tot = rhits = 0
     au = asr_s = 0.0
     miss = collections.Counter()

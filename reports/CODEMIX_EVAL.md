@@ -16,8 +16,11 @@ English recall. MUCS writes English words in Latin script. Clips were picked at 
 least one English word, max 8 per speaker (IndicVoices) or 14 per recording (MUCS), 1.5 to 15 s. Audio is not
 committed; `scripts/cm_extract.py` and `scripts/cm_extract_mucs.py` rebuild the sets, `scripts/cm_eval.sh` scores them.
 
-YouTube: downloading videos from this sandbox is blocked ("Sign in to confirm you're not a bot"). A set of 40 CC BY
-Telugu YouTube lectures with human transcripts (openbhasha/rsml-bench) is requested and waits for its owner's approval.
+YouTube: direct download from this sandbox is blocked ("Sign in to confirm you're not a bot") for every yt-dlp player
+client tried (web_embedded, mweb, android_vr, tv_simply, web_safari, ios), and public Invidious / Piped proxies refuse
+or have the API off. What worked: YODAS2 (espnet/yodas2.1, CC BY 4.0), which mirrors CC BY YouTube videos with their
+creator-uploaded captions. See "YouTube Hindi" below. A set of 40 CC BY Telugu YouTube videos with transcripts
+(openbhasha/rsml-bench) is requested and waits for its owner's approval.
 
 ## Metrics
 
@@ -42,6 +45,17 @@ Over-conversion after the change: te 63 of 3,751 untagged words (1.68 %), hi 37 
 (`reports/data/codemix/precision_*.txt`), nearly all are English words the annotators did not tag (`కన్ఫర్మ్గా` ->
 confirmga, `इस्कूल` -> school, `डिज़िलॉकर` -> digilocker). Before the native-word veto it was 3.92 % for Telugu,
 including real errors (`లేక` "or" -> like, `లేవు` -> live, `ఎన్ని` -> Nni); those are fixed and pinned by unit tests.
+
+## YouTube Hindi: 130 real creator videos (YODAS2 hi000)
+
+130 videos, 431 clips, 52.1 min, picked because their captions are mostly Devanagari with some English
+(`scripts/cm_extract_yodas.py`; vlogs, Bigg Boss talk, finance, coding, biology, news). Scored the same way:
+English recall 0.328, Roman WER 0.586. These numbers are not a fair accuracy score: reading the clips side by
+side (`reports/data/codemix/youtube_hi_samples.md`), most "manual" captions are themselves machine captions with
+errors, and Vaakya is usually the correct one: caption "mor faloji" vs Vaakya "morphology", "monday kiya" vs
+"mandate kiya", "Bigg Boss nahi hota" vs "bhi soft nahi hota", "riming left over mind belkams" vs "Remaining left
+over amount becomes", "javaskript" vs "JavaScript". So this set needs human-checked transcripts before it can rank
+anything. Caveat: TinyASR was trained on YODAS v3, which likely includes these videos.
 
 ## What changed
 

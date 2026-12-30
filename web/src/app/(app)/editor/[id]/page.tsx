@@ -8,6 +8,7 @@ import { LanguagePicker } from '../../_ui/lang-picker'
 import { resumableUpload } from '../../_ui/upload'
 import { layout, normalizeTimeline, REASON, splitAt, toLines, uid, type Clip, type Timeline, type Track, type Word } from '../../_ui/editor-model'
 import { langByCode } from '@/lib/languages'
+import { retimeRange } from '../../_ui/retime'
 
 type Project = Record<string, any> & { id: number | string; title: string }
 type Tool = 'captions' | 'style' | 'font' | 'text' | 'music' | 'trim' | 'ai' | 'canvas'
@@ -369,6 +370,16 @@ function CaptionsPanel(props: {
 }) {
   const { p, words, lines, activeIdx, sel, setSel, seek, commit, romanView, setRomanView, captioning, busy, run } = props
   const [editing, setEditing] = useState<number | null>(null)
+  const cancelEdit = useRef(false)
+  const [editLine, setEditLine] = useState<{ li: number; text: string } | null>(null)
+  /** Replace one caption line's text and re-time it: untouched words keep their times. */
+  const retimeLine = (l: { idx: number[] }, text: string) => {
+    const first = l.idx[0]
+    const last = l.idx[l.idx.length - 1]
+    if (text.trim().split(/\s+/).join(' ') === l.idx.map((k) => words[k].text).join(' ')) return
+    commit(retimeRange(words, first, last + 1, text) as Word[])
+    setSel(null)
+  }
   const lang = langByCode(p.language)
   const romanOk = !p.language || lang?.roman
   const w = sel !== null ? words[sel] : null
@@ -473,11 +484,55 @@ function CaptionsPanel(props: {
       <div className="col" style={{ gap: 4 }} data-testid="caption-lines">
         {lines.map((l, li) => (
           <div className="seg-line" key={li}>
-            <div className="t">
+            <div className="t row" style={{ gap: 4, alignItems: 'center' }}>
               <button className="btn sm ghost" style={{ height: 22, padding: '0 6px' }} onClick={() => seek(l.start)}>
                 {fmtTime(l.start)}
               </button>
+              {editLine?.li !== li && (
+                <button
+                  className="btn sm ghost"
+                  style={{ height: 22, padding: '0 6px' }}
+                  onClick={() => (setEditing(null), setEditLine({ li, text: l.idx.map((k) => words[k].text).join(' ') }))}
+                  aria-label="Edit line text"
+                  data-testid="line-edit"
+                  data-help="Edit the whole line; timings adapt to your words"
+                >
+                  Edit
+                </button>
+              )}
             </div>
+            {editLine?.li === li ? (
+              <div className="col" style={{ gap: 4 }}>
+                <textarea
+                  autoFocus
+                  rows={2}
+                  value={editLine.text}
+                  onChange={(e) => setEditLine({ li, text: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      e.preventDefault()
+                      setEditLine(null)
+                    }
+                    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                      e.preventDefault()
+                      retimeLine(l, editLine.text)
+                      setEditLine(null)
+                    }
+                  }}
+                  aria-label="Line text"
+                  data-testid="line-input"
+                  style={{ width: '100%', resize: 'vertical' }}
+                />
+                <div className="row" style={{ gap: 4 }}>
+                  <button className="btn sm primary" onClick={() => (retimeLine(l, editLine.text), setEditLine(null))} data-testid="line-save">
+                    Save
+                  </button>
+                  <button className="btn sm ghost" onClick={() => setEditLine(null)} data-testid="line-cancel">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
             <div className="cap-words">
               {l.idx.map((i) => (
                 <span
@@ -495,12 +550,17 @@ function CaptionsPanel(props: {
                       onBlur={(e) => {
                         const v = e.target.value.trim()
                         setEditing(null)
-                        if (!v) commit(words.filter((_, k) => k !== i))
-                        else if (v !== words[i].text) commit(words.map((x, k) => (k === i ? { ...x, text: v } : x)))
+                        if (cancelEdit.current) return void (cancelEdit.current = false)
+                        if (v === words[i].text) return
+                        // Several words typed into one chip split it; empty deletes it. The line is re-timed.
+                        retimeLine(l, l.idx.map((k) => (k === i ? v : words[k].text)).join(' '))
                       }}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
-                        if (e.key === 'Escape') setEditing(null)
+                        if (e.key === 'Escape') {
+                          cancelEdit.current = true
+                          ;(e.target as HTMLInputElement).blur()
+                        }
                       }}
                       data-testid="word-input"
                     />
@@ -512,10 +572,11 @@ function CaptionsPanel(props: {
                 </span>
               ))}
             </div>
+            )}
           </div>
         ))}
       </div>
-      {words.length > 0 && <p className="hint">Click a word to select it, double-click to fix the spelling. Timing nudges are in 50 ms steps.</p>}
+      {words.length > 0 && <p className="hint">Click a word to select it, double-click to fix it (type several words to split one), or Edit a whole line; timings adapt. Timing nudges are in 50 ms steps.</p>}
     </>
   )
 }

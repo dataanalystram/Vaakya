@@ -7,6 +7,7 @@ pub mod audio;
 pub mod config;
 pub mod export;
 pub mod metering;
+pub mod retime;
 pub mod segment;
 pub mod translit;
 pub mod trim;

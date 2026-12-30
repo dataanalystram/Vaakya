@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 use std::sync::Arc;
-use vaakya_asr::{Asr, FakeAsr, WhisperAsr};
+use vaakya_asr::{Asr, FakeAsr};
 use vaakya_server::{router, AppState, Config};
 
 fn env(k: &str, d: &str) -> String {
@@ -42,8 +42,7 @@ async fn main() -> anyhow::Result<()> {
             language: env("VAAKYA_FAKE_LANG", "en"),
         })
     } else {
-        let model = PathBuf::from(env("VAAKYA_MODEL", "./models/ggml-base.bin"));
-        Arc::new(WhisperAsr::load(&model)?)
+        load_asr(&env("VAAKYA_ASR", default_asr()))?
     };
     let st = AppState::start(cfg, asr)?;
     let bind = env("VAAKYA_BIND", "127.0.0.1:8787");
@@ -58,4 +57,30 @@ async fn main() -> anyhow::Result<()> {
         })
         .await?;
     Ok(())
+}
+
+fn default_asr() -> &'static str {
+    if cfg!(feature = "whisper") {
+        "whisper"
+    } else {
+        "tiny"
+    }
+}
+
+/// VAAKYA_ASR: `whisper` (VAAKYA_MODEL, ggml file) or `tiny` (VAAKYA_TINYASR_DIR, TinyASR packs; Indian languages).
+fn load_asr(kind: &str) -> anyhow::Result<Arc<dyn Asr>> {
+    match kind {
+        #[cfg(feature = "whisper")]
+        "whisper" => {
+            let model = PathBuf::from(env("VAAKYA_MODEL", "./models/ggml-base.bin"));
+            Ok(Arc::new(vaakya_asr::WhisperAsr::load(&model)?))
+        }
+        #[cfg(feature = "tinyasr")]
+        "tiny" => {
+            let dir = PathBuf::from(env("VAAKYA_TINYASR_DIR", "./models/tinyasr"));
+            let threads = env("VAAKYA_THREADS", "2").parse().unwrap_or(2);
+            Ok(Arc::new(vaakya_asr::TinyAsr::load_dir(&dir, threads)?))
+        }
+        other => anyhow::bail!("VAAKYA_ASR={other} is not built into this engine (features: whisper, tinyasr)"),
+    }
 }

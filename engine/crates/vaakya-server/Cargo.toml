@@ -8,9 +8,18 @@ license.workspace = true
 name = "vaakya-server"
 path = "src/main.rs"
 
+[features]
+default = ["whisper"]
+# whisper.cpp (C++ build) for world languages
+whisper = ["vaakya-asr/whisper"]
+# Telegram TinyASR (pure Rust): VAAKYA_ASR=tiny, packs in VAAKYA_TINYASR_DIR
+tinyasr = ["vaakya-asr/tinyasr"]
+# captions behind the speaker (MODNet, VAAKYA_MATTE_MODEL)
+matte = ["vaakya-render/matte"]
+
 [dependencies]
 vaakya-core = { path = "../vaakya-core" }
-vaakya-asr = { path = "../vaakya-asr" }
+vaakya-asr = { path = "../vaakya-asr", default-features = false }
 vaakya-render = { path = "../vaakya-render" }
 vaakya-providers = { path = "../vaakya-providers" }
 serde = { workspace = true }

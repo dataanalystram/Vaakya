@@ -172,3 +172,64 @@ fn captions_hide_behind_the_person() {
         100.0 * frac
     );
 }
+
+/// Editor export path: a timeline (video + music + caption lane with `behind_subject`) renders in two passes
+/// and the result differs from the in-front version only because the person now covers caption pixels.
+#[test]
+fn timeline_export_puts_captions_behind_the_person() {
+    use vaakya_render::timeline::{render_timeline, TimelineRequest};
+    let (Some(model), Some(photo)) = (
+        std::env::var_os("VAAKYA_MATTE_MODEL"),
+        std::env::var_os("VAAKYA_MATTE_PHOTO"),
+    ) else {
+        eprintln!("skip: VAAKYA_MATTE_MODEL / VAAKYA_MATTE_PHOTO not set");
+        return;
+    };
+    let _ = model; // the renderer reads VAAKYA_MATTE_MODEL itself on this path
+    let dir = tempfile::tempdir().unwrap();
+    let clip = dir.path().join("talk.mp4");
+    ffmpeg(&[
+        "-loop", "1", "-i", photo.to_str().unwrap(), "-f", "lavfi", "-i", "sine=f=330:d=2",
+        "-vf", "scale=720:-2,crop=iw-16:ih:8+6*sin(t*2):0,fps=30,format=yuv420p",
+        "-t", "2", "-c:v", "libx264", "-threads", "1", "-c:a", "aac", "-shortest", clip.to_str().unwrap(),
+    ]);
+    let music = dir.path().join("m.wav");
+    ffmpeg(&["-f", "lavfi", "-i", "sine=frequency=220:sample_rate=44100:duration=2", music.to_str().unwrap()]);
+    let db = FontDb::open_default().expect("font pack");
+    let mut outs = vec![];
+    for (k, on) in [false, true].into_iter().enumerate() {
+        let req: TimelineRequest = serde_json::from_value(serde_json::json!({
+            "timeline": { "aspect": "9:16", "tracks": [
+                {"kind": "video", "clips": [{"id": "v", "src": clip}]},
+                {"kind": "music", "clips": [{"src": music, "start": 0.0, "volume": 0.5}]},
+                {"kind": "caption", "caption": {
+                    "words": [{"text": "BEHIND", "start": 0.1, "end": 0.9}, {"text": "THE", "start": 0.9, "end": 1.3}, {"text": "SPEAKER", "start": 1.3, "end": 1.95}],
+                    "preset": "plain-speak",
+                    "overrides": { "font": { "size": 0.16 }, "position": { "y": 0.42, "max_width": 0.98, "safe_zone": false } },
+                    "behind_subject": on
+                }}
+            ]},
+            "export": { "container": "mp4", "codec": "h264", "resolution": 720, "fps": 30 },
+            "entitlements": { "max_height": 1080, "max_fps": 30, "watermark": false }
+        }))
+        .unwrap();
+        let out = dir.path().join(format!("tl{k}.mp4"));
+        let r = render_timeline(&db, &req, &out).unwrap();
+        eprintln!("timeline behind={on}: {}x{} warnings {:?}", r.width, r.height, r.warnings);
+        assert!(!r.warnings.iter().any(|w| w.contains("no frame needed")), "{:?}", r.warnings);
+        outs.push(out);
+    }
+    let a = frame_at(&outs[0], 1.0, None);
+    let b = frame_at(&outs[1], 1.0, None);
+    assert_eq!(a.len(), b.len());
+    let changed = a.chunks(3).zip(b.chunks(3)).filter(|(x, y)| x.iter().zip(y.iter()).any(|(p, q)| p.abs_diff(*q) > 40)).count();
+    eprintln!("pixels changed by behind-subject: {changed}");
+    assert!(changed > 500, "behind-subject made no visible difference ({changed} px)");
+    // audio survived both passes
+    let probe = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0"])
+        .arg(&outs[1])
+        .output()
+        .unwrap();
+    assert!(String::from_utf8_lossy(&probe.stdout).contains("audio"));
+}

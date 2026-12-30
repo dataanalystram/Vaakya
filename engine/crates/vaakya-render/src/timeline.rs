@@ -160,6 +160,10 @@ pub struct CaptionLane {
     pub segment: SegmentParams,
     #[serde(default)]
     pub delay_ms: i32,
+    /// Captions behind the speaker (MP4 only; engine built with the `matte` feature). The timeline is
+    /// rendered without captions first, then the captions are burned onto that video with the person in front.
+    #[serde(default)]
+    pub behind_subject: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -437,6 +441,91 @@ struct Input {
 }
 
 pub fn render_timeline(
+    db: &FontDb,
+    req: &TimelineRequest,
+    output: &Path,
+) -> Result<TimelineReport, RenderError> {
+    let lane = req
+        .timeline
+        .tracks
+        .iter()
+        .position(|t| {
+            t.kind == TrackKind::Caption
+                && !t.hidden
+                && t.caption.as_ref().is_some_and(|c| c.behind_subject && !c.words.is_empty())
+        });
+    let Some(lane) = lane else {
+        return render_timeline_inner(db, req, output);
+    };
+    if req.export.audio_only() || req.export.container != Container::Mp4 || req.export.codec != VideoCodec::H264 {
+        let mut rep = render_timeline_inner(db, req, output)?;
+        rep.warnings
+            .push("captions behind the speaker work only for MP4 (H.264) exports; drawn in front instead".into());
+        return Ok(rep);
+    }
+    behind_subject_pass(db, req, output, lane)
+}
+
+/// Two passes: the timeline without captions, then the captions burned onto it with the person in front.
+fn behind_subject_pass(
+    db: &FontDb,
+    req: &TimelineRequest,
+    output: &Path,
+    lane: usize,
+) -> Result<TimelineReport, RenderError> {
+    let t0 = std::time::Instant::now();
+    let cap = req.timeline.tracks[lane].caption.clone().unwrap_or_default();
+    let mut base_req = req.clone();
+    base_req.timeline.tracks[lane].hidden = true;
+    // the second pass adds the watermark, so the first one never draws it twice
+    base_req.entitlements.watermark = false;
+    let base_path = output.with_extension("base.mp4");
+    let base = render_timeline_inner(db, &base_req, &base_path)?;
+    let res = base.width.min(base.height);
+    let r = video::render(
+        db,
+        &RenderRequest {
+            input: Some(base_path.clone()),
+            output_path: output.to_path_buf(),
+            words: cap.words.clone(),
+            preset: cap.preset.clone().or(Some("plain-speak".into())),
+            overrides: cap.overrides.clone(),
+            segment: cap.segment.clone(),
+            aspect: req.timeline.aspect,
+            resolution: res,
+            fps: base.fps,
+            output: Output::Mp4,
+            delay_ms: cap.delay_ms,
+            entitlements: Entitlements {
+                max_height: res.max(req.entitlements.max_height),
+                max_fps: base.fps.max(req.entitlements.max_fps),
+                watermark: req.entitlements.watermark,
+            },
+            behind_subject: true,
+            ..RenderRequest::default()
+        },
+    );
+    let _ = std::fs::remove_file(&base_path);
+    let r = r?;
+    let mut warnings = base.warnings;
+    if r.frames_matted == 0 {
+        warnings.push("captions behind the speaker: no frame needed the person matte".into());
+    }
+    let mut clamped = base.clamped;
+    clamped.extend(r.clamped.iter().cloned());
+    Ok(TimelineReport {
+        output_path: output.to_path_buf(),
+        width: base.width,
+        height: base.height,
+        fps: base.fps,
+        duration: base.duration,
+        clamped,
+        warnings,
+        render_secs: t0.elapsed().as_secs_f64(),
+    })
+}
+
+fn render_timeline_inner(
     db: &FontDb,
     req: &TimelineRequest,
     output: &Path,

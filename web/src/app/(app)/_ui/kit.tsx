@@ -151,6 +151,14 @@ export function MinutesPill() {
   const { me } = useMe()
   const m = me?.minutes
   if (!m) return null
+  if (me?.user && !me.user.emailVerified && m.grantedSeconds === 0) {
+    return (
+      <a className="meter-pill" href="/dashboard" data-testid="minutes-pill" data-help="Confirm your email to unlock your free minutes.">
+        <span style={{ width: 8, height: 8, borderRadius: 9, background: 'var(--faint)' }} />
+        Confirm email<span className="hide-m"> to unlock minutes</span>
+      </a>
+    )
+  }
   const reset = m.nextExpiry ? new Date(m.nextExpiry).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : null
   return (
     <a className="meter-pill" href="/plans" data-testid="minutes-pill" data-help="Minutes left for captions and Auto Trim. One shared allowance.">
@@ -179,7 +187,7 @@ export function Meter({ label, used, total, unit = 'min', show = 'left', empty, 
       </div>
       {total > 0 || !empty ? (
         <div className="bar" role="meter" aria-valuemin={0} aria-valuemax={total} aria-valuenow={show === 'used' ? usedC : left} aria-label={label}>
-          <span style={{ width: `${show === 'used' ? pct : 100 - pct}%` }} />
+          <span style={{ width: total > 0 ? `${show === 'used' ? pct : 100 - pct}%` : '0%' }} />
         </div>
       ) : (
         <p className="meter-empty">{empty}</p>

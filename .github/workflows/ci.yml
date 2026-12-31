@@ -15,8 +15,10 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - name: ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && ffmpeg -version | head -1
+      - name: ffmpeg 8.1 (pinned static build, same as the engine image)
+        run: |
+          bash scripts/fetch_ffmpeg.sh "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
       - uses: dtolnay/rust-toolchain@stable
         with: { components: "clippy,rustfmt" }
       - uses: Swatinem/rust-cache@v2
@@ -29,6 +31,13 @@ jobs:
         run: |
           set -o pipefail
           cargo test -p vaakya-core -p vaakya-providers -p vaakya-mcp -p vaakya-render 2>&1 | tail -80
+      - name: distro ffmpeg compatibility (Ubuntu 24.04 ships 6.1; informational)
+        continue-on-error: true
+        working-directory: engine
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          PATH="/usr/bin:$PATH" /usr/bin/ffmpeg -version | head -1
+          PATH="/usr/bin:$PATH" cargo test -p vaakya-render --test timeline 2>&1 | tail -40
       - name: server builds with TinyASR + behind-speaker
         working-directory: engine
         run: cargo check -p vaakya-server --no-default-features --features tinyasr,matte
@@ -78,3 +87,17 @@ jobs:
         run: node --test 'apps/plugins/shared/test/*.test.js' 'apps/plugins/aftereffects/test/*.test.js' 'apps/plugins/premiere/test/*.test.js'
       - name: python tests (Resolve script)
         run: python3 -m unittest discover -s apps/plugins/resolve -p 'test_*.py' -v
+  engine-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: build engine image
+        run: docker build -f engine/Dockerfile -t vaakya-engine .
+      - name: image starts and answers /health
+        run: |
+          docker run -d --name eng -p 8787:8787 -e VAAKYA_ASR=fake vaakya-engine
+          for i in $(seq 1 30); do curl -fsS localhost:8787/health && break; sleep 1; done
+          curl -fsS localhost:8787/health
+          docker exec eng ffmpeg -version | head -1
+          docker logs eng 2>&1 | tail -20

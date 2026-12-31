@@ -45,6 +45,86 @@ fn rate(s: &str) -> f64 {
     }
 }
 
+/// True when the first ~240 video frames are not evenly spaced (variable frame rate). Reads packet
+/// timestamps, which every ffprobe version reports the same way. Any probe failure counts as constant.
+fn timestamps_vary(path: &Path) -> bool {
+    let Ok(out) = Command::new("ffprobe")
+        .args([
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-read_intervals",
+            "%+#240",
+            "-show_entries",
+            "packet=pts_time",
+            "-of",
+            "csv=p=0",
+        ])
+        .arg(path)
+        .output()
+    else {
+        return false;
+    };
+    let mut ts: Vec<f64> = String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter_map(|l| l.trim().trim_end_matches(',').parse::<f64>().ok())
+        .collect();
+    spacing_varies(&mut ts)
+}
+
+/// Frame spacing varies when, after sorting (B-frames reorder packets), the gaps between timestamps
+/// differ from their median by more than 25% for at least 5% of frames.
+pub(crate) fn spacing_varies(ts: &mut [f64]) -> bool {
+    if ts.len() < 12 {
+        return false;
+    }
+    ts.sort_by(|a, b| a.total_cmp(b));
+    let mut gaps: Vec<f64> = ts
+        .windows(2)
+        .map(|w| w[1] - w[0])
+        .filter(|g| *g > 1e-6)
+        .collect();
+    if gaps.len() < 10 {
+        return false;
+    }
+    let mut sorted = gaps.clone();
+    sorted.sort_by(|a, b| a.total_cmp(b));
+    let med = sorted[sorted.len() / 2];
+    let odd = gaps
+        .iter_mut()
+        .filter(|g| (**g - med).abs() / med > 0.25)
+        .count();
+    odd * 20 >= gaps.len()
+}
+
+#[cfg(test)]
+mod spacing_tests {
+    use super::spacing_varies;
+    #[test]
+    fn even_and_reordered_frames_are_constant() {
+        let mut even: Vec<f64> = (0..60).map(|i| i as f64 / 30.0).collect();
+        assert!(!spacing_varies(&mut even));
+        // B-frame packet order: 0,3,1,2,6,4,5…
+        let mut reordered: Vec<f64> = (0..60)
+            .map(|i| ((i / 3) * 3 + [0, 2, 1][i % 3]) as f64 / 30.0)
+            .collect();
+        assert!(!spacing_varies(&mut reordered));
+        // one dropped frame is not VFR
+        let mut drop1: Vec<f64> = (0..60)
+            .filter(|i| *i != 20)
+            .map(|i| i as f64 / 30.0)
+            .collect();
+        assert!(!spacing_varies(&mut drop1));
+    }
+    #[test]
+    fn mixed_rates_are_variable() {
+        let mut v: Vec<f64> = (0..30).map(|i| i as f64 / 30.0).collect();
+        v.extend((0..30).map(|i| 1.0 + i as f64 / 10.0));
+        assert!(spacing_varies(&mut v));
+    }
+}
+
 /// Probe + decode test. Errors are user-presentable sentences.
 pub fn inspect(path: &Path) -> Result<MediaInfo, RenderError> {
     if !path.exists() {
@@ -92,6 +172,11 @@ pub fn inspect(path: &Path) -> Result<MediaInfo, RenderError> {
                 let nominal = rate(s["r_frame_rate"].as_str().unwrap_or("0/1"));
                 m.fps = if avg > 0.0 { avg } else { nominal };
                 m.vfr = avg > 0.0 && nominal > 0.0 && (avg - nominal).abs() / nominal > 0.01;
+                if !m.vfr {
+                    // Containers often store one nominal rate even for phone footage that varies
+                    // (older ffprobe reports avg == r for Matroska), so read the real frame spacing.
+                    m.vfr = timestamps_vary(path);
+                }
                 m.rotation = s["side_data_list"]
                     .as_array()
                     .and_then(|l| l.iter().find_map(|d| d["rotation"].as_i64()))

@@ -1,0 +1,12 @@
+**/node_modules
+**/target
+**/.next
+logs
+.env*
+models
+web
+apps
+docs
+reports
+research
+.git

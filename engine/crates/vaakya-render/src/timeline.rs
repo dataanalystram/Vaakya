@@ -1142,12 +1142,7 @@ fn render_timeline_inner(
     let out = cmd.output()?;
     let _ = std::fs::remove_dir_all(&work);
     if !out.status.success() {
-        return Err(RenderError::Ffmpeg(
-            String::from_utf8_lossy(&out.stderr)
-                .chars()
-                .take(2000)
-                .collect(),
-        ));
+        return Err(RenderError::Ffmpeg(ffmpeg_failure(&out)));
     }
     Ok(TimelineReport {
         output_path: output.to_path_buf(),
@@ -1159,4 +1154,23 @@ fn render_timeline_inner(
         warnings,
         render_secs: t0.elapsed().as_secs_f64(),
     })
+}
+
+/// A readable ffmpeg failure: exit status (or the signal that killed it) plus the end of stderr, where
+/// ffmpeg prints the actual reason. Never empty.
+pub(crate) fn ffmpeg_failure(out: &std::process::Output) -> String {
+    let err = String::from_utf8_lossy(&out.stderr);
+    let tail: String = {
+        let chars: Vec<char> = err.trim().chars().collect();
+        chars[chars.len().saturating_sub(1500)..].iter().collect()
+    };
+    let status = match out.status.code() {
+        Some(c) => format!("ffmpeg exited with code {c}"),
+        None => "ffmpeg was killed by a signal (often out of memory)".to_string(),
+    };
+    if tail.is_empty() {
+        status
+    } else {
+        format!("{status}: {tail}")
+    }
 }

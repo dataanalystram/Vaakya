@@ -555,6 +555,44 @@ fn mined(word: &str, lang: Lang) -> Option<(String, f32)> {
     Some((e, *share))
 }
 
+/// Names and global terms spoken in the native script (Greenland ↔ గ్రీన్‌లాండ్, Chromecast ↔ క్రోమ్‌కాస్ట్),
+/// from Wikipedia interlanguage links (Wikidata, CC0), filtered by scripts/names_build.py: phonetic match
+/// with Vaakya's own romanization (>= 0.85), page in >= 40 Wikipedias, IndicVoices native-word vetoes.
+static NAMES_HI: &str = include_str!("mined/names_hi.tsv");
+static NAMES_TE: &str = include_str!("mined/names_te.tsv");
+
+fn names(word: &str, lang: Lang) -> Option<&'static str> {
+    static HI: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    static TE: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    let (cell, src) = match lang {
+        Lang::Hi => (&HI, NAMES_HI),
+        Lang::Te => (&TE, NAMES_TE),
+        _ => return None,
+    };
+    let t = cell.get_or_init(|| {
+        src.lines()
+            .filter(|l| !l.starts_with('#'))
+            .filter_map(|l| l.split_once('\t'))
+            .collect()
+    });
+    let key: String = word
+        .chars()
+        .filter(|c| !matches!(c, '\u{200c}' | '\u{200d}'))
+        .collect();
+    t.get(key.as_str()).copied()
+}
+
+/// Number of name entries for a language (0 when none ship).
+#[cfg(test)]
+pub(crate) fn names_size(lang: Lang) -> usize {
+    names("", lang);
+    match lang {
+        Lang::Hi => NAMES_HI.lines().filter(|l| !l.starts_with('#')).count(),
+        Lang::Te => NAMES_TE.lines().filter(|l| !l.starts_with('#')).count(),
+        _ => 0,
+    }
+}
+
 /// Number of mined code-mixed entries for a language (0 when none ship).
 pub fn mined_lexicon_size(lang: Lang) -> usize {
     mined_table(lang).map_or(0, |t| t.len())
@@ -584,6 +622,9 @@ pub(crate) fn english_for(
     if let Some(e) = lookup_stem(word, lang) {
         return Some(e.to_string());
     }
+    if let Some(e) = names(word, lang) {
+        return Some(e.to_string());
+    }
     for (suf, roman) in suffixes(lang) {
         if let Some(stem) = word.strip_suffix(suf) {
             if stem.chars().count() < 3
@@ -592,11 +633,14 @@ pub(crate) fn english_for(
             {
                 continue;
             }
-            let e = lookup_stem(stem, lang).map(str::to_string).or_else(|| {
-                mined(stem, lang)
-                    .filter(|(e, s)| *s >= 0.8 && e.len() > 1)
-                    .map(|(e, _)| e)
-            });
+            let e = lookup_stem(stem, lang)
+                .map(str::to_string)
+                .or_else(|| {
+                    mined(stem, lang)
+                        .filter(|(e, s)| *s >= 0.8 && e.len() > 1)
+                        .map(|(e, _)| e)
+                })
+                .or_else(|| names(stem, lang).map(str::to_string));
             if let Some(e) = e {
                 let tail = if roman.is_empty() {
                     romanize_suffix(suf)
@@ -658,6 +702,16 @@ mod tests {
         assert_eq!(r("वीडियोज़", Lang::Hi), "videos");
         assert_eq!(r("வீடியோவை", Lang::Ta), "videovai");
         assert_eq!(r("ಫೋನ್ಗೆ", Lang::Kn), "phonege");
+    }
+
+    #[test]
+    fn global_names_keep_their_english_spelling() {
+        assert_eq!(r("గ్రీన్‌లాండ్", Lang::Te), "Greenland");
+        assert_eq!(r("ग्रीनलैंड", Lang::Hi), "Greenland");
+        assert!(super::names_size(Lang::Hi) > 1000 && super::names_size(Lang::Te) > 1000);
+        // native words with a film/song article are not in the table
+        assert_eq!(super::names("अंजाम", Lang::Hi), None);
+        assert_eq!(super::names("आई", Lang::Hi), None);
     }
 
     #[test]

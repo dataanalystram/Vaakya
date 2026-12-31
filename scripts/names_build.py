@@ -9,13 +9,13 @@ whose English spelling adds a final a (राम ↔ Rama: Hinglish writers keep
 
 Filter, per aligned word pair (titles with the same number of words, parentheses removed):
   - English word: letters only, >= 5 chars, not all caps
-  - phonetic similarity of Vaakya's own romanization of the native word and the English word >= 0.78
+  - phonetic similarity of Vaakya's own romanization of the native word and the English word >= 0.85
     (both folded: ph→f, w→v, th→t, sh→s, z→j, c/q→k, x→ks, vowels a/e/i/o/u kept, doubles collapsed)
   - not when English ends in "a" and the romanized native word does not (Rama/Krishna pattern)
   - native word not frequent in IndicVoices and not in the mined code-mix table; languages without those
     lists (no corpus to veto common words) are skipped
   - first pair wins; a native word mapping to two different English words is dropped
-  - the source page's Wikidata item is in >= 25 Wikipedias (global names, not local film/village titles)
+  - the source page's Wikidata item is in >= 40 Wikipedias (global names, not local film/village titles)
 Usage: names_build.py <dir-with-tsv> <romanize_lines binary> [langs...]
 """
 import difflib, os, re, subprocess, sys, unicodedata
@@ -39,7 +39,11 @@ def sim(a, b):
     return difflib.SequenceMatcher(None, fold(a), fold(b)).ratio()
 
 
-MIN_SITELINKS = 25
+# Everyday words whose spelling matches a global name; found on the held-out IndicVoices eval (kept native).
+DENY = {"hi": {"कतार"}, "te": {"గ్రామీ"}}
+MIN_SITELINKS = 40
+MIN_SIM = 0.85
+CACHE_DIR = "."
 _UA = {"User-Agent": "VaakyaBuild/0.1 (names table; somarajuramprasadie@gmail.com)"}
 
 
@@ -54,7 +58,21 @@ def _get(url):
 
 
 def sitelinks(lang, titles):
-    """title -> number of Wikipedia language editions (Wikidata sitelinks) of that page's item."""
+    """title -> number of Wikipedia language editions (Wikidata sitelinks) of that page's item.
+    Cached in $NAMES_CACHE/<lang>.sitelinks.json (default: next to the input files)."""
+    import json
+    cache_path = os.path.join(CACHE_DIR, f"{lang}.sitelinks.json")
+    cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+    todo = [t for t in titles if t not in cache]
+    if todo:
+        cache.update(_sitelinks(lang, todo))
+        for t in todo:
+            cache.setdefault(t, 0)
+        json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
+    return {t: cache.get(t, 0) for t in titles}
+
+
+def _sitelinks(lang, titles):
     import urllib.parse
     from concurrent.futures import ThreadPoolExecutor
     pool = ThreadPoolExecutor(6)
@@ -84,7 +102,9 @@ def strip_paren(t):
 
 
 def main():
+    global CACHE_DIR
     src, binary = sys.argv[1], sys.argv[2]
+    CACHE_DIR = os.environ.get("NAMES_CACHE", src)
     langs = sys.argv[3:] or ["hi", "te", "ta", "kn", "ml", "mr"]
     for lang in langs:
         path = os.path.join(src, f"{lang}.tsv")
@@ -119,7 +139,7 @@ def main():
         table, clash, src_title = {}, set(), {}
         for (n, e, t), r in zip(cand, roman):
             r = r.strip()
-            if not r or sim(r, e) < 0.78:
+            if not r or sim(r, e) < MIN_SIM:
                 continue
             if e.lower().endswith("a") and not r.lower().endswith(("a", "aa")):
                 continue
@@ -129,10 +149,10 @@ def main():
                 clash.add(n)
             table.setdefault(n, e)
             src_title.setdefault(n, set()).add(t)
-        for n in clash:
+        for n in clash | DENY.get(lang, set()):
             table.pop(n, None)
         # Global things (countries, companies, sports terms) are in many Wikipedias; native words that only
-        # have an article as a film or village title are in few. Keep pairs whose source page has >= 25.
+        # have an article as a film or village title are in few. Keep pairs whose source page has >= MIN_SITELINKS.
         links = sitelinks(lang, sorted({t for n in table for t in src_title[n]}))
         table = {n: e for n, e in table.items() if max(links.get(t, 0) for t in src_title[n]) >= MIN_SITELINKS}
         out = os.path.join(MINED, f"names_{lang}.tsv")

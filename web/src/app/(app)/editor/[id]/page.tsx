@@ -613,6 +613,7 @@ function StylePanel({ p, patch, words }: { p: Project; patch: (d: Record<string,
           </button>
         ))}
       </div>
+      <CaptionTweaks p={p} patch={patch} />
       {err && <p className="err">Styles are unavailable right now: {err}</p>}
       {!data && !err && <p className="muted">Loading styles…</p>}
       <div className="style-grid" data-testid="style-grid">
@@ -642,6 +643,69 @@ function StylePanel({ p, patch, words }: { p: Project; patch: (d: Record<string,
       </div>
       {data && !list.length && <p className="muted">No styles match.</p>}
     </>
+  )
+}
+
+/** Move captions up/down, size, text colour, highlight colour and outline: a merge patch over the chosen style. */
+function CaptionTweaks({ p, patch }: { p: Project; patch: (d: Record<string, unknown>) => Promise<unknown> }) {
+  const ov: Record<string, any> = p.styleOverrides ?? {}
+  const [y, setY] = useState<number>(ov.position?.y ?? 0.72)
+  const [size, setSize] = useState<number>(ov.font?.size ?? 0.068)
+  useEffect(() => {
+    setY(ov.position?.y ?? 0.72)
+    setSize(ov.font?.size ?? 0.068)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.id, p.stylePreset])
+  const save = (d: Record<string, unknown>) => {
+    const next: Record<string, any> = { ...ov }
+    for (const [k, v] of Object.entries(d)) next[k] = v === null ? null : typeof v === 'object' && !Array.isArray(v) ? { ...(ov[k] ?? {}), ...(v as object) } : v
+    return patch({ styleOverrides: next })
+  }
+  const SWATCH = ['#FFFFFF', '#111111', '#FFE14D', '#FF4D6D', '#34C759', '#3BC8FF', '#9B5DE5', '#FF9F1C']
+  return (
+    <details className="card flat col" style={{ padding: 12, gap: 10 }} data-testid="caption-tweaks">
+      <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Customize: position, size, colours</summary>
+      <div className="kv">
+        <span>Position</span>
+        <div className="seg">
+          {[
+            ['Top', 0.14],
+            ['Middle', 0.5],
+            ['Bottom', 0.8],
+          ].map(([l, v]) => (
+            <button key={l as string} aria-pressed={Math.abs(y - (v as number)) < 0.02} onClick={() => (setY(v as number), void save({ position: { y: v } }))} data-testid={`pos-${String(l).toLowerCase()}`}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <span>Move up or down</span>
+        <input type="range" min={0.05} max={0.95} step={0.01} value={y} onChange={(e) => setY(Number(e.target.value))} onPointerUp={() => void save({ position: { y } })} onKeyUp={() => void save({ position: { y } })} aria-label="Caption height" data-testid="pos-slider" />
+        <span>Size</span>
+        <input type="range" min={0.03} max={0.14} step={0.002} value={size} onChange={(e) => setSize(Number(e.target.value))} onPointerUp={() => void save({ font: { size } })} onKeyUp={() => void save({ font: { size } })} aria-label="Caption size" data-testid="size-slider" />
+        <span>Text colour</span>
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {SWATCH.map((c) => (
+            <button key={c} className="swatch" style={{ background: c, width: 22, height: 22, borderRadius: 6, border: '1px solid #555' }} aria-label={`Text ${c}`} aria-pressed={ov.fill?.color === c} onClick={() => void save({ fill: { kind: 'solid', color: c } })} data-testid="fill-swatch" />
+          ))}
+          <input type="color" aria-label="Custom text colour" value={ov.fill?.color ?? '#ffffff'} onChange={(e) => void save({ fill: { kind: 'solid', color: e.target.value.toUpperCase() } })} />
+        </div>
+        <span>Highlight colour</span>
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {SWATCH.map((c) => (
+            <button key={c} className="swatch" style={{ background: c, width: 22, height: 22, borderRadius: 6, border: '1px solid #555' }} aria-label={`Highlight ${c}`} aria-pressed={ov.active?.color === c} onClick={() => void save({ active: { color: c } })} data-testid="active-swatch" />
+          ))}
+        </div>
+        <span>Outline</span>
+        <div className="seg">
+          <button aria-pressed={ov.stroke === null} onClick={() => void save({ stroke: null })}>Off</button>
+          <button aria-pressed={ov.stroke?.width === 0.08} onClick={() => void save({ stroke: { color: '#000000', width: 0.08 } })}>Thin</button>
+          <button aria-pressed={ov.stroke?.width === 0.16} onClick={() => void save({ stroke: { color: '#000000', width: 0.16 } })}>Thick</button>
+        </div>
+      </div>
+      <button className="btn sm ghost" onClick={() => void patch({ styleOverrides: ov.font?.family ? { font: { family: ov.font.family } } : null })} data-testid="tweaks-reset">
+        Reset to the style's look
+      </button>
+    </details>
   )
 }
 

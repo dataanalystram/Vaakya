@@ -23,10 +23,15 @@ pub enum Group {
     Cinematic,
     Podcast,
     News,
+    Anime,
+    Funny,
+    Kids,
+    World,
+    Premium,
 }
 
 impl Group {
-    pub const ALL: [Group; 15] = [
+    pub const ALL: [Group; 20] = [
         Group::GenZ,
         Group::Retro,
         Group::Egyptian,
@@ -42,6 +47,11 @@ impl Group {
         Group::Cinematic,
         Group::Podcast,
         Group::News,
+        Group::Anime,
+        Group::Funny,
+        Group::Kids,
+        Group::World,
+        Group::Premium,
     ];
     pub fn label(self) -> &'static str {
         match self {
@@ -60,6 +70,11 @@ impl Group {
             Group::Cinematic => "Cinematic",
             Group::Podcast => "Podcast & talk",
             Group::News => "News & bulletin",
+            Group::Anime => "Anime & manga",
+            Group::Funny => "Funny & meme",
+            Group::Kids => "Kids & cartoon",
+            Group::World => "World styles",
+            Group::Premium => "Premium",
         }
     }
 }

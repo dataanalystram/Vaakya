@@ -28,6 +28,7 @@ pub mod palette {
 use palette as pl;
 
 mod more;
+mod world;
 
 fn base(
     id: &str,
@@ -1465,6 +1466,7 @@ pub fn all() -> Vec<StyleSpec> {
         )
     });
     more::extend(&mut v);
+    world::extend(&mut v);
     v
 }
 

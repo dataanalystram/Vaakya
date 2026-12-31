@@ -186,11 +186,21 @@ fn is_invisible(c: char) -> bool {
     matches!(c as u32, 0x200B..=0x200D | 0x2060 | 0xFEFF)
 }
 
+/// Downloads one font file by URL (installed by the server; the render crate itself never touches the network).
+pub type FontFetcher = Box<dyn Fn(&str) -> Result<Vec<u8>, String> + Send + Sync>;
+
+/// Only files from the pinned Google Fonts repository are ever fetched.
+pub const GOOGLE_FONTS_RAW: &str = "https://raw.githubusercontent.com/google/fonts/";
+const MAX_FONT_BYTES: usize = 40 * 1024 * 1024;
+
 pub struct FontDb {
     pub root: PathBuf,
     pub families: Vec<FamilyEntry>,
     by_name: HashMap<String, usize>,
     cache: Mutex<HashMap<String, Arc<Vec<u8>>>>,
+    /// Where on-demand (catalogue) files are stored: `$VAAKYA_FONT_CACHE`, else `<root>/cache`.
+    pub cache_dir: PathBuf,
+    fetcher: Option<FontFetcher>,
 }
 
 fn key(s: &str) -> String {
@@ -221,9 +231,31 @@ impl FontDb {
             .ok_or_else(|| FontError::Manifest(format!("no manifest in {}", dir.display())))?;
         let text = std::fs::read_to_string(&path)
             .map_err(|e| FontError::Io(path.display().to_string(), e))?;
-        let m: Manifest =
+        let mut m: Manifest =
             serde_json::from_str(&text).map_err(|e| FontError::Manifest(e.to_string()))?;
+        // fonts/catalog.json: the rest of the Google Fonts library, fetched on first use (see `set_fetcher`)
+        let cat = dir.join("catalog.json");
+        if cat.exists() {
+            let text = std::fs::read_to_string(&cat)
+                .map_err(|e| FontError::Io(cat.display().to_string(), e))?;
+            let c: Manifest =
+                serde_json::from_str(&text).map_err(|e| FontError::Manifest(format!("catalog: {e}")))?;
+            let have: std::collections::HashSet<String> =
+                m.families.iter().map(|f| key(&f.family)).collect();
+            m.families
+                .extend(c.families.into_iter().filter(|f| !have.contains(&key(&f.family))));
+        }
         Ok(Self::from_manifest(dir, m))
+    }
+
+    /// Install the downloader for catalogue fonts. Without one, catalogue families are listed but fail to load.
+    pub fn set_fetcher(&mut self, f: FontFetcher) {
+        self.fetcher = Some(f);
+    }
+
+    /// True when the family's files are not shipped on disk and come from the on-demand catalogue.
+    pub fn is_on_demand(f: &FamilyEntry) -> bool {
+        f.files.iter().any(|x| x.file.starts_with("gf/"))
     }
 
     pub fn from_manifest(dir: &Path, m: Manifest) -> FontDb {
@@ -233,11 +265,16 @@ impl FontDb {
             .enumerate()
             .flat_map(|(i, f)| [(key(&f.family), i), (key(&f.id), i)])
             .collect();
+        let cache_dir = std::env::var("VAAKYA_FONT_CACHE")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| dir.join("cache"));
         FontDb {
             root: dir.to_path_buf(),
             families: m.families,
             by_name,
             cache: Mutex::new(HashMap::new()),
+            cache_dir,
+            fetcher: None,
         }
     }
 
@@ -245,16 +282,51 @@ impl FontDb {
         self.by_name.get(&key(name)).map(|&i| &self.families[i])
     }
 
-    fn bytes(&self, rel: &str) -> Result<Arc<Vec<u8>>, FontError> {
+    fn bytes(&self, rel: &str, source: &str) -> Result<Arc<Vec<u8>>, FontError> {
         let mut cache = self.cache.lock().expect("font cache");
         if let Some(b) = cache.get(rel) {
             return Ok(b.clone());
         }
-        let p = self.root.join(rel);
-        let data = std::fs::read(&p).map_err(|e| FontError::Io(p.display().to_string(), e))?;
+        let data = match rel.strip_prefix("gf/") {
+            Some(sub) => self.on_demand(sub, source)?,
+            None => {
+                let p = self.root.join(rel);
+                std::fs::read(&p).map_err(|e| FontError::Io(p.display().to_string(), e))?
+            }
+        };
         let arc = Arc::new(data);
         cache.insert(rel.to_string(), arc.clone());
         Ok(arc)
+    }
+
+    /// A catalogue file: from the cache dir, else downloaded once from the pinned Google Fonts commit.
+    fn on_demand(&self, sub: &str, source: &str) -> Result<Vec<u8>, FontError> {
+        if sub.contains("..") || sub.starts_with('/') {
+            return Err(FontError::Parse(format!("bad font path {sub}")));
+        }
+        let path = self.cache_dir.join(sub);
+        if let Ok(d) = std::fs::read(&path) {
+            return Ok(d);
+        }
+        if !source.starts_with(GOOGLE_FONTS_RAW) {
+            return Err(FontError::Missing(format!("{sub}: not on disk and no catalogue source")));
+        }
+        let Some(fetch) = self.fetcher.as_ref() else {
+            return Err(FontError::Missing(format!("{sub}: on-demand fonts are not enabled")));
+        };
+        let url = format!("{}{}", source, sub.replace('[', "%5B").replace(']', "%5D"));
+        let data = fetch(&url).map_err(|e| FontError::Missing(format!("{sub}: download failed: {e}")))?;
+        if data.len() < 1000 || data.len() > MAX_FONT_BYTES || rustybuzz::ttf_parser::Face::parse(&data, 0).is_err() {
+            return Err(FontError::Parse(format!("{sub}: downloaded file is not a font")));
+        }
+        if let Some(dir) = path.parent() {
+            let _ = std::fs::create_dir_all(dir);
+            let tmp = path.with_extension("part");
+            if std::fs::write(&tmp, &data).is_ok() {
+                let _ = std::fs::rename(&tmp, &path);
+            }
+        }
+        Ok(data)
     }
 
     /// Best file of `name` for `weight` / `italic`.
@@ -279,7 +351,7 @@ impl FontDb {
                 style_pen + w_pen
             })
             .ok_or_else(|| FontError::Missing(name.to_string()))?;
-        let data = self.bytes(&pick.file)?;
+        let data = self.bytes(&pick.file, &fam.source)?;
         let variable = pick.file.contains('[');
         let wght = if variable {
             let (lo, hi) = match fam.weight_range.as_slice() {
@@ -379,7 +451,18 @@ impl FontDb {
                 Some((score, f))
             })
             .collect();
-        hits.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.family.cmp(&b.1.family)));
+        // shipped fonts first, then the on-demand library (catalogue order = Google Fonts popularity)
+        hits.sort_by(|a, b| {
+            b.0.cmp(&a.0)
+                .then(Self::is_on_demand(a.1).cmp(&Self::is_on_demand(b.1)))
+                .then_with(|| {
+                    if Self::is_on_demand(a.1) {
+                        std::cmp::Ordering::Equal
+                    } else {
+                        a.1.family.cmp(&b.1.family)
+                    }
+                })
+        });
         hits.into_iter().map(|(_, f)| f).collect()
     }
 }

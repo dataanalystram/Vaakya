@@ -632,15 +632,22 @@ pub async fn list_fonts(
         q.get("q").map(String::as_str).unwrap_or(""),
         q.get("script").map(String::as_str),
     );
+    let limit = q
+        .get("limit")
+        .and_then(|l| l.parse::<usize>().ok())
+        .unwrap_or(300)
+        .clamp(1, 3000);
+    let matched = hits.len();
     let list: Vec<Value> = hits
         .iter()
+        .take(limit)
         .map(|f| {
             json!({"id": f.id, "family": f.family, "group": f.group, "category": f.category, "scripts": f.scripts,
-                   "licence": f.licence, "variable": f.variable, "weights": f.weight_range,
+                   "licence": f.licence, "variable": f.variable, "weights": f.weight_range, "on_demand": FontDb::is_on_demand(f),
                    "files": f.files.iter().map(|x| json!({"file": x.file, "weight": x.weight, "style": x.style})).collect::<Vec<_>>()})
         })
         .collect();
-    Json(json!({"count": list.len(), "total": db.families.len(), "fonts": list})).into_response()
+    Json(json!({"count": list.len(), "matched": matched, "total": db.families.len(), "fonts": list})).into_response()
 }
 
 #[derive(Debug, Deserialize)]
@@ -787,10 +794,33 @@ pub async fn style_thumb(State(st): State<St>, AxPath(id): AxPath<String>) -> Re
 /// Load the font pack if present (engine still serves transcription without it).
 pub fn open_fonts() -> Option<Arc<FontDb>> {
     match FontDb::open_default() {
-        Ok(db) => Some(Arc::new(db)),
+        Ok(mut db) => {
+            // Google Fonts library on demand (VAAKYA_FONT_FETCH=0 turns it off, e.g. offline installs)
+            if std::env::var("VAAKYA_FONT_FETCH").as_deref() != Ok("0") {
+                db.set_fetcher(Box::new(fetch_font));
+            }
+            Some(Arc::new(db))
+        }
         Err(e) => {
             eprintln!("font pack unavailable: {e}");
             None
         }
     }
+}
+
+/// Download one catalogue font (pinned raw.githubusercontent.com/google/fonts URLs only; checked by FontDb).
+fn fetch_font(url: &str) -> Result<Vec<u8>, String> {
+    if !url.starts_with(vaakya_render::fonts::GOOGLE_FONTS_RAW) {
+        return Err("font source not allowed".into());
+    }
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(std::time::Duration::from_secs(60)))
+        .build()
+        .into();
+    let mut resp = agent.get(url).call().map_err(|e| e.to_string())?;
+    resp.body_mut()
+        .with_config()
+        .limit(40 * 1024 * 1024)
+        .read_to_vec()
+        .map_err(|e| e.to_string())
 }

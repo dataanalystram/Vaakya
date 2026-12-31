@@ -31,6 +31,19 @@ Vaakya is a web app, an Android app (in progress) and a desktop app built on one
 <tr><td align="center">Captions in front</td><td align="center">Captions behind the speaker</td></tr>
 </table>
 
+## Working demos
+
+Rendered by the real engine (`vaakya-render`) in CI, not mock-ups: the `demos` workflow runs
+`cargo run --release -p vaakya-render --features matte --example demo_reel` and uploads the clips.
+Each is 720x1280 at 30 fps; full-quality MP4s are in [`docs/demos/`](docs/demos/). The source is a CC0
+portrait with a slow push-in and word timings written by hand, so these show styles and fonts, not speech recognition.
+
+<table>
+<tr><td align="center"><img src="docs/demos/golden-hook.gif" width="170" alt="Golden Hook"><br><sub><b>Golden Hook</b><br>Telugish</sub></td><td align="center"><img src="docs/demos/pill-chase.gif" width="170" alt="Pill Chase"><br><sub><b>Pill Chase</b><br>Hinglish</sub></td><td align="center"><img src="docs/demos/shine-line.gif" width="170" alt="Shine Line"><br><sub><b>Shine Line</b><br>Telugish</sub></td><td align="center"><img src="docs/demos/shonen-shout.gif" width="170" alt="Shonen Shout (Anime)"><br><sub><b>Shonen Shout (Anime)</b><br>Hinglish</sub></td></tr>
+<tr><td align="center"><img src="docs/demos/kawaii-pop.gif" width="170" alt="Kawaii Pop (Kids)"><br><sub><b>Kawaii Pop (Kids)</b><br>Telugish</sub></td><td align="center"><img src="docs/demos/crayon-box.gif" width="170" alt="Crayon Box (Kids)"><br><sub><b>Crayon Box (Kids)</b><br>Hinglish</sub></td><td align="center"><img src="docs/demos/filmi-dhamaka.gif" width="170" alt="Filmi Dhamaka"><br><sub><b>Filmi Dhamaka</b><br>Hindi</sub></td><td align="center"><img src="docs/demos/stair-step.gif" width="170" alt="Stair Step"><br><sub><b>Stair Step</b><br>Telugish</sub></td></tr>
+<tr><td align="center"><img src="docs/demos/telugu-native.gif" width="170" alt="Golden Hook"><br><sub><b>Golden Hook</b><br>Telugu script</sub></td><td align="center"><img src="docs/demos/mega-word.gif" width="170" alt="Mega Word"><br><sub><b>Mega Word</b><br>Hinglish</sub></td><td align="center"><img src="docs/demos/behind-you.gif" width="170" alt="Captions behind you"><br><sub><b>Captions behind you</b><br>MODNet matte</sub></td></tr>
+</table>
+
 ## Screenshots
 
 | Home | Styles |

@@ -61,7 +61,9 @@ fn enter_anim(e: Enter, p: f32, px: f32) -> (f32, f32, f32, f32) {
     // (opacity, dx, dy, scale)
     let q = ease_out(p);
     match e {
-        Enter::None | Enter::Typewriter | Enter::PerChar => (1.0, 0.0, 0.0, 1.0),
+        Enter::None | Enter::Typewriter | Enter::PerChar | Enter::Stairs | Enter::Scatter => {
+            (1.0, 0.0, 0.0, 1.0)
+        }
         Enter::Fade => (q, 0.0, 0.0, 1.0),
         Enter::SlideUp => (q, 0.0, (1.0 - q) * 0.45 * px, 1.0),
         Enter::SlideDown => (q, 0.0, -(1.0 - q) * 0.45 * px, 1.0),
@@ -90,7 +92,29 @@ fn word_anim(
     let per_word_enter = matches!(style.display, Display::Build | Display::SingleWord);
     let enter_t0 = if per_word_enter { w.start } else { cue.start };
     let p = ((t - enter_t0) / d) as f32;
-    let (mut opacity, dx, mut dy, mut scale) = enter_anim(a.enter, p, cue.px);
+    let (mut opacity, mut dx, mut dy, mut scale) = enter_anim(a.enter, p, cue.px);
+    if matches!(a.enter, Enter::Stairs | Enter::Scatter) {
+        // staggered per word, in reading order within the cue
+        let i = cue
+            .words
+            .iter()
+            .position(|x| x.word.index == pw.word.index)
+            .unwrap_or(0) as f32;
+        let pi = ((t - enter_t0) as f32 - i * 0.07) / d as f32;
+        let q = ease_out(pi);
+        opacity = (pi * 2.5).clamp(0.0, 1.0);
+        if a.enter == Enter::Stairs {
+            dy += (1.0 - q) * 0.6 * cue.px;
+        } else {
+            // deterministic scatter: each word gets its own direction
+            let h = (pw.word.index as u32).wrapping_mul(2_654_435_761);
+            let ax = ((h & 0xff) as f32 / 127.5) - 1.0;
+            let ay = (((h >> 8) & 0xff) as f32 / 127.5) - 1.0;
+            dx += (1.0 - q) * ax * 1.6 * cue.px;
+            dy += (1.0 - q) * ay * 1.6 * cue.px;
+            scale *= 0.6 + 0.4 * q;
+        }
+    }
     let active_end = next_start.min(cue.end).max(w.end);
     let active = t >= w.start && t < active_end;
     let upcoming = t < w.start;
@@ -122,7 +146,7 @@ fn word_anim(
             }
             WordMotion::Bounce => dy -= bounce(k / 0.3) * 0.16 * cue.px,
             WordMotion::Lift => dy -= ease_out(k / 0.12) * 0.07 * cue.px,
-            WordMotion::Sweep => {
+            WordMotion::Sweep | WordMotion::Shine => {
                 sweep = (((t - w.start) / (active_end - w.start).max(0.05)) as f32).clamp(0.0, 1.0)
             }
         }
@@ -241,6 +265,33 @@ fn fill_paint(
             }
         }
     };
+    if an.active && style.animation.word == WordMotion::Shine {
+        // light band (white, 35 % of the word wide) gliding left to right over the word's own colour
+        let base = style.active.color.unwrap_or_else(|| style.fill.primary());
+        let w = pw.word.width.max(1.0);
+        let c = an.sweep.clamp(0.0, 1.0) * 1.4 - 0.2;
+        let band = 0.175;
+        let mut stops = vec![GradientStop::new(0.0, with_opacity(base, o))];
+        for (pos, col) in [
+            (c - band, base),
+            (c, Rgba::rgb(255, 255, 255)),
+            (c + band, base),
+        ] {
+            if pos > 0.0 && pos < 1.0 {
+                stops.push(GradientStop::new(pos, with_opacity(col, o)));
+            }
+        }
+        stops.push(GradientStop::new(1.0, with_opacity(base, o)));
+        if let Some(sh) = LinearGradient::new(
+            Point::from_xy(0.0, 0.0),
+            Point::from_xy(w, 0.0),
+            stops,
+            SpreadMode::Pad,
+            Transform::identity(),
+        ) {
+            paint.shader = sh;
+        }
+    }
     if an.active && style.animation.word == WordMotion::Sweep {
         let hi = style.active.color.unwrap_or(Rgba::rgb(255, 214, 10));
         let lo = style.upcoming.unwrap_or_else(|| style.fill.primary());

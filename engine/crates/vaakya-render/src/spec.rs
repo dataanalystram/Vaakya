@@ -272,6 +272,10 @@ pub enum Enter {
     Typewriter,
     /// Each character rises and fades in, staggered.
     PerChar,
+    /// Words step in one after another, each rising a little (staircase).
+    Stairs,
+    /// Words fly in from scattered offsets and settle into the line.
+    Scatter,
 }
 
 /// What happens to the word being spoken.
@@ -288,6 +292,8 @@ pub enum WordMotion {
     Sweep,
     /// Word lifts slightly while active.
     Lift,
+    /// A bright band of light glides across the active word.
+    Shine,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

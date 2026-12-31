@@ -301,4 +301,83 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         tags: tags(&["premium", "creator", "violet", "bold"]),
         ..base("royal-violet", "Royal Violet", Premium, "Montserrat", 800, 0.07, "Rich violet gradient with a white rim, a premium creator look.")
     });
+
+    // ───────────── 2026 creator favourites (original takes on the most-used looks) ─────────────
+    add(StyleSpec {
+        case: Case::Upper,
+        fill: solid("#FFFFFF"),
+        stroke: stroke("#000000", 0.12),
+        active: hl("#FFD114", 1.08),
+        animation: anim(Enter::Pop, WordMotion::Pop, 0.2),
+        max_words: Some(3),
+        tags: tags(&["trending", "bold", "gold", "highlight", "reels"]),
+        ..base("golden-hook", "Golden Hook", BoldImpact, "Montserrat", 900, 0.068, "Heavy white caps, the spoken word turns gold and pops: the most-used Reels look.")
+    });
+    add(StyleSpec {
+        case: Case::Upper,
+        fill: solid("#FFFFFF"),
+        active: chip(Some("#FFFFFF"), "#DB332E"),
+        animation: anim(Enter::Fade, WordMotion::None, 0.2),
+        max_words: Some(3),
+        tags: tags(&["trending", "pill", "chip", "highlight"]),
+        ..base("pill-chase", "Pill Chase", BoldImpact, "Archivo Black", 400, 0.062, "A red pill jumps from word to word as you speak.")
+    });
+    add(StyleSpec {
+        case: Case::Upper,
+        display: Display::SingleWord,
+        fill: solid("#FFFFFF"),
+        stroke: stroke("#000000", 0.08),
+        active: hl("#C6FF33", 1.0),
+        animation: anim(Enter::Zoom, WordMotion::None, 0.22),
+        tags: tags(&["trending", "one word", "giant", "stomp"]),
+        ..base("mega-word", "Mega Word", BoldImpact, "Anton", 400, 0.15, "One giant word at a time, stomping in from big to normal.")
+    });
+    add(StyleSpec {
+        case: Case::Lower,
+        fill: solid("#FFFFFF"),
+        upcoming: Some(crate::color::c("#FFFFFF80")),
+        shadow: shadow("#00000099", 0.0, 0.02, 0.06),
+        animation: anim(Enter::Fade, WordMotion::None, 0.15),
+        max_words: Some(4),
+        tags: tags(&["trending", "lowercase", "quiet", "minimal"]),
+        ..base("quiet-lower", "Quiet Lower", Minimal, "Poppins", 600, 0.056, "Soft lowercase; words not yet spoken wait at half strength.")
+    });
+    add(StyleSpec {
+        case: Case::Upper,
+        fill: grad(&["#FFD84D", "#FB8B24", "#F25C05"], 0.0),
+        stroke: stroke("#1A0A00", 0.06),
+        glow: glow("#FB8B24", 0.05, 1),
+        animation: anim(Enter::SlideUp, WordMotion::Shine, 0.3),
+        max_words: Some(3),
+        tags: tags(&["trending", "shine", "gradient", "premium"]),
+        ..base("shine-line", "Shine Line", Premium, "Montserrat", 900, 0.07, "Sunset gradient with a light sweep gliding over every spoken word.")
+    });
+    add(StyleSpec {
+        case: Case::Upper,
+        fill: solid("#FFFFFF"),
+        stroke: stroke("#111111", 0.1),
+        active: hl("#4CFF5B", 1.15),
+        animation: anim(Enter::Stairs, WordMotion::None, 0.24),
+        max_words: Some(4),
+        tags: tags(&["trending", "stairs", "stagger", "kinetic"]),
+        ..base("stair-step", "Stair Step", GenZ, "Bebas Neue", 400, 0.08, "Words climb in one step at a time; the power word glows green.")
+    });
+    add(StyleSpec {
+        fill: solid("#FFFFFF"),
+        stroke: stroke("#2B0A3D", 0.1),
+        active: hl("#FF4FD8", 1.1),
+        animation: anim(Enter::Scatter, WordMotion::Pop, 0.32),
+        max_words: Some(4),
+        tags: tags(&["trending", "scatter", "kinetic", "playful"]),
+        ..base("scatter-pop", "Scatter Pop", GenZ, "Poppins", 800, 0.066, "Words fly in from every direction and snap into the line.")
+    });
+    add(StyleSpec {
+        fill: solid("#FFFFFF"),
+        line_plate: plate("#0B0B12B0", 0.3, 0.3, 0.14),
+        active: hl("#8AFFC1", 1.0),
+        animation: anim(Enter::Fade, WordMotion::Shine, 0.2),
+        max_words: Some(6),
+        tags: tags(&["trending", "podcast", "box", "shine"]),
+        ..base("night-box-shine", "Night Box Shine", Podcast, "Inter", 700, 0.052, "Podcast box with a mint word and a soft shine passing through it.")
+    });
 }

@@ -14,9 +14,16 @@ fn db_in(cache: &std::path::Path) -> FontDb {
 fn catalogue_adds_the_google_library_without_shadowing_shipped_fonts() {
     let d = tempfile::tempdir().unwrap();
     let db = db_in(d.path());
-    let shipped = db.families.iter().filter(|f| !FontDb::is_on_demand(f)).count();
+    let shipped = db
+        .families
+        .iter()
+        .filter(|f| !FontDb::is_on_demand(f))
+        .count();
     let lib = db.families.len() - shipped;
-    eprintln!("shipped {shipped}, on demand {lib}, total {}", db.families.len());
+    eprintln!(
+        "shipped {shipped}, on demand {lib}, total {}",
+        db.families.len()
+    );
     assert!(shipped >= 150 && lib >= 1500, "shipped {shipped} lib {lib}");
     assert!(db.families.len() >= 1900);
     // a shipped family stays the shipped entry
@@ -24,7 +31,11 @@ fn catalogue_adds_the_google_library_without_shadowing_shipped_fonts() {
     // the library is reachable by name and every source is the pinned repo
     let os = db.family("Open Sans").expect("Open Sans in catalogue");
     assert!(FontDb::is_on_demand(os) && os.source.starts_with(GOOGLE_FONTS_RAW));
-    assert!(db.families.iter().filter(|f| FontDb::is_on_demand(f)).all(|f| f.source.starts_with(GOOGLE_FONTS_RAW)));
+    assert!(db
+        .families
+        .iter()
+        .filter(|f| FontDb::is_on_demand(f))
+        .all(|f| f.source.starts_with(GOOGLE_FONTS_RAW)));
     // search lists shipped fonts first
     let hits = db.search("", None);
     assert!(!FontDb::is_on_demand(hits[0]));
@@ -40,8 +51,14 @@ fn on_demand_font_downloads_once_then_comes_from_cache() {
     let calls = Arc::new(AtomicUsize::new(0));
     let (c2, bytes) = (calls.clone(), real.clone());
     db.set_fetcher(Box::new(move |url: &str| {
-        assert!(url.starts_with(GOOGLE_FONTS_RAW) && url.contains("/opensans/"), "{url}");
-        assert!(!url.contains('[') && !url.contains(']'), "brackets must be escaped: {url}");
+        assert!(
+            url.starts_with(GOOGLE_FONTS_RAW) && url.contains("/opensans/"),
+            "{url}"
+        );
+        assert!(
+            !url.contains('[') && !url.contains(']'),
+            "brackets must be escaped: {url}"
+        );
         c2.fetch_add(1, Ordering::SeqCst);
         Ok(bytes.clone())
     }));
@@ -65,7 +82,12 @@ fn on_demand_font_downloads_once_then_comes_from_cache() {
 fn a_download_that_is_not_a_font_is_rejected_and_not_cached() {
     let d = tempfile::tempdir().unwrap();
     let mut db = db_in(d.path());
-    db.set_fetcher(Box::new(|_u: &str| Ok(b"<html>rate limited</html>".repeat(100))));
+    db.set_fetcher(Box::new(|_u: &str| {
+        Ok(b"<html>rate limited</html>".repeat(100))
+    }));
     assert!(db.load("Lato", 400, false).is_err());
-    assert_eq!(std::fs::read_dir(d.path()).map(|r| r.count()).unwrap_or(0), 0);
+    assert_eq!(
+        std::fs::read_dir(d.path()).map(|r| r.count()).unwrap_or(0),
+        0
+    );
 }

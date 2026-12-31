@@ -31,7 +31,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Pop, WordMotion::Pop, 0.14),
         max_words: Some(3),
         tags: tags(&["anime", "manga", "action", "shout"]),
-        ..base("shonen-shout", "Shonen Shout", Anime, "Bangers", 400, 0.09, "Thick-inked action lettering that punches on every word.")
+        ..base(
+            "shonen-shout",
+            "Shonen Shout",
+            Anime,
+            "Bangers",
+            400,
+            0.09,
+            "Thick-inked action lettering that punches on every word.",
+        )
     });
     add(StyleSpec {
         fill: grad(&["#FFB3D9", "#B9A7FF"], 90.0),
@@ -39,7 +47,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         glow: glow("#FFD1EC", 0.05, 1),
         animation: anim(Enter::Bounce, WordMotion::Bounce, 0.22),
         tags: tags(&["anime", "kawaii", "pastel", "cute"]),
-        ..base("kawaii-pop", "Kawaii Pop", Anime, "Fredoka", 700, 0.072, "Pastel pink-to-lilac letters that bounce in, soft and cute.")
+        ..base(
+            "kawaii-pop",
+            "Kawaii Pop",
+            Anime,
+            "Fredoka",
+            700,
+            0.072,
+            "Pastel pink-to-lilac letters that bounce in, soft and cute.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -50,7 +66,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Zoom, WordMotion::None, 0.16),
         max_words: Some(4),
         tags: tags(&["manga", "speech bubble", "panel", "comic"]),
-        ..base("manga-panel", "Manga Panel", Anime, "Dela Gothic One", 400, 0.06, "Black ink on a white speech-panel card, red on the active word.")
+        ..base(
+            "manga-panel",
+            "Manga Panel",
+            Anime,
+            "Dela Gothic One",
+            400,
+            0.06,
+            "Black ink on a white speech-panel card, red on the active word.",
+        )
     });
     add(StyleSpec {
         fill: solid("#E9FBFF"),
@@ -59,7 +83,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#7DF9FF", 1.1),
         animation: anim(Enter::Fade, WordMotion::Lift, 0.25),
         tags: tags(&["anime", "magic", "spell", "glow"]),
-        ..base("spirit-spell", "Spirit Spell", Anime, "Cinzel", 700, 0.064, "Icy glowing letters that rise as each word is spoken, like a casting chant.")
+        ..base(
+            "spirit-spell",
+            "Spirit Spell",
+            Anime,
+            "Cinzel",
+            700,
+            0.064,
+            "Icy glowing letters that rise as each word is spoken, like a casting chant.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -70,7 +102,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Zoom, WordMotion::Pop, 0.12),
         max_words: Some(2),
         tags: tags(&["anime", "power up", "fire", "battle"]),
-        ..base("power-surge", "Power Surge", Anime, "Russo One", 400, 0.088, "Fire-gradient battle cry, two words at a time, zooming in hard.")
+        ..base(
+            "power-surge",
+            "Power Surge",
+            Anime,
+            "Russo One",
+            400,
+            0.088,
+            "Fire-gradient battle cry, two words at a time, zooming in hard.",
+        )
     });
     add(StyleSpec {
         fill: solid("#2B2B2B"),
@@ -78,7 +118,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: chip(Some("#FFFFFF"), "#FF7AA8"),
         animation: anim(Enter::SlideUp, WordMotion::None, 0.2),
         tags: tags(&["anime", "slice of life", "soft", "subtitle"]),
-        ..base("slice-of-life", "Slice of Life", Anime, "Kalam", 700, 0.058, "Gentle handwritten subtitles on a cream card with a pink word chip.")
+        ..base(
+            "slice-of-life",
+            "Slice of Life",
+            Anime,
+            "Kalam",
+            700,
+            0.058,
+            "Gentle handwritten subtitles on a cream card with a pink word chip.",
+        )
     });
 
     // ───────────── Funny & meme ─────────────
@@ -88,15 +136,34 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         stroke: stroke("#000000", 0.14),
         animation: anim(Enter::None, WordMotion::None, 0.1),
         tags: tags(&["meme", "funny", "classic", "impact"]),
-        ..base("meme-classic", "Meme Classic", Funny, "Anton", 400, 0.085, "White block caps with a heavy black outline: the classic meme look.")
+        ..base(
+            "meme-classic",
+            "Meme Classic",
+            Funny,
+            "Anton",
+            400,
+            0.085,
+            "White block caps with a heavy black outline: the classic meme look.",
+        )
     });
     add(StyleSpec {
-        fill: spectrum(&["#FF3B3B", "#FFC93C", "#3BFF8F", "#3BC8FF", "#C23BFF"], SpectrumBy::Char),
+        fill: spectrum(
+            &["#FF3B3B", "#FFC93C", "#3BFF8F", "#3BC8FF", "#C23BFF"],
+            SpectrumBy::Char,
+        ),
         stroke: stroke("#111111", 0.1),
         animation: anim(Enter::PerChar, WordMotion::Bounce, 0.2),
         max_words: Some(3),
         tags: tags(&["funny", "silly", "rainbow", "wobble"]),
-        ..base("goofball", "Goofball", Funny, "Chewy", 400, 0.08, "Every letter a different colour, bouncing like it can't sit still.")
+        ..base(
+            "goofball",
+            "Goofball",
+            Funny,
+            "Chewy",
+            400,
+            0.08,
+            "Every letter a different colour, bouncing like it can't sit still.",
+        )
     });
     add(StyleSpec {
         fill: solid("#111111"),
@@ -105,14 +172,30 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Pop, WordMotion::Pop, 0.12),
         max_words: Some(4),
         tags: tags(&["funny", "reaction", "punchline", "highlight"]),
-        ..base("punchline", "Punchline", Funny, "Archivo Black", 400, 0.064, "Yellow sticker strip, the punchline word goes red and big.")
+        ..base(
+            "punchline",
+            "Punchline",
+            Funny,
+            "Archivo Black",
+            400,
+            0.064,
+            "Yellow sticker strip, the punchline word goes red and big.",
+        )
     });
     add(StyleSpec {
         fill: solid("#F5F5F5"),
         line_plate: plate("#000000CC", 0.0, 0.2, 0.08),
         animation: anim(Enter::Typewriter, WordMotion::None, 0.35),
         tags: tags(&["funny", "awkward", "deadpan", "typewriter"]),
-        ..base("awkward-silence", "Awkward Silence", Funny, "Space Mono", 400, 0.05, "Deadpan mono text that types itself out on a black bar.")
+        ..base(
+            "awkward-silence",
+            "Awkward Silence",
+            Funny,
+            "Space Mono",
+            400,
+            0.05,
+            "Deadpan mono text that types itself out on a black bar.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -123,7 +206,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Zoom, WordMotion::Pop, 0.1),
         max_words: Some(2),
         tags: tags(&["funny", "hype", "loud", "glitch"]),
-        ..base("big-reaction", "Big Reaction", Funny, "Rubik Glitch", 400, 0.09, "Loud glitchy pink-to-cyan caps for over-the-top reactions.")
+        ..base(
+            "big-reaction",
+            "Big Reaction",
+            Funny,
+            "Rubik Glitch",
+            400,
+            0.09,
+            "Loud glitchy pink-to-cyan caps for over-the-top reactions.",
+        )
     });
     add(StyleSpec {
         fill: solid("#3A2A1A"),
@@ -132,18 +223,37 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#C0392B", 1.05),
         animation: anim(Enter::SlideLeft, WordMotion::None, 0.2),
         tags: tags(&["funny", "silent film", "retro", "intertitle"]),
-        ..base("silent-film-gag", "Silent Film Gag", Funny, "Rye", 400, 0.056, "Old-time intertitle card for slapstick moments.")
+        ..base(
+            "silent-film-gag",
+            "Silent Film Gag",
+            Funny,
+            "Rye",
+            400,
+            0.056,
+            "Old-time intertitle card for slapstick moments.",
+        )
     });
 
     // ───────────── Kids & cartoon ─────────────
     add(StyleSpec {
-        fill: spectrum(&["#FF5E5B", "#FFB400", "#3CBF4F", "#2E86FF", "#9B5DE5"], SpectrumBy::Word),
+        fill: spectrum(
+            &["#FF5E5B", "#FFB400", "#3CBF4F", "#2E86FF", "#9B5DE5"],
+            SpectrumBy::Word,
+        ),
         stroke: stroke("#FFFFFF", 0.12),
         shadow: shadow("#00000055", 0.0, 0.04, 0.03),
         animation: anim(Enter::Bounce, WordMotion::Bounce, 0.25),
         max_words: Some(4),
         tags: tags(&["kids", "crayon", "colourful", "playful"]),
-        ..base("crayon-box", "Crayon Box", Kids, "Baloo 2", 800, 0.074, "Each word a new crayon colour with a chunky white outline.")
+        ..base(
+            "crayon-box",
+            "Crayon Box",
+            Kids,
+            "Baloo 2",
+            800,
+            0.074,
+            "Each word a new crayon colour with a chunky white outline.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -151,7 +261,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#FFD23F", 1.15),
         animation: anim(Enter::Pop, WordMotion::Bounce, 0.2),
         tags: tags(&["kids", "cartoon", "bubbly", "story"]),
-        ..base("bubble-buddies", "Bubble Buddies", Kids, "Rubik Bubbles", 400, 0.078, "Puffy bubble letters, the word being read turns sunshine yellow.")
+        ..base(
+            "bubble-buddies",
+            "Bubble Buddies",
+            Kids,
+            "Rubik Bubbles",
+            400,
+            0.078,
+            "Puffy bubble letters, the word being read turns sunshine yellow.",
+        )
     });
     add(StyleSpec {
         fill: solid("#2D2D2D"),
@@ -159,7 +277,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: chip(Some("#FFFFFF"), "#34C759"),
         animation: anim(Enter::SlideUp, WordMotion::Sweep, 0.2),
         tags: tags(&["kids", "read along", "learning", "phonics"]),
-        ..base("read-along", "Read Along", Kids, "Atkinson Hyperlegible", 700, 0.064, "Big, easy-to-read words; a green chip follows along for early readers.")
+        ..base(
+            "read-along",
+            "Read Along",
+            Kids,
+            "Atkinson Hyperlegible",
+            700,
+            0.064,
+            "Big, easy-to-read words; a green chip follows along for early readers.",
+        )
     });
     add(StyleSpec {
         fill: grad(&["#FFE45E", "#FF9F1C"], 90.0),
@@ -167,7 +293,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Bounce, WordMotion::Pop, 0.22),
         max_words: Some(3),
         tags: tags(&["kids", "cartoon", "sunny", "fun"]),
-        ..base("sunny-toon", "Sunny Toon", Kids, "Titan One", 400, 0.08, "Sunny yellow-orange cartoon lettering that pops on each word.")
+        ..base(
+            "sunny-toon",
+            "Sunny Toon",
+            Kids,
+            "Titan One",
+            400,
+            0.08,
+            "Sunny yellow-orange cartoon lettering that pops on each word.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -176,7 +310,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#FFC8DD", 1.1),
         animation: anim(Enter::Fade, WordMotion::Lift, 0.3),
         tags: tags(&["kids", "bedtime", "fairy tale", "dreamy"]),
-        ..base("bedtime-story", "Bedtime Story", Kids, "Patrick Hand", 400, 0.066, "Dreamy purple-outlined letters for bedtime stories and lullabies.")
+        ..base(
+            "bedtime-story",
+            "Bedtime Story",
+            Kids,
+            "Patrick Hand",
+            400,
+            0.066,
+            "Dreamy purple-outlined letters for bedtime stories and lullabies.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -187,7 +329,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Zoom, WordMotion::Bounce, 0.18),
         max_words: Some(3),
         tags: tags(&["kids", "gaming", "toy", "blocky"]),
-        ..base("toy-blocks", "Toy Blocks", Kids, "Luckiest Guy", 400, 0.08, "Chunky toy-block letters with a pop of red on the active word.")
+        ..base(
+            "toy-blocks",
+            "Toy Blocks",
+            Kids,
+            "Luckiest Guy",
+            400,
+            0.08,
+            "Chunky toy-block letters with a pop of red on the active word.",
+        )
     });
 
     // ───────────── World styles ─────────────
@@ -197,7 +347,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#FFE600", 1.0),
         animation: anim(Enter::Fade, WordMotion::None, 0.15),
         tags: tags(&["korean", "variety show", "k-style", "bright"]),
-        ..base("seoul-variety", "Seoul Variety", World, "Lilita One", 400, 0.066, "Bright variety-show captions with a yellow highlight, Korean TV style.")
+        ..base(
+            "seoul-variety",
+            "Seoul Variety",
+            World,
+            "Lilita One",
+            400,
+            0.066,
+            "Bright variety-show captions with a yellow highlight, Korean TV style.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -206,7 +364,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#FFD6E0", 1.05),
         animation: anim(Enter::Pop, WordMotion::None, 0.14),
         tags: tags(&["japanese", "tokyo", "telop", "tv"]),
-        ..base("tokyo-telop", "Tokyo Telop", World, "Bungee", 400, 0.064, "Japanese TV telop: white letters with a red rim, quick pops.")
+        ..base(
+            "tokyo-telop",
+            "Tokyo Telop",
+            World,
+            "Bungee",
+            400,
+            0.064,
+            "Japanese TV telop: white letters with a red rim, quick pops.",
+        )
     });
     add(StyleSpec {
         fill: grad(&["#F7D774", "#C99A2E"], 90.0),
@@ -214,7 +380,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         glow: glow("#F7D774", 0.04, 1),
         animation: anim(Enter::Fade, WordMotion::None, 0.35),
         tags: tags(&["arabic", "middle east", "gold", "elegant"]),
-        ..base("desert-gold", "Desert Gold", World, "Noto Naskh Arabic", 700, 0.064, "Polished gold lettering in a Naskh feel, elegant for Gulf audiences.")
+        ..base(
+            "desert-gold",
+            "Desert Gold",
+            World,
+            "Noto Naskh Arabic",
+            700,
+            0.064,
+            "Polished gold lettering in a Naskh feel, elegant for Gulf audiences.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -223,7 +397,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::SlideUp, WordMotion::Bounce, 0.18),
         max_words: Some(3),
         tags: tags(&["latin", "fiesta", "carnival", "festive"]),
-        ..base("fiesta", "Fiesta", World, "Paytone One", 400, 0.074, "Carnival colours across each line, bouncy and loud.")
+        ..base(
+            "fiesta",
+            "Fiesta",
+            World,
+            "Paytone One",
+            400,
+            0.074,
+            "Carnival colours across each line, bouncy and loud.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -231,7 +413,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#FFCC00", 1.0),
         animation: anim(Enter::SlideLeft, WordMotion::None, 0.2),
         tags: tags(&["european", "euro", "broadcast", "clean"]),
-        ..base("euro-broadcast", "Euro Broadcast", World, "Work Sans", 700, 0.054, "Clean European broadcast lower-third in navy and gold.")
+        ..base(
+            "euro-broadcast",
+            "Euro Broadcast",
+            World,
+            "Work Sans",
+            700,
+            0.054,
+            "Clean European broadcast lower-third in navy and gold.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -242,7 +432,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Zoom, WordMotion::Pop, 0.2),
         max_words: Some(3),
         tags: tags(&["bollywood", "filmi", "masala", "dramatic"]),
-        ..base("filmi-dhamaka", "Filmi Dhamaka", World, "Rozha One", 400, 0.078, "Golden-glow filmi drama lettering, every line a blockbuster.")
+        ..base(
+            "filmi-dhamaka",
+            "Filmi Dhamaka",
+            World,
+            "Rozha One",
+            400,
+            0.078,
+            "Golden-glow filmi drama lettering, every line a blockbuster.",
+        )
     });
 
     // ───────────── Premium ─────────────
@@ -253,7 +451,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         letter_spacing: 0.04,
         animation: anim(Enter::Fade, WordMotion::Sweep, 0.4),
         tags: tags(&["premium", "luxury", "elegant", "brand"]),
-        ..base("velvet-gold", "Velvet Gold", Premium, "Playfair Display", 700, 0.06, "Silver serif with a slow gold sweep through each word: luxury-brand feel.")
+        ..base(
+            "velvet-gold",
+            "Velvet Gold",
+            Premium,
+            "Playfair Display",
+            700,
+            0.06,
+            "Silver serif with a slow gold sweep through each word: luxury-brand feel.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -262,7 +468,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         shadow: shadow("#00000088", 0.0, 0.02, 0.08),
         animation: anim(Enter::Fade, WordMotion::None, 0.5),
         tags: tags(&["premium", "fashion", "minimal", "tracked"]),
-        ..base("runway", "Runway", Premium, "Syne", 600, 0.046, "Wide-tracked fashion caps that fade in like a runway title.")
+        ..base(
+            "runway",
+            "Runway",
+            Premium,
+            "Syne",
+            600,
+            0.046,
+            "Wide-tracked fashion caps that fade in like a runway title.",
+        )
     });
     add(StyleSpec {
         fill: solid("#F4F4F4"),
@@ -271,7 +485,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: chip(Some("#111111"), "#FFFFFF"),
         animation: anim(Enter::SlideUp, WordMotion::None, 0.25),
         tags: tags(&["premium", "glass", "frosted", "modern"]),
-        ..base("frosted-glass", "Frosted Glass", Premium, "Geist", 600, 0.056, "Frosted-glass card, the active word flips to a white chip.")
+        ..base(
+            "frosted-glass",
+            "Frosted Glass",
+            Premium,
+            "Geist",
+            600,
+            0.056,
+            "Frosted-glass card, the active word flips to a white chip.",
+        )
     });
     add(StyleSpec {
         fill: grad(&["#C0C0C0", "#FFFFFF", "#9E9E9E"], 90.0),
@@ -279,7 +501,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         glow: glow("#FFFFFF", 0.03, 1),
         animation: anim(Enter::Zoom, WordMotion::Lift, 0.3),
         tags: tags(&["premium", "chrome", "metal", "y2k"]),
-        ..base("liquid-chrome", "Liquid Chrome", Premium, "Unbounded", 800, 0.062, "Polished chrome letters that lift gently on each word.")
+        ..base(
+            "liquid-chrome",
+            "Liquid Chrome",
+            Premium,
+            "Unbounded",
+            800,
+            0.062,
+            "Polished chrome letters that lift gently on each word.",
+        )
     });
     add(StyleSpec {
         fill: solid("#EDE6D6"),
@@ -288,7 +518,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         shadow: shadow("#00000077", 0.0, 0.02, 0.06),
         animation: anim(Enter::Fade, WordMotion::Sweep, 0.45),
         tags: tags(&["premium", "documentary", "serif", "film"]),
-        ..base("noir-serif", "Noir Serif", Premium, "Cormorant Garamond", 600, 0.064, "Ivory film-serif with a quiet gold sweep for documentaries.")
+        ..base(
+            "noir-serif",
+            "Noir Serif",
+            Premium,
+            "Cormorant Garamond",
+            600,
+            0.064,
+            "Ivory film-serif with a quiet gold sweep for documentaries.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -299,7 +537,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Pop, WordMotion::Pop, 0.16),
         max_words: Some(3),
         tags: tags(&["premium", "creator", "violet", "bold"]),
-        ..base("royal-violet", "Royal Violet", Premium, "Montserrat", 800, 0.07, "Rich violet gradient with a white rim, a premium creator look.")
+        ..base(
+            "royal-violet",
+            "Royal Violet",
+            Premium,
+            "Montserrat",
+            800,
+            0.07,
+            "Rich violet gradient with a white rim, a premium creator look.",
+        )
     });
 
     // ───────────── 2026 creator favourites (original takes on the most-used looks) ─────────────
@@ -311,7 +557,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Pop, WordMotion::Pop, 0.2),
         max_words: Some(3),
         tags: tags(&["trending", "bold", "gold", "highlight", "reels"]),
-        ..base("golden-hook", "Golden Hook", BoldImpact, "Montserrat", 900, 0.068, "Heavy white caps, the spoken word turns gold and pops: the most-used Reels look.")
+        ..base(
+            "golden-hook",
+            "Golden Hook",
+            BoldImpact,
+            "Montserrat",
+            900,
+            0.068,
+            "Heavy white caps, the spoken word turns gold and pops: the most-used Reels look.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -320,7 +574,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Fade, WordMotion::None, 0.2),
         max_words: Some(3),
         tags: tags(&["trending", "pill", "chip", "highlight"]),
-        ..base("pill-chase", "Pill Chase", BoldImpact, "Archivo Black", 400, 0.062, "A red pill jumps from word to word as you speak.")
+        ..base(
+            "pill-chase",
+            "Pill Chase",
+            BoldImpact,
+            "Archivo Black",
+            400,
+            0.062,
+            "A red pill jumps from word to word as you speak.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -330,7 +592,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         active: hl("#C6FF33", 1.0),
         animation: anim(Enter::Zoom, WordMotion::None, 0.22),
         tags: tags(&["trending", "one word", "giant", "stomp"]),
-        ..base("mega-word", "Mega Word", BoldImpact, "Anton", 400, 0.15, "One giant word at a time, stomping in from big to normal.")
+        ..base(
+            "mega-word",
+            "Mega Word",
+            BoldImpact,
+            "Anton",
+            400,
+            0.15,
+            "One giant word at a time, stomping in from big to normal.",
+        )
     });
     add(StyleSpec {
         case: Case::Lower,
@@ -340,7 +610,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Fade, WordMotion::None, 0.15),
         max_words: Some(4),
         tags: tags(&["trending", "lowercase", "quiet", "minimal"]),
-        ..base("quiet-lower", "Quiet Lower", Minimal, "Poppins", 600, 0.056, "Soft lowercase; words not yet spoken wait at half strength.")
+        ..base(
+            "quiet-lower",
+            "Quiet Lower",
+            Minimal,
+            "Poppins",
+            600,
+            0.056,
+            "Soft lowercase; words not yet spoken wait at half strength.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -350,7 +628,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::SlideUp, WordMotion::Shine, 0.3),
         max_words: Some(3),
         tags: tags(&["trending", "shine", "gradient", "premium"]),
-        ..base("shine-line", "Shine Line", Premium, "Montserrat", 900, 0.07, "Sunset gradient with a light sweep gliding over every spoken word.")
+        ..base(
+            "shine-line",
+            "Shine Line",
+            Premium,
+            "Montserrat",
+            900,
+            0.07,
+            "Sunset gradient with a light sweep gliding over every spoken word.",
+        )
     });
     add(StyleSpec {
         case: Case::Upper,
@@ -360,7 +646,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Stairs, WordMotion::None, 0.24),
         max_words: Some(4),
         tags: tags(&["trending", "stairs", "stagger", "kinetic"]),
-        ..base("stair-step", "Stair Step", GenZ, "Bebas Neue", 400, 0.08, "Words climb in one step at a time; the power word glows green.")
+        ..base(
+            "stair-step",
+            "Stair Step",
+            GenZ,
+            "Bebas Neue",
+            400,
+            0.08,
+            "Words climb in one step at a time; the power word glows green.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -369,7 +663,15 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Scatter, WordMotion::Pop, 0.32),
         max_words: Some(4),
         tags: tags(&["trending", "scatter", "kinetic", "playful"]),
-        ..base("scatter-pop", "Scatter Pop", GenZ, "Poppins", 800, 0.066, "Words fly in from every direction and snap into the line.")
+        ..base(
+            "scatter-pop",
+            "Scatter Pop",
+            GenZ,
+            "Poppins",
+            800,
+            0.066,
+            "Words fly in from every direction and snap into the line.",
+        )
     });
     add(StyleSpec {
         fill: solid("#FFFFFF"),
@@ -378,6 +680,14 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::Fade, WordMotion::Shine, 0.2),
         max_words: Some(6),
         tags: tags(&["trending", "podcast", "box", "shine"]),
-        ..base("night-box-shine", "Night Box Shine", Podcast, "Inter", 700, 0.052, "Podcast box with a mint word and a soft shine passing through it.")
+        ..base(
+            "night-box-shine",
+            "Night Box Shine",
+            Podcast,
+            "Inter",
+            700,
+            0.052,
+            "Podcast box with a mint word and a soft shine passing through it.",
+        )
     });
 }

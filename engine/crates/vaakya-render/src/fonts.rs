@@ -238,12 +238,15 @@ impl FontDb {
         if cat.exists() {
             let text = std::fs::read_to_string(&cat)
                 .map_err(|e| FontError::Io(cat.display().to_string(), e))?;
-            let c: Manifest =
-                serde_json::from_str(&text).map_err(|e| FontError::Manifest(format!("catalog: {e}")))?;
+            let c: Manifest = serde_json::from_str(&text)
+                .map_err(|e| FontError::Manifest(format!("catalog: {e}")))?;
             let have: std::collections::HashSet<String> =
                 m.families.iter().map(|f| key(&f.family)).collect();
-            m.families
-                .extend(c.families.into_iter().filter(|f| !have.contains(&key(&f.family))));
+            m.families.extend(
+                c.families
+                    .into_iter()
+                    .filter(|f| !have.contains(&key(&f.family))),
+            );
         }
         Ok(Self::from_manifest(dir, m))
     }
@@ -314,15 +317,25 @@ impl FontDb {
             return Ok(d);
         }
         if !source.starts_with(GOOGLE_FONTS_RAW) {
-            return Err(FontError::Missing(format!("{sub}: not on disk and no catalogue source")));
+            return Err(FontError::Missing(format!(
+                "{sub}: not on disk and no catalogue source"
+            )));
         }
         let Some(fetch) = self.fetcher.as_ref() else {
-            return Err(FontError::Missing(format!("{sub}: on-demand fonts are not enabled")));
+            return Err(FontError::Missing(format!(
+                "{sub}: on-demand fonts are not enabled"
+            )));
         };
         let url = format!("{}{}", source, sub.replace('[', "%5B").replace(']', "%5D"));
-        let data = fetch(&url).map_err(|e| FontError::Missing(format!("{sub}: download failed: {e}")))?;
-        if data.len() < 1000 || data.len() > MAX_FONT_BYTES || rustybuzz::ttf_parser::Face::parse(&data, 0).is_err() {
-            return Err(FontError::Parse(format!("{sub}: downloaded file is not a font")));
+        let data =
+            fetch(&url).map_err(|e| FontError::Missing(format!("{sub}: download failed: {e}")))?;
+        if data.len() < 1000
+            || data.len() > MAX_FONT_BYTES
+            || rustybuzz::ttf_parser::Face::parse(&data, 0).is_err()
+        {
+            return Err(FontError::Parse(format!(
+                "{sub}: downloaded file is not a font"
+            )));
         }
         if let Some(dir) = path.parent() {
             let _ = std::fs::create_dir_all(dir);

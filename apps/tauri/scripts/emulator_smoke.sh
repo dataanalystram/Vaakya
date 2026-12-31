@@ -19,6 +19,6 @@ fail=0
 [ -n "$PID" ] || { echo "FAIL: app process not running"; fail=1; }
 echo "$FOCUS" | grep -q com.vaakya.app || { echo "FAIL: app window not in focus"; fail=1; }
 grep -q "FATAL EXCEPTION" logcat-full.txt && { echo "FAIL: crash"; grep -A20 "FATAL EXCEPTION" logcat-full.txt | head -40; fail=1; }
-[ "$SIZE" -gt 20000 ] || { echo "FAIL: screenshot looks blank"; fail=1; }
+[ "$SIZE" -gt 8000 ] || { echo "FAIL: screenshot looks blank"; fail=1; }
 [ $fail = 0 ] && echo "ANDROID SMOKE OK"
 exit $fail

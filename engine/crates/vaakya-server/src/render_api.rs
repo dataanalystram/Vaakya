@@ -647,7 +647,10 @@ pub async fn list_fonts(
                    "files": f.files.iter().map(|x| json!({"file": x.file, "weight": x.weight, "style": x.style})).collect::<Vec<_>>()})
         })
         .collect();
-    Json(json!({"count": list.len(), "matched": matched, "total": db.families.len(), "fonts": list})).into_response()
+    Json(
+        json!({"count": list.len(), "matched": matched, "total": db.families.len(), "fonts": list}),
+    )
+    .into_response()
 }
 
 #[derive(Debug, Deserialize)]

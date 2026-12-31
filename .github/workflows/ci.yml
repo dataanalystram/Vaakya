@@ -26,9 +26,15 @@ jobs:
         run: cargo fmt --all -- --check
       - name: core, providers, mcp, render (presets render every style)
         working-directory: engine
-        run: cargo test -p vaakya-core -p vaakya-providers -p vaakya-mcp -p vaakya-render 2>&1 | tail -60
+        run: |
+          set -o pipefail
+          cargo test -p vaakya-core -p vaakya-providers -p vaakya-mcp -p vaakya-render 2>&1 | tail -80
+      - name: server builds with TinyASR + behind-speaker
+        working-directory: engine
+        run: cargo check -p vaakya-server --no-default-features --features tinyasr,matte
       - name: behind-speaker end to end (MODNet + CC0 portrait)
         run: |
+          set -o pipefail
           bash scripts/fetch_modnet.sh "$RUNNER_TEMP/modnet"
           curl -fsSL -o "$RUNNER_TEMP/portrait.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/Black_bearded_man_smiling,_2442565.jpg?width=900"
           cd engine

@@ -745,11 +745,11 @@ function FontPanel({ p, patch }: { p: Project; patch: (d: Record<string, unknown
                 {(f.scripts ?? []).slice(0, 4).join(' · ')} {f.variable ? '· variable' : ''}
               </div>
             </span>
-            <span className="badge">{f.category}</span>
+            <span className="badge" title={f.on_demand ? 'From the Google Fonts library: downloads the first time you use it' : undefined}>{f.on_demand ? 'library' : f.category}</span>
           </button>
         ))}
       </div>
-      {data && <p className="hint">{data.total ?? data.fonts.length} fonts · all free licences (OFL / Apache). The live overlay uses your browser's font; “Exact preview” shows the real one.</p>}
+      {data && <p className="hint">{data.total ?? data.fonts.length} fonts, the whole Google Fonts library included · all free licences (OFL / Apache / UFL). The live overlay uses your browser's font; “Exact preview” shows the real one.</p>}
     </>
   )
 }

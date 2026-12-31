@@ -62,10 +62,22 @@ fn main() {
     let model = std::env::var_os("VAAKYA_MATTE_MODEL").map(PathBuf::from);
     let mut jobs: Vec<(String, String, Vec<Word>, bool)> = demos
         .iter()
-        .map(|(name, preset, text, step)| (name.to_string(), preset.to_string(), words(text, 0.2, *step), false))
+        .map(|(name, preset, text, step)| {
+            (
+                name.to_string(),
+                preset.to_string(),
+                words(text, 0.2, *step),
+                false,
+            )
+        })
         .collect();
     if cfg!(feature = "matte") && model.is_some() {
-        jobs.push(("behind-you".into(), "golden-hook".into(), words("CAPTIONS BEHIND YOU", 0.3, 0.9), true));
+        jobs.push((
+            "behind-you".into(),
+            "golden-hook".into(),
+            words("CAPTIONS BEHIND YOU", 0.3, 0.9),
+            true,
+        ));
     }
     for (name, preset, ws, behind) in jobs {
         let dst = out.join(format!("{name}.mp4"));
@@ -91,7 +103,10 @@ fn main() {
             },
         )
         .unwrap_or_else(|e| panic!("{name}: {e}"));
-        println!("{name}: {}x{} {} frames, {} matted, {:.1}s", r.width, r.height, r.frames, r.frames_matted, r.render_secs);
+        println!(
+            "{name}: {}x{} {} frames, {} matted, {:.1}s",
+            r.width, r.height, r.frames, r.frames_matted, r.render_secs
+        );
         assert!(Path::new(&dst).exists());
     }
 }

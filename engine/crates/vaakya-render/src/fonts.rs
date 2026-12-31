@@ -375,22 +375,30 @@ impl FontDb {
         let id = format!("user-{hex}");
         let path = self.cache_dir.join("user").join(format!("{id}.font"));
         if let Some(dir) = path.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| FontError::Io(dir.display().to_string(), e))?;
+            std::fs::create_dir_all(dir)
+                .map_err(|e| FontError::Io(dir.display().to_string(), e))?;
         }
         std::fs::write(&path, &data).map_err(|e| FontError::Io(path.display().to_string(), e))?;
-        self.user.lock().expect("user fonts").insert(id.clone(), Arc::new(data));
+        self.user
+            .lock()
+            .expect("user fonts")
+            .insert(id.clone(), Arc::new(data));
         Ok((id, family))
     }
 
     fn user_font(&self, id: &str) -> Option<Arc<Vec<u8>>> {
-        if !id.starts_with("user-") || !id[5..].chars().all(|c| c.is_ascii_hexdigit()) || id.len() != 21 {
+        if !id.starts_with("user-")
+            || !id[5..].chars().all(|c| c.is_ascii_hexdigit())
+            || id.len() != 21
+        {
             return None;
         }
         let mut m = self.user.lock().expect("user fonts");
         if let Some(b) = m.get(id) {
             return Some(b.clone());
         }
-        let d = Arc::new(std::fs::read(self.cache_dir.join("user").join(format!("{id}.font"))).ok()?);
+        let d =
+            Arc::new(std::fs::read(self.cache_dir.join("user").join(format!("{id}.font"))).ok()?);
         m.insert(id.to_string(), d.clone());
         Some(d)
     }

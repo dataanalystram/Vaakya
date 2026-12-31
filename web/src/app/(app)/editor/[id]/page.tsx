@@ -25,6 +25,7 @@ const TOOLS: { id: Tool; label: string; icon: (p: React.SVGProps<SVGSVGElement>)
 const ASPECT: Record<string, number> = { '9:16': 9 / 16, '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9 }
 
 function Editor() {
+  const [safeGuide, setSafeGuide] = useState(false)
   const { id } = useParams<{ id: string }>()
   const sp = useSearchParams()
   const router = useRouter()
@@ -267,15 +268,30 @@ function Editor() {
               </>
             ) : (
               line && (
-                <div className="cap-live" style={{ bottom: '18%', fontFamily: p.font ? `'${p.font}', var(--sans)` : undefined }} data-testid="cap-overlay">
+                <div
+                  className="cap-live"
+                  style={{
+                    ...(typeof (p.styleOverrides as any)?.position?.y === 'number' ? { top: `${(p.styleOverrides as any).position.y * 100}%`, bottom: 'auto', transform: 'translateY(-50%)' } : { bottom: '18%' }),
+                    fontFamily: p.font ? `'${p.font}', var(--sans)` : undefined,
+                    color: (p.styleOverrides as any)?.fill?.color ?? undefined,
+                  }}
+                  data-testid="cap-overlay"
+                >
                   {line.idx.map((i) => (
                     <React.Fragment key={i}>
-                      {i === activeIdx ? <b>{shown(i)}</b> : shown(i)}{' '}
+                      {i === activeIdx ? <b style={{ color: (p.styleOverrides as any)?.active?.color ?? undefined }}>{shown(i)}</b> : shown(i)}{' '}
                     </React.Fragment>
                   ))}
                 </div>
               )
             )}
+            {safeGuide && (
+              // Reels / Shorts safe area: the app UI covers the top ~10 %, the bottom ~20 % and the right-hand buttons
+              <div aria-hidden style={{ position: 'absolute', left: '6%', right: '14%', top: '10%', bottom: '20%', border: '1.5px dashed rgba(255,212,0,.8)', borderRadius: 6, pointerEvents: 'none' }} data-testid="safe-zone-guide" />
+            )}
+            <button className="chip" style={{ position: 'absolute', top: 8, right: 8, fontSize: 11, opacity: 0.85 }} aria-pressed={safeGuide} onClick={() => setSafeGuide((v) => !v)} title="Show where Reels, Shorts and TikTok buttons cover the video" data-testid="safe-zone-toggle">
+              Safe zone
+            </button>
           </div>
         </section>
 

@@ -278,8 +278,8 @@ pub(super) fn extend(v: &mut Vec<StyleSpec>) {
         animation: anim(Enter::SlideUp, WordMotion::Sweep, 0.2),
         tags: tags(&["kids", "read along", "learning", "phonics"]),
         ..base(
-            "read-along",
-            "Read Along",
+            "storybook-trail",
+            "Storybook Trail",
             Kids,
             "Atkinson Hyperlegible",
             700,

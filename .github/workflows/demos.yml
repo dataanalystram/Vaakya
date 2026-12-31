@@ -31,7 +31,7 @@ jobs:
       - name: GIFs for the README
         working-directory: demos
         run: |
-          rm -f _source.mp4
+          rm -f _source.mp4 _wide.mp4
           for f in *.mp4; do
             n="${f%.mp4}"
             ffmpeg -nostdin -v error -y -i "$f" -vf "fps=12,scale=270:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" "$n.gif"

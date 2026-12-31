@@ -42,6 +42,14 @@ fn main() {
         "-vf", "scale=-2:1500,crop=844:1500,zoompan=z='min(zoom+0.0009,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=720x1280:fps=30,format=yuv420p",
         "-t", &secs.to_string(), "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-shortest", clip.to_str().unwrap(),
     ]);
+    // behind-you needs background around the head, so the whole photo sits low in the frame over a
+    // stretched, blurred copy of its own top edge (no seam)
+    let wide = out.join("_wide.mp4");
+    ff(&[
+        "-loop", "1", "-i", photo.to_str().unwrap(), "-f", "lavfi", "-i", &format!("anullsrc=r=44100:cl=mono:d={secs}"),
+        "-filter_complex", "[0]crop=iw:30:0:0,scale=720:1280,boxblur=20:2[bg];[0]scale=720:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,Y/160)'[fg];[bg][fg]overlay=0:H-h,fps=30,format=yuv420p[v]",
+        "-map", "[v]", "-map", "1:a", "-t", &secs.to_string(), "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", "-shortest", wide.to_str().unwrap(),
+    ]);
     let telugish = "Hello friends ee video lo captions ela cheyyalo chuddam";
     let hinglish = "Aaj hum seekhenge best editing tricks bilkul free";
     let hindi = "नमस्ते दोस्तों आज हम कुछ नया सीखेंगे";
@@ -83,12 +91,12 @@ fn main() {
         let dst = out.join(format!("{name}.mp4"));
         // behind-you uses a big centred caption so it crosses the person
         let overrides = behind.then(|| {
-            serde_json::json!({ "font": { "size": 0.11 }, "position": { "y": 0.42, "max_width": 0.98, "safe_zone": false } })
+            serde_json::json!({ "font": { "size": 0.11 }, "position": { "y": 0.40, "max_width": 0.98, "safe_zone": false } })
         });
         let r = video::render(
             &db,
             &RenderRequest {
-                input: Some(clip.clone()),
+                input: Some(if behind { wide.clone() } else { clip.clone() }),
                 output_path: dst.clone(),
                 words: ws,
                 preset: Some(preset.clone()),

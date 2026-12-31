@@ -1,0 +1,112 @@
+/**
+ * Every-button crawl. Signs up a fresh Free account (real /api/auth/sign-up), seeds one project with words,
+ * then on every app screen clicks every visible control one at a time (fresh page load before each click)
+ * and records what happened:
+ *   - errors: uncaught page errors, console errors, failed requests, HTTP 5xx (on load or after a click)
+ *   - dead:   a click that changed nothing — no DOM change, no navigation, no request, no dialog, no popup
+ * Controls that spend money or destroy data (sign out, delete, pay, upgrade, …) are listed as skipped.
+ * Writes OUT (default crawl-report.json); exit 1 when any screen has errors or any control is dead.
+ *   BASE=http://localhost:3000 TURNSTILE_TOKEN=… node tests/screens/crawl.mjs
+ */
+import { chromium } from '@playwright/test'
+import fs from 'node:fs'
+
+const BASE = process.env.BASE || 'http://localhost:3000'
+const OUT = process.env.OUT || 'crawl-report.json'
+fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true })
+const SKIP = /sign ?out|log ?out|delete|remove|revoke|deactivate|close account|pay|buy|checkout|upgrade|subscribe|top.?up|razorpay|stripe/i
+const CONTROLS = 'button, a[href], [role=button], [role=tab], [role=switch], [role=menuitem], input[type=checkbox], input[type=radio], select, summary'
+// console noise that is not ours (browser/devtools/extension, React dev hints)
+const IGNORE = /Download the React DevTools|favicon|ResizeObserver loop|net::ERR_ABORTED/i
+
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+const report = { at: new Date().toISOString(), base: BASE, screens: [] }
+
+const email = `crawl-${Date.now()}@example.test`
+const su = await ctx.request.post(`${BASE}/api/auth/sign-up`, { timeout: 180_000, data: { email, password: 'Correct-Horse-Battery-9!', name: 'Crawl Bot', turnstileToken: process.env.TURNSTILE_TOKEN || '', deviceId: crypto.randomUUID() } })
+if (!su.ok()) throw new Error(`sign-up ${su.status()} ${await su.text()}`)
+const words = 'नमस्ते दोस्तों आज हम सीखेंगे कि कैसे एक अच्छा वीडियो बनाते हैं'.split(' ').map((t, i) => ({ text: t, start: 0.4 + i * 0.42, end: 0.76 + i * 0.42 }))
+const pr = await ctx.request.post(`${BASE}/api/projects`, { timeout: 120_000, data: { title: 'Crawl project', language: 'hi', script: 'native', aspect: '9:16', status: 'done', words, durationSec: 5 } })
+if (!pr.ok()) throw new Error(`project ${pr.status()} ${await pr.text()}`)
+const pid = (await pr.json()).doc.id
+
+const SCREENS = (process.env.SCREENS || `/dashboard,/new,/styles,/plans,/settings,/welcome,/editor/${pid}`).split(',')
+
+function watch(page, sink) {
+  page.on('pageerror', (e) => sink.push(`pageerror: ${e.message.slice(0, 200)}`))
+  page.on('console', (m) => m.type() === 'error' && !IGNORE.test(m.text()) && sink.push(`console: ${m.text().slice(0, 200)}`))
+  page.on('requestfailed', (r) => !IGNORE.test(r.failure()?.errorText ?? '') && sink.push(`failed: ${r.method()} ${r.url().replace(BASE, '')} ${r.failure()?.errorText ?? ''}`))
+  page.on('response', (r) => r.status() >= 500 && sink.push(`HTTP ${r.status()} ${r.request().method()} ${r.url().replace(BASE, '')}`))
+}
+
+async function open(url, sink) {
+  const page = await ctx.newPage()
+  watch(page, sink)
+  await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 120_000 }).catch((e) => sink.push(`goto: ${e.message.slice(0, 160)}`))
+  await page.waitForTimeout(400)
+  return page
+}
+
+async function controls(page) {
+  return page.locator(CONTROLS).evaluateAll((els) =>
+    els.map((el, i) => {
+      const r = el.getBoundingClientRect()
+      const st = getComputedStyle(el)
+      const visible = r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none'
+      const label = (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.getAttribute('href') || el.getAttribute('name') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)
+      return { i, label, tag: el.tagName.toLowerCase(), visible, disabled: el.disabled || el.getAttribute('aria-disabled') === 'true', href: el.getAttribute('href') }
+    }),
+  )
+}
+
+for (const url of SCREENS) {
+  const screen = { url, load_errors: [], clicked: [], dead: [], errors: [], skipped: [], disabled: [] }
+  report.screens.push(screen)
+  const p0 = await open(url, screen.load_errors)
+  const list = (await controls(p0)).filter((c) => c.visible)
+  await p0.close()
+  for (const c of list) {
+    if (c.disabled) { screen.disabled.push(c.label); continue }
+    if (SKIP.test(c.label) || (c.href && SKIP.test(c.href))) { screen.skipped.push(c.label); continue }
+    const errs = []
+    const page = await open(url, errs)
+    const before = errs.length
+    const el = page.locator(CONTROLS).nth(c.i)
+    const now = await el.evaluate((e) => (e.getAttribute('aria-label') || e.innerText || e.getAttribute('title') || e.getAttribute('href') || e.getAttribute('name') || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)).catch(() => null)
+    if (now !== c.label) { await page.close(); continue } // page renders differently on reload; not this control
+    await page.evaluate(() => {
+      window.__mut = 0
+      new MutationObserver((m) => (window.__mut += m.length)).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
+    })
+    let requests = 0, dialog = false, popup = false
+    page.on('request', () => requests++)
+    page.on('dialog', (d) => { dialog = true; d.dismiss().catch(() => {}) })
+    ctx.once('page', () => (popup = true))
+    const startUrl = page.url()
+    try {
+      if (c.tag === 'select') await el.selectOption({ index: 1 }, { timeout: 3000 }).catch(() => el.click({ timeout: 3000 }))
+      else await el.click({ timeout: 4000 })
+    } catch (e) {
+      errs.push(`click: ${e.message.split('\n')[0].slice(0, 160)}`)
+    }
+    await page.waitForTimeout(900)
+    const mut = await page.evaluate(() => window.__mut ?? 0).catch(() => 1) // navigated away = changed
+    const moved = page.url() !== startUrl
+    const alive = mut > 0 || moved || requests > 0 || dialog || popup
+    screen.clicked.push({ label: c.label, mut, moved, requests, dialog, popup })
+    if (!alive) screen.dead.push(c.label)
+    if (errs.length > before) screen.errors.push({ label: c.label, errors: errs.slice(before) })
+    await page.close()
+  }
+  console.log(`${url}: ${screen.clicked.length} clicked, ${screen.dead.length} dead, ${screen.errors.length} with errors, ${screen.load_errors.length} load errors, ${screen.skipped.length} skipped`)
+  for (const d of screen.dead) console.log(`  DEAD  ${d}`)
+  for (const e of screen.errors) console.log(`  ERROR ${e.label}: ${e.errors.join(' | ')}`)
+  for (const e of screen.load_errors) console.log(`  LOAD  ${e}`)
+}
+await browser.close()
+const bad = report.screens.reduce((n, s) => n + s.dead.length + s.errors.length + s.load_errors.length, 0)
+report.problems = bad
+fs.writeFileSync(OUT, JSON.stringify(report, null, 2))
+console.log(`\n${report.screens.reduce((n, s) => n + s.clicked.length, 0)} controls clicked on ${report.screens.length} screens; ${bad} problems`)
+process.exit(bad ? 1 : 0)

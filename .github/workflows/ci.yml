@@ -144,3 +144,65 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: speech-e2e, path: speech-out, retention-days: 14 }
+  app-crawl:
+    # The real app (next build + start) on the real engine (fake ASR): API smoke through every screen's
+    # endpoints, then click every visible control on every screen; fails on dead controls or any error.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: file:${{ github.workspace }}/app.db
+      PAYLOAD_SECRET: ci-secret-0123456789abcdef
+      VAAKYA_ENGINE_URL: http://127.0.0.1:8787
+      TURNSTILE_SECRET: 1x0000000000000000000000000000000AA
+      TURNSTILE_TOKEN: XXXX.DUMMY.TOKEN.XXXX
+      HIBP_CHECK: "0"
+      COOKIE_SECURE: "0"
+      APP_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg 8.1
+        run: |
+          bash scripts/fetch_ffmpeg.sh "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "engine -> target", key: speech-e2e }
+      - name: build engine
+        working-directory: engine
+        run: cargo build --release -p vaakya-server --no-default-features --features tinyasr,matte
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml }
+      - name: install
+        working-directory: web
+        run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+      - name: secrets for this run
+        run: |
+          echo "VAAKYA_ENGINE_TOKEN=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "BYOK_KEK=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - name: database schema (Payload push via the auth integration test)
+        working-directory: web
+        run: pnpm exec vitest run --config ./vitest.config.mts tests/int/auth.int.spec.ts
+      - name: next build
+        working-directory: web
+        run: pnpm build
+      - name: start engine + app
+        run: |
+          mkdir -p "$RUNNER_TEMP/media"
+          VAAKYA_ASR=fake VAAKYA_BIND=127.0.0.1:8787 VAAKYA_DATA_DIR="$RUNNER_TEMP/var" VAAKYA_MEDIA_ROOT="$RUNNER_TEMP/media" \
+            engine/target/release/vaakya-server > engine.log 2>&1 &
+          (cd web && ENGINE_MEDIA_ROOT="$RUNNER_TEMP/media" MEDIA_DIR="$RUNNER_TEMP/app-media" pnpm start -p 3000 > ../app.log 2>&1 &)
+          for i in $(seq 1 90); do curl -fsS -o /dev/null localhost:3000/sign-in && break; sleep 2; done
+          curl -fsS -o /dev/null -w "sign-in %{http_code}\n" localhost:3000/sign-in
+      - name: every-button crawl
+        working-directory: web
+        run: BASE=http://localhost:3000 OUT=../crawl-out/crawl-report.json node tests/screens/crawl.mjs
+      - if: always()
+        run: |
+          tail -40 app.log || true
+          tail -20 engine.log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: app-crawl, path: crawl-out, retention-days: 14 }

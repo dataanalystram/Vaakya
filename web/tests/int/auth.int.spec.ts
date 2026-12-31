@@ -363,7 +363,7 @@ describe('API keys (MCP)', () => {
     expect((a.user as any)._readOnly).toBe(true)
     expect((await apiKeyStrategy.authenticate({ headers: new Headers({ authorization: `Bearer ${key}x` }), payload })).user).toBeNull()
     const k = (await payload.find({ collection: 'api-keys', where: { prefix: { equals: prefix } }, overrideAccess: true })).docs[0]
-    expect(k.secretHash).not.toContain(key.split('_')[2])
+    expect(k.secretHash).not.toContain(key.split('_').slice(2).join('_')) // the secret is base64url and may itself contain '_'
     await payload.update({ collection: 'api-keys', id: k.id, overrideAccess: true, data: { revokedAt: new Date().toISOString() } })
     expect((await apiKeyStrategy.authenticate({ headers: new Headers({ authorization: `Bearer ${key}` }), payload })).user).toBeNull()
   })

@@ -56,6 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: vaakya-android-apk, path: apk }
       - name: Enable KVM
@@ -69,16 +70,13 @@ jobs:
           arch: x86_64
           target: google_apis
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            APK=$(ls apk/*.apk | grep -i -E "universal|x86_64" | head -1); [ -n "$APK" ] || APK=$(ls apk/*.apk | head -1); echo "installing $APK"
-            adb install -r "$APK"
-            adb shell monkey -p com.vaakya.app -c android.intent.category.LAUNCHER 1
-            sleep 25
-            adb exec-out screencap -p > launch.png
-            adb shell dumpsys activity activities | grep -i "com.vaakya.app" | head -5
-            adb shell pidof com.vaakya.app && echo APP_RUNNING
-            adb logcat -d | grep -i -E "vaakya|tauri|FATAL" | tail -60 > logcat.txt || true
-            ! grep -q "FATAL EXCEPTION" logcat.txt
+          script: bash apps/tauri/scripts/emulator_smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: android-emulator-proof, path: "launch.png\nlogcat.txt", retention-days: 14 }
+        with:
+          name: android-emulator-proof
+          retention-days: 14
+          path: |
+            launch.png
+            ui.xml
+            logcat.txt

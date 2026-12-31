@@ -102,3 +102,45 @@ jobs:
           docker logs eng 2>&1 | tail -20
           cat health.json
           python3 -c "import json;h=json.load(open('health.json'));assert h['ok'] and h['ffmpeg']['ok'], h"
+  speech-e2e:
+    # Real speech through the real engine: FLEURS clips (te, hi, ta, ml, kn) -> TinyASR -> captions
+    # (native + Roman) -> burn-in render. Fails on WER over threshold or any broken step.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg 8.1
+        run: |
+          bash scripts/fetch_ffmpeg.sh "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP/ffmpeg" >> "$GITHUB_PATH"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "engine -> target", key: speech-e2e }
+      - name: build engine (TinyASR + behind-speaker)
+        working-directory: engine
+        run: cargo build --release -p vaakya-server --no-default-features --features tinyasr,matte
+      - name: TinyASR packs (pinned revision)
+        run: |
+          set -e
+          rev=0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239
+          d="$RUNNER_TEMP/tinyasr"; mkdir -p "$d"
+          for f in hi-mr-ur.tzf ta-te-kn-ml.tzf silero_vad.onnx tinylid.bin tinypar.tpar; do
+            curl -fsSL --retry 3 "https://huggingface.co/TelegramMessenger/TinyASR/resolve/$rev/models/$f.gz" | gunzip > "$d/$f"
+          done
+          ls -la "$d"
+      - name: speech end to end
+        run: |
+          set -o pipefail
+          curl -fsSL -o "$RUNNER_TEMP/portrait.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/Black_bearded_man_smiling,_2442565.jpg?width=900"
+          export VAAKYA_ENGINE_TOKEN="$(openssl rand -hex 24)"
+          VAAKYA_ASR=tiny VAAKYA_TINYASR_DIR="$RUNNER_TEMP/tinyasr" VAAKYA_BIND=127.0.0.1:8787 \
+            VAAKYA_DATA_DIR="$RUNNER_TEMP/var" VAAKYA_MEDIA_ROOT="$RUNNER_TEMP/media" \
+            engine/target/release/vaakya-server > engine.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS 127.0.0.1:8787/health > /dev/null && break; sleep 1; done
+          python3 scripts/speech_e2e.py --engine http://127.0.0.1:8787 --token "$VAAKYA_ENGINE_TOKEN" \
+            --photo "$RUNNER_TEMP/portrait.jpg" --out speech-out --report speech-out/speech_e2e.json
+      - if: always()
+        run: tail -30 engine.log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: speech-e2e, path: speech-out, retention-days: 14 }

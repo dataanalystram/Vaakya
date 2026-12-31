@@ -173,6 +173,33 @@ fn word_anim(
     }
 }
 
+/// A word scaled up (active highlight, pop, a per-word override) grows around its centre and would cover
+/// the spaces next to it. Push the other words on its line apart by the growth, half each side, so a
+/// line never reads as "BESTEDITING" and stays centred.
+fn reflow_scaled(cue: &CueLayout, mut st: Vec<(usize, WordAnim)>) -> Vec<(usize, WordAnim)> {
+    let n = st.len();
+    for i in 0..n {
+        let (ki, ref ai) = st[i];
+        let g = (ai.scale - 1.0).max(0.0) * cue.words[ki].word.width / 2.0;
+        if g <= 0.01 || ai.opacity <= 0.003 {
+            continue;
+        }
+        let (li, xi) = (cue.words[ki].line, cue.words[ki].x);
+        for j in 0..n {
+            let kj = st[j].0;
+            if j == i || cue.words[kj].line != li {
+                continue;
+            }
+            if cue.words[kj].x < xi {
+                st[j].1.dx -= g;
+            } else {
+                st[j].1.dx += g;
+            }
+        }
+    }
+    st
+}
+
 fn word_transform(pw: &PlacedWord, an: &WordAnim, px: f32, rot: Transform) -> Transform {
     let cx = pw.word.width / 2.0;
     let cy = -0.33 * px;
@@ -437,7 +464,7 @@ pub fn draw_cue(
         Transform::identity()
     };
     // animation state per word
-    let states: Vec<(usize, WordAnim, Transform, Option<Path>)> = cue
+    let states: Vec<(usize, WordAnim)> = cue
         .words
         .iter()
         .enumerate()
@@ -458,6 +485,13 @@ pub fn draw_cue(
                     an.opacity = 0.0;
                 }
             }
+            (k, an)
+        })
+        .collect();
+    let states: Vec<(usize, WordAnim, Transform, Option<Path>)> = reflow_scaled(cue, states)
+        .into_iter()
+        .map(|(k, an)| {
+            let pw = &cue.words[k];
             let tr = word_transform(pw, &an, px, rot);
             let path = if an.opacity > 0.003 {
                 visible_path(pw, &an, style)

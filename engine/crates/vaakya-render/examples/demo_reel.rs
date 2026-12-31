@@ -83,7 +83,7 @@ fn main() {
         let dst = out.join(format!("{name}.mp4"));
         // behind-you uses a big centred caption so it crosses the person
         let overrides = behind.then(|| {
-            serde_json::json!({ "font": { "size": 0.15 }, "position": { "y": 0.42, "max_width": 0.98, "safe_zone": false } })
+            serde_json::json!({ "font": { "size": 0.11 }, "position": { "y": 0.42, "max_width": 0.98, "safe_zone": false } })
         });
         let r = video::render(
             &db,
@@ -93,7 +93,7 @@ fn main() {
                 words: ws,
                 preset: Some(preset.clone()),
                 overrides,
-                aspect: Aspect::Portrait,
+                aspect: Aspect::Vertical,
                 resolution: 720,
                 fps: 30,
                 output: Output::Mp4,

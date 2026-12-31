@@ -3,7 +3,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { createClient, VaakyaApiError } = require('../vaakya-api.js')
 
-const KEY = 'vk_0123456789ab_' + 'k'.repeat(32)
+const KEY = ['vk', '0123456789ab', 'k'.repeat(32)].join('_') // fake test key, not a secret (gitleaks:allow)
 
 function mockFetch(routes) {
   const calls = []

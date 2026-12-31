@@ -17,6 +17,7 @@ Snapshot date: 2026-12-30 (sandbox, Europe/Dublin). Nothing here is fabricated. 
 - Tauri 2 apps (apps/tauri, docs/APPS.md): Linux `cargo check` failed only because of the same core error; re-run needed.
 - Mobile UI fixes (single-column editor, header): build passes, but mobile screenshots are from BEFORE the fix. The old mobile shots show the editor preview cut off and a crowded dashboard header.
 - Payload Critical-CH header fix + lazy analytics (site speed): in the source, not measured.
+- Editor plugins (apps/plugins, 2026-12-31): Premiere Pro UXP panel, After Effects ScriptUI script, DaVinci Resolve Python script, all signing in with the existing Settings > API keys. Unit tests plus mock-host tests (node --test, python -m unittest) pass in the sandbox and run in CI job `plugins`. None has been run inside Premiere, After Effects or Resolve.
 
 ## 3. Not built yet
 - Telugu/Hindi/other speech → English subtitles: built-in Whisper "translate" path exists but quality is NOT measured. IndicTrans2 offline translator (MIT, int8 ONNX) downloaded to models/indictrans2/, not wired into the engine. No "Subtitles in English" option in the app UI yet (app offers native / Roman / both). Eval set ready: 105 FLEURS clips, 7 languages (reports/data/fleurs_st/).
@@ -40,6 +41,7 @@ Snapshot date: 2026-12-30 (sandbox, Europe/Dublin). Nothing here is fabricated. 
 - iOS, Android, macOS and Windows app builds.
 - `/sign-in` hydration warning (unconfirmed); smoke test since the latest edits; Lighthouse after the speed fix.
 - Tamil, Santali and Japanese text in screenshots shows boxes (sandbox lacks fonts), not checked on a real device.
+- Editor plugins inside the real apps: Premiere (SRT import, then the manual drag to a caption track; sequence audio export with an .epr preset), After Effects (text layers with Indic fonts; curl on Windows), Resolve (ImportMedia/AppendToTimeline with .srt; Studio 21.1+ required for Python). Free-plan keys are read-only, so plugin export is refused on Free.
 
 ## 5. Things you need to do / decide
 1. Enable R2 in the Cloudflare dashboard (needs a card).

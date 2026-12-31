@@ -21,6 +21,7 @@ Vaakya is a web app, an Android app (in progress) and a desktop app built on one
 | **Use your own AI key** | Bring an ElevenLabs, OpenAI, Sarvam or other key. Your ElevenLabs key can stay in your browser and never reach our servers. |
 | **Best accuracy (optional)** | ElevenLabs Scribe on Vaakya's key, at 2× minutes. Ready to switch on. |
 | **Multi-track editor** | Video, audio, music, text and caption lanes; transitions, keyframes, filters; MP4, MOV, WebM and audio-only exports. |
+| **Editor plugins** | Pull Vaakya captions into Premiere Pro (caption file into the bin; send sequence audio), After Effects (one text layer per caption) and DaVinci Resolve (SRT into the Media Pool) with an API key. Unit and mock-host tests only; **not tested inside the apps** ([apps/plugins](apps/plugins/README.md)). |
 
 <table>
 <tr>

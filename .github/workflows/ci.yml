@@ -66,3 +66,15 @@ jobs:
           NODE_OPTIONS: --no-deprecation
         # engine.int needs a built engine binary (not built in this job)
         run: pnpm exec vitest run --config ./vitest.config.mts --exclude tests/int/engine.int.spec.ts
+  plugins:
+    # Editor plugins (apps/plugins): unit tests + mock-host tests only; no Adobe or Resolve apps here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: node tests (shared parser/API client, AE + Premiere on mock hosts)
+        run: node --test 'apps/plugins/shared/test/*.test.js' 'apps/plugins/aftereffects/test/*.test.js' 'apps/plugins/premiere/test/*.test.js'
+      - name: python tests (Resolve script)
+        run: python3 -m unittest discover -s apps/plugins/resolve -p 'test_*.py' -v

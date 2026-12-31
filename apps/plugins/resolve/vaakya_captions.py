@@ -19,8 +19,8 @@ What it does
      others (21.1.x). Default path: drag the .srt from the bin onto the timeline yourself.
 
 Resolve Free vs Studio: from Resolve 21.1, Python scripting (including Workspace > Scripts .py
-files) needs DaVinci Resolve Studio; Free 21.1 does not list .py scripts. Free 20.x and earlier did
-run menu scripts. External scripting (from a terminal) is Studio-only with Preferences > System >
+files) needs DaVinci Resolve Studio; Free 21.1 does not list .py scripts (Blackmagic says Python
+scripting was moved to Studio, so earlier Free builds had it; not checked here). External scripting (from a terminal) is Studio-only with Preferences > System >
 General > External scripting using = Local.
 
 API names: Resolve scripting README (Developer/Scripting/README.txt shipped with Resolve, "Last

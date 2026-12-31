@@ -201,7 +201,12 @@ pub struct FontDb {
     /// Where on-demand (catalogue) files are stored: `$VAAKYA_FONT_CACHE`, else `<root>/cache`.
     pub cache_dir: PathBuf,
     fetcher: Option<FontFetcher>,
+    /// Fonts users uploaded (brand fonts), by id `user-<sha256 prefix>`; stored under `<cache_dir>/user/`.
+    user: Mutex<HashMap<String, Arc<Vec<u8>>>>,
 }
+
+/// Largest brand font a user may upload.
+pub const MAX_USER_FONT_BYTES: usize = 15 * 1024 * 1024;
 
 fn key(s: &str) -> String {
     s.chars()
@@ -283,6 +288,7 @@ impl FontDb {
             cache: Mutex::new(HashMap::new()),
             cache_dir,
             fetcher: None,
+            user: Mutex::new(HashMap::new()),
         }
     }
 
@@ -347,8 +353,64 @@ impl FontDb {
         Ok(data)
     }
 
+    /// Store a user's own font (TTF/OTF). Returns `(id, family name from the font)`. The id is content-derived,
+    /// so the same file uploaded twice gets the same id; renders refer to it as the font family.
+    pub fn add_user_font(&self, data: Vec<u8>) -> Result<(String, String), FontError> {
+        use sha2::{Digest, Sha256};
+        if data.len() < 1000 || data.len() > MAX_USER_FONT_BYTES {
+            return Err(FontError::Parse("font file must be 1 KB to 15 MB".into()));
+        }
+        let face = rustybuzz::ttf_parser::Face::parse(&data, 0)
+            .map_err(|_| FontError::Parse("not a TrueType or OpenType font".into()))?;
+        let family = face
+            .names()
+            .into_iter()
+            .filter(|n| n.name_id == rustybuzz::ttf_parser::name_id::FAMILY && n.is_unicode())
+            .find_map(|n| n.to_string())
+            .unwrap_or_else(|| "Custom font".into());
+        let hex: String = Sha256::digest(&data)[..8]
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        let id = format!("user-{hex}");
+        let path = self.cache_dir.join("user").join(format!("{id}.font"));
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| FontError::Io(dir.display().to_string(), e))?;
+        }
+        std::fs::write(&path, &data).map_err(|e| FontError::Io(path.display().to_string(), e))?;
+        self.user.lock().expect("user fonts").insert(id.clone(), Arc::new(data));
+        Ok((id, family))
+    }
+
+    fn user_font(&self, id: &str) -> Option<Arc<Vec<u8>>> {
+        if !id.starts_with("user-") || !id[5..].chars().all(|c| c.is_ascii_hexdigit()) || id.len() != 21 {
+            return None;
+        }
+        let mut m = self.user.lock().expect("user fonts");
+        if let Some(b) = m.get(id) {
+            return Some(b.clone());
+        }
+        let d = Arc::new(std::fs::read(self.cache_dir.join("user").join(format!("{id}.font"))).ok()?);
+        m.insert(id.to_string(), d.clone());
+        Some(d)
+    }
+
     /// Best file of `name` for `weight` / `italic`.
     pub fn load(&self, name: &str, weight: u16, italic: bool) -> Result<LoadedFont, FontError> {
+        if let Some(data) = self.user_font(name.trim()) {
+            let lf = LoadedFont {
+                family: name.trim().to_string(),
+                data,
+                wght: None,
+                weight,
+                italic: false,
+            };
+            return if lf.face().is_some() {
+                Ok(lf)
+            } else {
+                Err(FontError::Parse(name.to_string()))
+            };
+        }
         let fam = self
             .family(name)
             .ok_or_else(|| FontError::Missing(name.to_string()))?;

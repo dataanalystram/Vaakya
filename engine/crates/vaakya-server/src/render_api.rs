@@ -827,3 +827,16 @@ fn fetch_font(url: &str) -> Result<Vec<u8>, String> {
         .read_to_vec()
         .map_err(|e| e.to_string())
 }
+
+/// Upload a user's brand font (raw TTF/OTF body). Returns `{id, family}`; renders use `id` as the font family.
+pub async fn upload_user_font(State(st): State<St>, body: axum::body::Bytes) -> Response {
+    let Some(db) = st.fonts.clone() else {
+        return err(StatusCode::SERVICE_UNAVAILABLE, "font pack not installed");
+    };
+    let data = body.to_vec();
+    match tokio::task::spawn_blocking(move || db.add_user_font(data)).await {
+        Ok(Ok((id, family))) => Json(json!({"id": id, "family": family})).into_response(),
+        Ok(Err(e)) => err(StatusCode::UNPROCESSABLE_ENTITY, e.to_string()),
+        Err(e) => err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
+    }
+}

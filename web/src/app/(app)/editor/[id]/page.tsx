@@ -725,6 +725,54 @@ function CaptionTweaks({ p, patch }: { p: Project; patch: (d: Record<string, unk
   )
 }
 
+/** Brand fonts: upload a .ttf/.otf (count set by plan), pick or remove it. */
+function MyFonts({ current, pick }: { current?: string | null; pick: (family: string) => void }) {
+  const toast = useToast()
+  const [d, setD] = useState<{ fonts: { id: string; family: string }[]; max: number } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const load = () => api('engine/fonts/mine').then(setD).catch(() => {})
+  useEffect(() => {
+    void load()
+  }, [])
+  const upload = async (f: File) => {
+    setBusy(true)
+    try {
+      const r = await fetch('/api/engine/fonts/upload', { method: 'POST', body: await f.arrayBuffer(), headers: { 'content-type': 'application/octet-stream' }, credentials: 'include' })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok) throw new Error(j.error ?? `Upload failed (${r.status})`)
+      setD({ fonts: j.fonts, max: j.max })
+      pick(j.font.id)
+      toast(`Font added: ${j.font.family}`, 'success')
+    } catch (e) {
+      toast((e as Error).message, 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+  if (!d) return null
+  return (
+    <div className="card flat col" style={{ padding: 10, gap: 6 }} data-testid="my-fonts">
+      <div className="row" style={{ gap: 8 }}>
+        <b className="grow" style={{ fontSize: 13 }}>Your fonts ({d.fonts.length}/{d.max})</b>
+        <label className={`btn sm${d.fonts.length >= d.max ? ' ghost' : ''}`} style={{ cursor: d.max ? 'pointer' : 'not-allowed' }} title={d.max ? 'Upload a .ttf or .otf you have the right to use' : 'Custom fonts need a paid plan'}>
+          {busy ? 'Uploading…' : 'Upload font'}
+          <input type="file" accept=".ttf,.otf,font/ttf,font/otf" hidden disabled={busy || !d.max} onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])} data-testid="font-upload" />
+        </label>
+      </div>
+      {d.fonts.map((f) => (
+        <div key={f.id} className="row" style={{ gap: 8 }}>
+          <button className="font-row grow" aria-pressed={current === f.id} onClick={() => pick(f.id)}>
+            <b>{f.family}</b>
+          </button>
+          <button className="btn sm ghost" aria-label={`Remove ${f.family}`} onClick={() => api(`engine/fonts/mine/${f.id}`, { method: 'DELETE' }).then(setD as never).then(load)}>
+            ×
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function FontPanel({ p, patch }: { p: Project; patch: (d: Record<string, unknown>) => Promise<unknown> }) {
   const toast = useToast()
   const [q, setQ] = useState('')
@@ -744,6 +792,7 @@ function FontPanel({ p, patch }: { p: Project; patch: (d: Record<string, unknown
   return (
     <>
       <h4>Font</h4>
+      <MyFonts current={p.font} pick={pick} />
       <input className="input" placeholder="Search fonts…" value={q} onChange={(e) => setQ(e.target.value)} data-testid="font-search" />
       {lang?.group === 'indic' && (
         <label className="check">

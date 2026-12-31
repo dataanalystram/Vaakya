@@ -23,6 +23,8 @@ export interface PlanLimits {
   byokConsumesPoolMinutes: boolean
   byokFairUseMin: number
   devices: number
+  /** Brand fonts a user may upload. */
+  customFonts: number
 }
 
 export const CLOUD_EXPORT_MAX = { height: 1080, fps: 30 }
@@ -46,6 +48,7 @@ export function fromPricingFile(p: Record<string, any>): PlanLimits {
     byokConsumesPoolMinutes: p.byok_consumes_pool_minutes ?? false,
     byokFairUseMin: Number(p.byok_fair_use_min ?? 0),
     devices: Number(p.devices ?? 2),
+    customFonts: Number(p.custom_fonts ?? 0),
   }
 }
 

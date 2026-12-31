@@ -705,6 +705,7 @@ pub fn router(st: St) -> Router {
         .route("/v1/styles", get(render_api::list_styles))
         .route("/v1/styles/{id}", get(render_api::style_thumb))
         .route("/v1/fonts", get(render_api::list_fonts))
+        .route("/v1/fonts/user", post(render_api::upload_user_font))
         .route("/v1/preview", post(render_api::preview))
         .route("/v1/renders", post(render_api::create_render))
         .route("/v1/timeline/renders", post(render_api::create_render))

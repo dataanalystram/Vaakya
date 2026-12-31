@@ -114,6 +114,46 @@ export const projectEndpoints = [
     const r = await engine().styleThumb(String(req.routeParams?.id))
     return new Response(await r.arrayBuffer(), { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } })
   }),
+  // Brand fonts: count limited by plan (plan_limits custom_fonts); kept in the user's preferences as {id, family}
+  wrap('get', '/engine/fonts/mine', async (req) => {
+    const u = userOf(req)
+    const cur = await req.payload.findByID({ collection: 'users', id: u.id, depth: 0, overrideAccess: true })
+    const { limits } = await limitsFor(req.payload, u.id)
+    return reply(200, { fonts: ((cur.preferences as any)?.customFonts ?? []) as unknown[], max: limits.customFonts })
+  }),
+  wrap('post', '/engine/fonts/upload', async (req) => {
+    const u = userOf(req)
+    const { limits } = await limitsFor(req.payload, u.id)
+    const cur = await req.payload.findByID({ collection: 'users', id: u.id, depth: 0, overrideAccess: true })
+    const prefs = { ...((cur.preferences as object) ?? {}) } as Record<string, any>
+    const mine: { id: string; family: string }[] = Array.isArray(prefs.customFonts) ? prefs.customFonts : []
+    const buf = new Uint8Array(await (req as unknown as Request).arrayBuffer())
+    if (buf.byteLength < 1000 || buf.byteLength > 15 * 1024 * 1024) throw new HttpError(400, 'Upload a .ttf or .otf font between 1 KB and 15 MB.')
+    const sig = String.fromCharCode(...buf.slice(0, 4))
+    if (!(sig === 'OTTO' || sig === 'true' || (buf[0] === 0 && buf[1] === 1 && buf[2] === 0 && buf[3] === 0))) throw new HttpError(400, 'That file is not a TrueType or OpenType font.')
+    let r: { id: string; family: string }
+    try {
+      r = await engine().uploadFont(buf)
+    } catch (e) {
+      throw new HttpError(400, `That font could not be read: ${(e as Error).message}`)
+    }
+    if (!mine.some((f) => f.id === r.id)) {
+      if (mine.length >= limits.customFonts) throw new HttpError(402, limits.customFonts ? `Your plan holds ${limits.customFonts} custom font${limits.customFonts > 1 ? 's' : ''}. Remove one or upgrade.` : 'Custom fonts need a paid plan.', { upgrade: true })
+      mine.push({ id: r.id, family: String(r.family).slice(0, 80) })
+    }
+    prefs.customFonts = mine
+    await req.payload.update({ collection: 'users', id: u.id, overrideAccess: true, data: { preferences: prefs } as never })
+    return reply(200, { font: r, fonts: mine, max: limits.customFonts })
+  }),
+  wrap('delete', '/engine/fonts/mine/:fid', async (req) => {
+    const u = userOf(req)
+    const fid = String((req as any).routeParams?.fid ?? '')
+    const cur = await req.payload.findByID({ collection: 'users', id: u.id, depth: 0, overrideAccess: true })
+    const prefs = { ...((cur.preferences as object) ?? {}) } as Record<string, any>
+    prefs.customFonts = (Array.isArray(prefs.customFonts) ? prefs.customFonts : []).filter((f: { id: string }) => f.id !== fid)
+    await req.payload.update({ collection: 'users', id: u.id, overrideAccess: true, data: { preferences: prefs } as never })
+    return reply(200, { fonts: prefs.customFonts })
+  }),
   wrap('get', '/engine/fonts', async (req) => {
     userOf(req)
     return reply(200, await engine().fonts(q(req).get('q') ?? '', q(req).get('script') ?? ''))

@@ -91,3 +91,22 @@ fn a_download_that_is_not_a_font_is_rejected_and_not_cached() {
         0
     );
 }
+
+#[test]
+fn user_brand_font_is_stored_and_loads_by_id() {
+    let d = tempfile::tempdir().unwrap();
+    let db = db_in(d.path());
+    let bytes = std::fs::read(db.root.join(&db.family("Bangers").unwrap().files[0].file)).unwrap();
+    let (id, fam) = db.add_user_font(bytes.clone()).unwrap();
+    assert!(id.starts_with("user-") && id.len() == 21, "{id}");
+    assert_eq!(fam, "Bangers");
+    assert_eq!(db.add_user_font(bytes).unwrap().0, id, "same file, same id");
+    let f = db.load(&id, 700, false).unwrap();
+    assert!(f.face().is_some());
+    // a fresh FontDb on the same cache finds it on disk; the chain puts it first
+    let db2 = db_in(d.path());
+    let chain = db2.chain(&id, &[], 700, false);
+    assert_eq!(chain[0].family, id);
+    assert!(db2.add_user_font(b"not a font".repeat(200)).is_err());
+    assert!(db2.load("user-../../etc", 400, false).is_err());
+}

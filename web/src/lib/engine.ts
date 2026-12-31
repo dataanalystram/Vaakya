@@ -128,6 +128,11 @@ export class EngineClient {
     return r.media_path
   }
 
+  /** Store a user's brand font (TTF/OTF bytes); returns the font id renders use as the family. */
+  uploadFont(bytes: Uint8Array) {
+    return this.req<{ id: string; family: string }>('POST', '/v1/fonts/user', bytes, { 'content-type': 'application/octet-stream' })
+  }
+
   async uploadFile(filePath: string): Promise<string> {
     const { readFile } = await import('node:fs/promises')
     const path = await import('node:path')

@@ -248,6 +248,11 @@ impl FontDb {
         Ok(Self::from_manifest(dir, m))
     }
 
+    /// Store on-demand files here instead of `$VAAKYA_FONT_CACHE` / `<root>/cache`.
+    pub fn set_cache_dir(&mut self, dir: PathBuf) {
+        self.cache_dir = dir;
+    }
+
     /// Install the downloader for catalogue fonts. Without one, catalogue families are listed but fail to load.
     pub fn set_fetcher(&mut self, f: FontFetcher) {
         self.fetcher = Some(f);

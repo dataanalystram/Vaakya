@@ -5,8 +5,9 @@ use std::sync::Arc;
 use vaakya_render::fonts::{FontDb, GOOGLE_FONTS_RAW};
 
 fn db_in(cache: &std::path::Path) -> FontDb {
-    std::env::set_var("VAAKYA_FONT_CACHE", cache);
-    FontDb::open_default().expect("font pack")
+    let mut db = FontDb::open_default().expect("font pack");
+    db.set_cache_dir(cache.to_path_buf());
+    db
 }
 
 #[test]

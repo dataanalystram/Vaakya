@@ -64,4 +64,5 @@ jobs:
           PAYLOAD_SECRET: it-secret-0123456789
           VAAKYA_ROOT: ${{ github.workspace }}
           NODE_OPTIONS: --no-deprecation
-        run: pnpm exec vitest run --config ./vitest.config.mts
+        # engine.int needs a built engine binary (not built in this job)
+        run: pnpm exec vitest run --config ./vitest.config.mts --exclude tests/int/engine.int.spec.ts

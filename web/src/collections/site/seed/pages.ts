@@ -68,7 +68,7 @@ const HOME_FAQ = {
     { question: 'Is the free plan really free?', answer: 'Yes. You get 10 minutes every month, export in 1080p with no watermark, and download SRT and VTT subtitle files. No card needed.' },
     { question: 'Can I use Vaakya without paying for minutes at all?', answer: 'Yes — connect your own AI key (several have free allowances) or run a model on your own computer. Those jobs do not use your minutes.\n\nSee “Use your own AI” for step-by-step guides.' },
     { question: 'Is it more accurate than other caption apps?', answer: 'Not on everything yet, and we would rather say so. We publish our measured numbers with their sample sizes, including the test we currently lose. Our goal is to beat the best app on a human-recorded Indian-language test before we call ourselves the most accurate.' },
-    { question: 'Does it work on my phone?', answer: 'The web app works in any modern mobile browser today. Native Android and iOS apps are on the way.' },
+    { question: 'Does it work on my phone?', answer: 'Yes. The web app works in any modern mobile browser, and on iPhone you can add it to your home screen. The Android app is in testing.' },
     { question: 'What happens to my videos?', answer: 'They are used only to make your captions and edits, never sold, and deleted automatically after your plan’s retention period. You can delete anything sooner.' },
   ],
 }
@@ -158,7 +158,7 @@ export const PRICING = {
   title: 'Pricing',
   slug: 'pricing',
   translationKey: 'pricing',
-  meta: { title: 'Pricing — plans in minutes, from ₹0', description: 'Free 10 minutes every month at 1080p with no watermark. Weekly passes from ₹15, monthly plans from ₹249. Captions and Auto Trim share one minute allowance.' },
+  meta: { title: 'Pricing — plans in minutes, from ₹0', description: 'Free 10 minutes every month with no watermark. 7-day passes from ₹15, monthly plans from ₹249, top-ups of 120 minutes for ₹49 that never expire. Captions and Auto Trim share one minute allowance.' },
   layout: [
     {
       blockType: 'hero',
@@ -187,7 +187,8 @@ export const PRICING = {
       heading: 'About plans and minutes',
       items: [
         { question: 'How are minutes counted?', answer: 'By the length of audio we process, rounded up to the second. If a job fails on our side, the minutes come back automatically.' },
-        { question: 'What if I run out?', answer: 'Buy a top-up (it never expires) or upgrade. Editing and exporting projects you already captioned keeps working.' },
+        { question: 'What if I run out?', answer: 'New captions stop the moment your minutes run out, so you are never charged for more than you bought. Buy a top-up (120 minutes for ₹49, never expires) or upgrade. Editing and exporting projects you already captioned keeps working.' },
+        { question: 'What is Best accuracy?', answer: 'An optional premium transcription engine for tricky audio. Each minute of audio uses 2 minutes from your plan.' },
         { question: 'Can I cancel any time?', answer: 'Yes. You keep your plan until the end of the period you paid for.' },
         { question: 'Why do app prices differ?', answer: 'Apple and Google take a fee on purchases made in their apps. The web price is always the lowest.' },
         { question: 'Can I use it free forever?', answer: 'Yes: the free plan renews every month, and jobs on your own AI key or a local model don’t use minutes at all (up to a fair-use limit).' },
@@ -201,7 +202,7 @@ export const FEATURES = {
   title: 'Features',
   slug: 'features',
   translationKey: 'features',
-  meta: { title: 'Features — captions, Auto Trim, styles and export', description: 'Native and Roman captions in 15 Indian languages, Auto Trim for silences and fillers, original caption styles, multi-track editing and every export format you need.' },
+  meta: { title: 'Features — captions, Auto Trim, styles and export', description: 'Native and Roman captions in 15 Indian languages, captions behind you, Auto Trim, 172 caption styles, 1,956 fonts, music with ducking, editor plugins and every export format you need.' },
   layout: [
     {
       blockType: 'hero',
@@ -224,6 +225,9 @@ export const FEATURES = {
         { icon: 'privacy', title: 'Script guard', body: 'If a result comes back in the wrong script, we retry and warn you instead of shipping gibberish.' },
         { icon: 'help', title: 'Help that stays out of the way', body: 'A short tour you can skip, and a “Show me” button that explains any tool in one line.' },
         { icon: 'search', title: 'Search everything', body: 'Find any tool, style or font by typing. No hunting through menus.' },
+        { icon: 'captions', title: 'Captions behind you', body: 'Words pass behind the person on screen, like a magazine cover. One switch at export.' },
+        { icon: 'languages', title: 'English words stay English', body: 'In Telugish and Hinglish captions, words like “video” and “office” keep their English spelling.' },
+        { icon: 'privacy', title: 'Best accuracy, when you need it', body: 'Switch on a premium transcription engine for noisy or fast audio. It uses 2 minutes per minute of audio.' },
       ],
     },
     {
@@ -233,11 +237,12 @@ export const FEATURES = {
       columns: '3',
       features: [
         { icon: 'trim', title: 'Auto Trim', body: 'Silences, fillers (including Indian ones like “matlab” and “basically”) and repeated takes removed — every cut reversible.' },
-        { icon: 'timeline', title: 'Multi-track timeline', body: 'Video, audio, music, text and caption tracks. Split, trim, speed, volume, fades and ducking.', badge: 'Coming soon' },
-        { icon: 'music', title: 'Music', body: 'Add royalty-free tracks from the built-in library or upload your own; voices duck automatically.', badge: 'Coming soon' },
-        { icon: 'styles', title: 'Styles and fonts', body: 'Original styles in mood groups and a curated library of open-licence fonts, including every Indian script. Bring one custom font even on free.' },
-        { icon: 'mcp', title: 'Edit with your AI assistant', body: 'Connect Claude or any MCP-compatible assistant to edit your projects by chatting.', badge: 'Coming soon' },
-        { icon: 'devices', title: 'Any screen', body: 'Use it in the browser on phone or desktop and stay signed in on more than one device. Android and iOS apps are coming.' },
+        { icon: 'timeline', title: 'Multi-track timeline', body: 'Video, audio, music, text and caption tracks. Split, trim, speed, volume, fades and ducking.' },
+        { icon: 'music', title: 'Music', body: 'Add royalty-free tracks from the built-in library or upload your own; voices duck automatically.' },
+        { icon: 'styles', title: '172 styles, 1,956 fonts', body: 'Anime, funny, kids, world, premium, neon, editorial and more, plus the whole Google Fonts library and every Indian script. Move captions anywhere, change colours, add a shine. Upload your own brand font too.' },
+        { icon: 'export', title: 'Premiere Pro, After Effects and DaVinci Resolve', body: 'Bring your Vaakya captions straight into your editor with our plugins.', badge: 'Beta' },
+        { icon: 'mcp', title: 'Edit with your AI assistant', body: 'Connect Claude or any MCP-compatible assistant to edit your projects by chatting.', badge: 'Beta' },
+        { icon: 'devices', title: 'Any screen', body: 'Use it in the browser on phone or desktop and stay signed in on more than one device. On iPhone, add it to your home screen. The Android app is in testing.' },
       ],
     },
     {
@@ -387,6 +392,23 @@ On one synthetic Hindi clip, another caption app produced a perfect Roman transc
 ]
 
 export const CHANGELOG = [
+  {
+    title: 'Captions behind you, 172 styles, 1,956 fonts and editor plugins',
+    version: '0.3.0',
+    date: 'Thu 2026-12-31 1:00 AM GMT (UTC+00:00)',
+    tags: ['new'],
+    summary: 'Captions that pass behind the speaker, five new style groups, the full Google Fonts library, Telugish and Hinglish that keep English words in English, and plugins for Premiere Pro, After Effects and DaVinci Resolve.',
+    body: md(`
+- Captions behind you: words pass behind the person on screen (MP4 export).
+- 38 new styles in Anime, Funny, Kids, World and Premium groups, plus shine, stair and scatter animations.
+- Customize any style: move captions up or down, change size, text colour, highlight colour and outline.
+- The whole Google Fonts library: 1,956 fonts, downloaded the first time you use one.
+- Telugish and Hinglish captions keep English words in English spelling.
+- Best accuracy: an optional premium transcription engine at 2 minutes per minute of audio.
+- Reels and Shorts safe-zone guide in the editor.
+- Plugins for Premiere Pro, After Effects and DaVinci Resolve (beta).
+`),
+  },
   {
     title: 'Caption styles, fonts and the public website',
     version: '0.2.0',

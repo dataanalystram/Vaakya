@@ -1,6 +1,6 @@
 # Vaakya
 
-**Word-timed captions for Indian creators: Telugu, Hindi and 11 more Indian languages, in native script or the way people actually type (Telugish, Hinglish, Tanglish), plus Auto Trim, music, and captions that pass behind you.**
+**Word-timed captions for Indian creators: Telugu, Hindi and 13 more Indian languages, in native script or the way people actually type (Telugish, Hinglish, Tanglish), plus Auto Trim, music, and captions that pass behind you.**
 
 Vaakya is a web app, an Android app (in progress) and a desktop app built on one Rust engine. It runs its own speech models, so a caption minute costs us almost nothing. That is why it's cheaper than the alternatives.
 
@@ -12,11 +12,11 @@ Vaakya is a web app, an Android app (in progress) and a desktop app built on one
 
 | | |
 |---|---|
-| **Captions in 13 Indian languages** | Native script or Roman (Telugish/Hinglish). Built-in TinyASR engine, word-level timing. |
+| **Captions in 15 Indian languages** | Native script or Roman (Telugish/Hinglish). Built-in TinyASR engine, word-level timing. Speech accuracy measured on 13 of them. |
 | **English words stay English** | "video", "bus", "office" are kept in English spelling inside Roman captions. English recall in Roman Telugu captions 0.40 → 0.72, Hindi 0.39 → 0.67 on 1,200 held-out clips ([report](reports/CODEMIX_EVAL.md)). |
 | **Captions behind you** | A person matte (MODNet) puts the words behind the speaker. Tested on 6/6 real photos ([proof](reports/behind_speaker/)). |
 | **Auto Trim** | Cuts silences and fillers; one shared minute allowance with captions. |
-| **134 caption styles, 95 font families** | Including Indic fonts for every supported script. |
+| **172 caption styles, 1,956 fonts** | Anime, funny, kids, world and premium groups; shine, stair and scatter animations; move captions, change colours. 199 fonts ship with the app; the rest of Google Fonts downloads on first use. |
 | **Music with auto-ducking** | Five licensed tracks included; music dips under speech automatically. |
 | **Use your own AI key** | Bring an ElevenLabs, OpenAI, Sarvam or other key. Your ElevenLabs key can stay in your browser and never reach our servers. |
 | **Best accuracy (optional)** | ElevenLabs Scribe on Vaakya's key, at 2× minutes. Ready to switch on. |
@@ -47,13 +47,16 @@ Vaakya is a web app, an Android app (in progress) and a desktop app built on one
 
 | Plan | Price | Minutes |
 |---|---|---|
-| Free | ₹0 | 10 min, no watermark |
-| Starter | ₹15 once | 20 min |
+| Free | ₹0 | 10 min a month, no watermark |
+| Starter | ₹15 once | 20 min, 7 days |
 | Week Pass | ₹59 once | 45 min, 7 days |
 | Creator | ₹249 / month | 150 min |
 | Pro | ₹449 / month | 420 min |
 | Studio | ₹899 / month | 1,200 min |
 | Top-up | ₹49 | +120 min, never expire |
+| Storage add-on | ₹349 | +100 GB |
+
+Web prices, GST included; app-store prices are higher (store fees). Minutes cover captions and Auto Trim together; new jobs stop when minutes run out. Best accuracy (ElevenLabs Scribe) uses 2 minutes per audio minute. Own AI keys don't use minutes, up to each plan's fair-use limit.
 
 Source of truth: [`deploy/plan_limits.json`](deploy/plan_limits.json). Competitor comparison (12 tools, vendor pages read 30 Dec 2026): [research/COMPETITORS_INDIA_2026-12-30.md](research/COMPETITORS_INDIA_2026-12-30.md).
 

@@ -95,6 +95,8 @@ Vaakya's own code: `engine/` workspace declares `license = "UNLICENSED"` (propri
 | TinyASR packs (`models/tinyasr/*.tzf`, unzipped from `*.tzf.gz`), `tinylid.bin`, `tinypar.tpar` | Apache-2.0. Trained on YODAS v3 (CC BY 3.0): credit "ESPnet YODAS" in the app's About/credits | https://huggingface.co/TelegramMessenger/TinyASR |
 | Silero VAD v5 (`models/tinyasr/silero_vad.onnx`, used by TinyASR) | MIT | https://github.com/snakers4/silero-vad |
 | whisper.cpp (linked via `whisper-rs` / `whisper-rs-sys`) | see Rust table (whisper-rs crates); whisper.cpp itself is MIT | https://github.com/ggerganov/whisper.cpp |
+| Names table (`engine/crates/vaakya-core/src/translit/mined/names_{hi,te}.tsv`): native/English word pairs from Wikipedia interlanguage links | CC0 (Wikidata sitelinks) | https://www.wikidata.org/wiki/Wikidata:Licensing ; built by scripts/names_build.py |
+| Speech test clips (`engine/testdata/speech/*.ogg`, 7 FLEURS test clips, tests only) | CC-BY-4.0 | https://huggingface.co/datasets/google/fleurs |
 | FLEURS evaluation audio (`reports/data/fleurs*`, benchmark only, not shipped) | CC-BY-4.0 | https://huggingface.co/datasets/google/fleurs |
 | BYOK providers (Groq, OpenAI, Gemini, Deepgram, ElevenLabs, AssemblyAI, Sarvam, Ollama, whisper.cpp local) | n/a — remote APIs / user-run software under the user's own terms; nothing bundled | deploy/plan_limits.json |
 

@@ -1,0 +1,41 @@
+# Renders the README demo clips with the real engine (styles, Telugish/Hinglish/Hindi/Telugu, behind-speaker)
+# and uploads MP4s + GIFs as an artifact.
+name: demos
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/all]
+    paths: ["engine/crates/vaakya-render/**", ".github/workflows/demos.yml"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "engine -> target" }
+      - name: model + CC0 portrait
+        run: |
+          bash scripts/fetch_modnet.sh "$RUNNER_TEMP/modnet"
+          curl -fsSL -o "$RUNNER_TEMP/portrait.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/Black_bearded_man_smiling,_2442565.jpg?width=1400"
+      - name: render demo clips
+        working-directory: engine
+        run: |
+          set -o pipefail
+          VAAKYA_MATTE_MODEL="$RUNNER_TEMP/modnet/model.onnx" cargo run --release -p vaakya-render --features matte --example demo_reel -- "$RUNNER_TEMP/portrait.jpg" "$GITHUB_WORKSPACE/demos" 2>&1 | tail -30
+      - name: GIFs for the README
+        working-directory: demos
+        run: |
+          rm -f _source.mp4
+          for f in *.mp4; do
+            n="${f%.mp4}"
+            ffmpeg -nostdin -v error -y -i "$f" -vf "fps=12,scale=270:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" "$n.gif"
+          done
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: vaakya-demos, path: demos/, retention-days: 30 }

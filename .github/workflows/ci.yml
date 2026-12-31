@@ -1,0 +1,61 @@
+# Engine + web checks on GitHub's runners (the sandbox is too small for full release builds).
+name: ci
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/all]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && ffmpeg -version | head -1
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "clippy,rustfmt" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "engine -> target" }
+      - name: fmt
+        working-directory: engine
+        run: cargo fmt --all -- --check
+      - name: core, providers, mcp, render (presets render every style)
+        working-directory: engine
+        run: cargo test -p vaakya-core -p vaakya-providers -p vaakya-mcp -p vaakya-render 2>&1 | tail -60
+      - name: behind-speaker end to end (MODNet + CC0 portrait)
+        run: |
+          bash scripts/fetch_modnet.sh "$RUNNER_TEMP/modnet"
+          curl -fsSL -o "$RUNNER_TEMP/portrait.jpg" "https://commons.wikimedia.org/wiki/Special:FilePath/Black_bearded_man_smiling,_2442565.jpg?width=900"
+          cd engine
+          VAAKYA_MATTE_MODEL="$RUNNER_TEMP/modnet/model.onnx" VAAKYA_MATTE_PHOTO="$RUNNER_TEMP/portrait.jpg" \
+            cargo test --release -p vaakya-render --features matte --test behind_subject -- --nocapture 2>&1 | tee behind.log | tail -40
+          grep -q "test result: ok" behind.log
+          ! grep -q "skip:" behind.log
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: web/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - name: typecheck
+        run: pnpm exec tsc --noEmit -p .
+      - name: integration tests
+        env:
+          DATABASE_URL: file:${{ runner.temp }}/app.db
+          PAYLOAD_SECRET: it-secret-0123456789
+          VAAKYA_ROOT: ${{ github.workspace }}
+          NODE_OPTIONS: --no-deprecation
+        run: pnpm exec vitest run --config ./vitest.config.mts

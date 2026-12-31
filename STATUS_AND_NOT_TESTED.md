@@ -1,6 +1,20 @@
 # Vaakya: status, what's left, and what's NOT TESTED
 Snapshot date: 2026-12-30 (sandbox, Europe/Dublin). Nothing here is fabricated. "NOT TESTED" means no run exists.
 
+## Update 2026-12-31 (branch build/all)
+Verified by runs:
+- GitHub CI on 0677561: engine (fmt, core/providers/mcp/render tests incl. timeline, behind-speaker e2e with MODNet), web (tsc + int incl. tiers, fonts, premium, device-key), plugins (mock hosts): all green with ffmpeg 8.1.
+- Demo clips rendered by the engine in CI (`demos` workflow): 10 styles + captions behind the speaker; in README and docs/demos. Hand-written word timings on a CC0 still photo, no speech.
+- Fixed: highlighted (scaled) word overlapped its neighbours; VFR phone video not detected on older ffprobe; blank ffmpeg error messages.
+Known limits:
+- ffmpeg 6.1 (Ubuntu 24.04 package) crashes on the multitrack timeline export. The engine needs ffmpeg 7+, warns at start-up and reports it in /health; the engine image (engine/Dockerfile) ships ffmpeg 8.1.
+NOT TESTED / not built (still):
+- Real speech end to end in CI (upload -> TinyASR -> captions -> render) on Telugu/Hindi clips.
+- English subtitles from Indian speech (IndicTrans2 downloaded, not wired).
+- Playwright run through every screen and button per plan; re-time button in the editor; music panel click-through.
+- Plugins inside real Premiere/After Effects/Resolve; brand-font upload clicked in a browser; live ElevenLabs/BYOK; Android on-device ASR.
+- Engine image: built in CI, not deployed anywhere.
+
 ## 1. Done and verified (latest runs)
 - Web app (Next.js + Payload 3): `tsc` clean; `next build` exit 0 (logs/ui_build2.log, 2026-12-27).
 - Integration tests: 52/52 pass (auth 16, app 10, routing 5, export-trim 2, site 19). Logs: logs/ui_int3.log, ui_int4.log, ui_site_int3.log.

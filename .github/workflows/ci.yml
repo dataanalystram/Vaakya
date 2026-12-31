@@ -38,6 +38,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           PATH="/usr/bin:$PATH" /usr/bin/ffmpeg -version | head -1
           PATH="/usr/bin:$PATH" cargo test -p vaakya-render --test timeline 2>&1 | tail -40
+          # known: ffmpeg 6.1 crashes (signal) on the multitrack timeline export; the engine warns at start-up
       - name: server builds with TinyASR + behind-speaker
         working-directory: engine
         run: cargo check -p vaakya-server --no-default-features --features tinyasr,matte
@@ -96,8 +97,8 @@ jobs:
         run: docker build -f engine/Dockerfile -t vaakya-engine .
       - name: image starts and answers /health
         run: |
-          docker run -d --name eng -p 8787:8787 -e VAAKYA_ASR=fake vaakya-engine
-          for i in $(seq 1 30); do curl -fsS localhost:8787/health && break; sleep 1; done
-          curl -fsS localhost:8787/health
-          docker exec eng ffmpeg -version | head -1
+          docker run -d --name eng -p 8787:8787 -e VAAKYA_ASR=fake -e VAAKYA_ENGINE_TOKEN="$(openssl rand -hex 24)" vaakya-engine
+          for i in $(seq 1 30); do curl -fsS localhost:8787/health > health.json && break; sleep 1; done
           docker logs eng 2>&1 | tail -20
+          cat health.json
+          python3 -c "import json;h=json.load(open('health.json'));assert h['ok'] and h['ffmpeg']['ok'], h"

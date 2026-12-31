@@ -44,6 +44,10 @@ async fn main() -> anyhow::Result<()> {
     } else {
         load_asr(&env("VAAKYA_ASR", default_asr()))?
     };
+    let ff = vaakya_server::routes::ffmpeg_version();
+    if ff["ok"] != true {
+        eprintln!("WARNING: ffmpeg {} on PATH; Vaakya needs ffmpeg 7 or newer (timeline export crashes on 6.1). Use scripts/fetch_ffmpeg.sh or the engine image.", ff["version"]);
+    }
     let st = AppState::start(cfg, asr)?;
     let bind = env("VAAKYA_BIND", "127.0.0.1:8787");
     let listener = tokio::net::TcpListener::bind(&bind).await?;

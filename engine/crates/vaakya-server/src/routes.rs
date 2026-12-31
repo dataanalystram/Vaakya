@@ -424,12 +424,45 @@ fn constant_eq(a: &[u8], b: &[u8]) -> bool {
     a.len() == b.len() && a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y)) == 0
 }
 
+/// The ffmpeg on PATH, checked once: `{version, ok}`. ok = major >= 7; the timeline export crashes on
+/// ffmpeg 6.1 (Ubuntu 24.04's package) and the engine image ships 8.1.
+pub fn ffmpeg_version() -> Value {
+    static V: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    V.get_or_init(|| {
+        let line = std::process::Command::new("ffmpeg")
+            .arg("-version")
+            .output()
+            .ok()
+            .and_then(|o| {
+                String::from_utf8_lossy(&o.stdout)
+                    .lines()
+                    .next()
+                    .map(str::to_string)
+            })
+            .unwrap_or_default();
+        let ver = line
+            .split_whitespace()
+            .nth(2)
+            .unwrap_or("")
+            .trim_start_matches('n')
+            .to_string();
+        let major: u32 = ver
+            .split(|c: char| !c.is_ascii_digit())
+            .next()
+            .and_then(|m| m.parse().ok())
+            .unwrap_or(0);
+        json!({ "version": ver, "ok": major >= 7 })
+    })
+    .clone()
+}
+
 async fn health(State(st): State<St>) -> Json<Value> {
     Json(json!({
         "ok": true,
         "product": config::PRODUCT_NAME,
         "engine_version": env!("CARGO_PKG_VERSION"),
         "asr": st.asr.name(),
+        "ffmpeg": ffmpeg_version(),
         "languages_roman": Lang::ALL.iter().map(|l| l.code()).collect::<Vec<_>>(),
     }))
 }

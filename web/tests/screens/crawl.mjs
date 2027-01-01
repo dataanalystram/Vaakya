@@ -30,6 +30,8 @@ const words = 'नमस्ते दोस्तों आज हम सीख�
 const pr = await ctx.request.post(`${BASE}/api/projects`, { timeout: 120_000, data: { title: 'Crawl project', language: 'hi', script: 'native', aspect: '9:16', status: 'done', words, durationSec: 5 } })
 if (!pr.ok()) throw new Error(`project ${pr.status()} ${await pr.text()}`)
 const pid = (await pr.json()).doc.id
+// the first-run tour opens by itself on a new account; mark it seen so "Show me" is tested as a replay
+await ctx.request.patch(`${BASE}/api/me/preferences`, { data: { tourDone: true } })
 
 const SCREENS = (process.env.SCREENS || `/dashboard,/new,/styles,/plans,/settings,/welcome,/editor/${pid}`).split(',')
 
@@ -55,19 +57,21 @@ async function controls(page) {
       const st = getComputedStyle(el)
       const visible = r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none'
       const label = (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.getAttribute('href') || el.getAttribute('name') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)
-      return { i, label, tag: el.tagName.toLowerCase(), visible, disabled: el.disabled || el.getAttribute('aria-disabled') === 'true', href: el.getAttribute('href') }
+      const active = el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-current') === 'page'
+      return { i, label, tag: el.tagName.toLowerCase(), visible, active, disabled: el.disabled || el.getAttribute('aria-disabled') === 'true', href: el.getAttribute('href') }
     }),
   )
 }
 
 for (const url of SCREENS) {
-  const screen = { url, load_errors: [], clicked: [], dead: [], errors: [], skipped: [], disabled: [] }
+  const screen = { url, load_errors: [], clicked: [], dead: [], errors: [], skipped: [], disabled: [], already_active: [] }
   report.screens.push(screen)
   const p0 = await open(url, screen.load_errors)
   const list = (await controls(p0)).filter((c) => c.visible)
   await p0.close()
   for (const c of list) {
     if (c.disabled) { screen.disabled.push(c.label); continue }
+    if (c.active) { screen.already_active.push(c.label); continue } // the selected tab / current page link
     if (SKIP.test(c.label) || (c.href && SKIP.test(c.href))) { screen.skipped.push(c.label); continue }
     const errs = []
     const page = await open(url, errs)
@@ -79,13 +83,19 @@ for (const url of SCREENS) {
       window.__mut = 0
       new MutationObserver((m) => (window.__mut += m.length)).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
     })
-    let requests = 0, dialog = false, popup = false
+    let requests = 0, dialog = false, popup = false, chooser = false
     page.on('request', () => requests++)
     page.on('dialog', (d) => { dialog = true; d.dismiss().catch(() => {}) })
     ctx.once('page', () => (popup = true))
+    page.once('filechooser', () => (chooser = true))
     const startUrl = page.url()
     try {
-      if (c.tag === 'select') await el.selectOption({ index: 1 }, { timeout: 3000 }).catch(() => el.click({ timeout: 3000 }))
+      if (c.tag === 'select') {
+        // pick the first enabled option that is not the current one (what a user can actually choose)
+        const v = await el.evaluate((s) => [...s.options].find((o) => !o.disabled && o.value !== s.value)?.value ?? null)
+        if (v === null) { screen.already_active.push(c.label + ' (no other choice)'); await page.close(); continue }
+        await el.selectOption(v, { timeout: 3000 })
+      }
       else await el.click({ timeout: 4000 })
     } catch (e) {
       errs.push(`click: ${e.message.split('\n')[0].slice(0, 160)}`)
@@ -93,8 +103,8 @@ for (const url of SCREENS) {
     await page.waitForTimeout(900)
     const mut = await page.evaluate(() => window.__mut ?? 0).catch(() => 1) // navigated away = changed
     const moved = page.url() !== startUrl
-    const alive = mut > 0 || moved || requests > 0 || dialog || popup
-    screen.clicked.push({ label: c.label, mut, moved, requests, dialog, popup })
+    const alive = mut > 0 || moved || requests > 0 || dialog || popup || chooser
+    screen.clicked.push({ label: c.label, mut, moved, requests, dialog, popup, chooser })
     if (!alive) screen.dead.push(c.label)
     if (errs.length > before) screen.errors.push({ label: c.label, errors: errs.slice(before) })
     await page.close()

@@ -155,7 +155,7 @@ export function LanguageAI({ languages: only, compact, onChange }: { languages?:
                       data-testid={`lai-${code}-${t.id}`}
                       data-help={builtinOff && eff.choice === 'builtin' ? 'No built-in engine for this yet — pick one of your providers' : `${TASK_LABEL[t.id]?.help}. Saved instantly.`}
                     >
-                      <option value="builtin">{builtinOff ? 'Built-in: not offered' : `Built-in · ${b.label}`}</option>
+                      <option value="builtin" disabled={builtinOff}>{builtinOff ? 'Built-in: not offered' : `Built-in · ${b.label}`}</option>
                       {opts.map((o) => (
                         <option key={o.id} value={o.id} disabled={!o.has || o.failed}>
                           {o.name}

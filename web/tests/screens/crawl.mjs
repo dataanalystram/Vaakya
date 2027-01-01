@@ -18,7 +18,7 @@ fs.mkdirSync(OUT.split('/').slice(0, -1).join('/') || '.', { recursive: true })
 const SKIP = /sign ?out|log ?out|delete|remove|revoke|deactivate|close account|pay|buy|checkout|upgrade|subscribe|top.?up|razorpay|stripe/i
 const CONTROLS = 'button, a[href], [role=button], [role=tab], [role=switch], [role=menuitem], input[type=checkbox], input[type=radio], select, summary'
 // console noise that is not ours (browser/devtools/extension, React dev hints)
-const IGNORE = /Download the React DevTools|favicon|ResizeObserver loop|net::ERR_ABORTED/i
+const IGNORE = /Download the React DevTools|favicon|ResizeObserver loop|net::ERR_ABORTED|status of 402/i // 402 = plan gate the UI explains
 
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -34,7 +34,8 @@ const pid = (await pr.json()).doc.id
 // the first-run tour opens by itself on a new account; mark it seen so "Show me" is tested as a replay
 await ctx.request.patch(`${BASE}/api/me/preferences`, { data: { tourDone: true } })
 
-const SCREENS = (process.env.SCREENS || `/dashboard,/new,/styles,/plans,/settings,/welcome,/editor/${pid}`).split(',')
+const TOOLS = ['captions', 'style', 'font', 'text', 'music', 'trim', 'ai', 'canvas', 'export']
+const SCREENS = (process.env.SCREENS || ['/dashboard', '/new', '/styles', '/plans', '/settings', '/welcome', ...TOOLS.map((t) => `/editor/${pid}?tool=${t}`)].join(',')).split(',')
 
 function watch(page, sink) {
   page.on('pageerror', (e) => sink.push(`pageerror: ${e.message.slice(0, 200)}`))

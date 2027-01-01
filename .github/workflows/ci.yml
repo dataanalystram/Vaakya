@@ -148,7 +148,7 @@ jobs:
     # The real app (next build + start) on the real engine (fake ASR): API smoke through every screen's
     # endpoints, then click every visible control on every screen; fails on dead controls or any error.
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       DATABASE_URL: file:${{ github.workspace }}/app.db
       PAYLOAD_SECRET: ci-secret-0123456789abcdef

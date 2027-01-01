@@ -49,15 +49,22 @@ async function open(url, sink) {
   watch(page, sink)
   await page.goto(BASE + url, { waitUntil: 'networkidle', timeout: 120_000 }).catch((e) => sink.push(`goto: ${e.message.slice(0, 160)}`))
   await page.waitForTimeout(400)
+  // open every collapsible section so the controls inside are crawled too
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true))).catch(() => {})
+  await page.waitForTimeout(100)
   return page
 }
 
+// While a modal is open only its contents can be used; otherwise the whole page.
+const SCOPE = (page) => page.locator('[aria-modal]').count().then((n) => (n ? page.locator('[aria-modal]').last().locator(CONTROLS) : page.locator(CONTROLS)))
+
 async function controls(page) {
-  return page.locator(CONTROLS).evaluateAll((els) =>
+  return (await SCOPE(page)).evaluateAll((els) =>
     els.map((el, i) => {
       const r = el.getBoundingClientRect()
       const st = getComputedStyle(el)
-      const visible = r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none'
+      // checkVisibility also sees content hidden by a closed <details> (content-visibility), which a box check misses
+      const visible = r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none' && (el.checkVisibility?.({ checkVisibilityCSS: true, contentVisibilityAuto: true }) ?? true)
       const label = (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.getAttribute('href') || el.getAttribute('name') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)
       // the selected option of a segmented control (aria-pressed siblings) or tab list: clicking it again is a no-op
       const segSelected = el.getAttribute('aria-pressed') === 'true' && [...(el.parentElement?.children ?? [])].filter((x) => x.hasAttribute('aria-pressed')).length > 1
@@ -95,7 +102,7 @@ for (const url of SCREENS) {
     const errs = []
     const page = await open(url, errs)
     const before = errs.length
-    const el = page.locator(CONTROLS).nth(c.i)
+    const el = (await SCOPE(page)).nth(c.i)
     const now = await el.evaluate((e) => (e.getAttribute('aria-label') || e.innerText || e.getAttribute('title') || e.getAttribute('href') || e.getAttribute('name') || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)).catch(() => null)
     if (now !== c.label) { await page.close(); continue } // page renders differently on reload; not this control
     await page.evaluate(() => {

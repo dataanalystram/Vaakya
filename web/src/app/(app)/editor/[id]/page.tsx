@@ -217,7 +217,7 @@ function Editor() {
         <button className="btn sm ghost" onClick={undo} disabled={!history.length} data-testid="undo" data-help="Undo the last caption edit (Ctrl Z)">
           <I.undo width={16} height={16} /> <span className="hide-m">Undo</span>
         </button>
-        <button className="btn sm" onClick={() => setTool('ai')} data-testid="open-ai" data-help="Language & AI: switch providers per language">
+        <button className="btn sm" aria-current={tool === 'ai' ? 'page' : undefined} onClick={() => setTool('ai')} data-testid="open-ai" data-help="Language & AI: switch providers per language">
           <I.spark width={16} height={16} /> <span className="hide-m">Language &amp; AI</span>
         </button>
         <button className="btn sm hide-m" onClick={() => setSearch(true)} data-help="Search tools, styles and fonts (Ctrl K)">

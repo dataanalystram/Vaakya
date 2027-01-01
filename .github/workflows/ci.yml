@@ -147,6 +147,9 @@ jobs:
   app-crawl:
     # The real app (next build + start) on the real engine (fake ASR): API smoke through every screen's
     # endpoints, then click every visible control on every screen; fails on dead controls or any error.
+    strategy:
+      fail-fast: false
+      matrix: { tier: [free, pro] }
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
@@ -199,11 +202,14 @@ jobs:
           curl -fsS -o /dev/null -w "sign-in %{http_code}\n" localhost:3000/sign-in
       - name: every-button crawl
         working-directory: web
-        run: BASE=http://localhost:3000 OUT=../crawl-out/crawl-report.json node tests/screens/crawl.mjs
+        run: BASE=http://localhost:3000 TIERS=${{ matrix.tier }} OUT=../crawl-out/crawl-report-${{ matrix.tier }}.json node tests/screens/crawl.mjs
       - if: always()
         run: |
           tail -40 app.log || true
           tail -20 engine.log || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: app-crawl, path: crawl-out, retention-days: 14 }
+        with:
+          name: app-crawl-${{ matrix.tier }}
+          path: crawl-out
+          retention-days: 14

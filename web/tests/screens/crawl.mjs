@@ -58,7 +58,9 @@ async function controls(page) {
       const st = getComputedStyle(el)
       const visible = r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none'
       const label = (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || el.getAttribute('href') || el.getAttribute('name') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60)
-      const active = el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-current') === 'page'
+      // the selected option of a segmented control (aria-pressed siblings) or tab list: clicking it again is a no-op
+      const segSelected = el.getAttribute('aria-pressed') === 'true' && [...(el.parentElement?.children ?? [])].filter((x) => x.hasAttribute('aria-pressed')).length > 1
+      const active = segSelected || el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-current') === 'page'
       return { i, label, tag: el.tagName.toLowerCase(), visible, active, disabled: el.disabled || el.getAttribute('aria-disabled') === 'true', href: el.getAttribute('href') }
     }),
   )

@@ -10,6 +10,7 @@
  */
 import { chromium } from '@playwright/test'
 import fs from 'node:fs'
+import { createHmac } from 'node:crypto'
 
 const BASE = process.env.BASE || 'http://localhost:3000'
 const OUT = process.env.OUT || 'crawl-report.json'
@@ -63,8 +64,23 @@ async function controls(page) {
   )
 }
 
+// Tiers: Free first, then (when RAZORPAY_WEBHOOK_SECRET is set) the same account upgraded to Pro through a
+// signed test-mode Razorpay webhook, the same path a real payment takes.
+const TIERS = (process.env.TIERS || 'free,pro').split(',')
+async function upgrade(slug, paise) {
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET
+  if (!secret) return false
+  const me = await (await ctx.request.get(`${BASE}/api/users/me`)).json()
+  const body = JSON.stringify({ event: 'payment.captured', payload: { payment: { entity: { id: 'pay_crawl' + Date.now(), amount: paise, currency: 'INR', notes: { user_id: String(me.user.id), plan_slug: slug } } } } })
+  const r = await ctx.request.post(`${BASE}/api/webhooks/razorpay`, { data: body, headers: { 'content-type': 'application/json', 'x-razorpay-signature': createHmac('sha256', secret).update(body).digest('hex') } })
+  const s = await (await ctx.request.get(`${BASE}/api/me/summary`)).json()
+  console.log(`upgrade to ${slug}: webhook ${r.status()}, plan now ${s.plan}`)
+  return s.plan === slug
+}
+for (const tier of TIERS) {
+if (tier === 'pro' && !(await upgrade('pro', 44900))) { console.log('pro tier skipped (no webhook secret or upgrade failed)'); if (process.env.RAZORPAY_WEBHOOK_SECRET) report.screens.push({ url: 'upgrade', tier, load_errors: ['upgrade to pro failed'], clicked: [], dead: [], errors: [], skipped: [], disabled: [], already_active: [] }); continue }
 for (const url of SCREENS) {
-  const screen = { url, load_errors: [], clicked: [], dead: [], errors: [], skipped: [], disabled: [], already_active: [] }
+  const screen = { tier, url, load_errors: [], clicked: [], dead: [], errors: [], skipped: [], disabled: [], already_active: [] }
   report.screens.push(screen)
   const p0 = await open(url, screen.load_errors)
   const list = (await controls(p0)).filter((c) => c.visible)
@@ -109,10 +125,11 @@ for (const url of SCREENS) {
     if (errs.length > before) screen.errors.push({ label: c.label, errors: errs.slice(before) })
     await page.close()
   }
-  console.log(`${url}: ${screen.clicked.length} clicked, ${screen.dead.length} dead, ${screen.errors.length} with errors, ${screen.load_errors.length} load errors, ${screen.skipped.length} skipped`)
+  console.log(`[${tier}] ${url}: ${screen.clicked.length} clicked, ${screen.dead.length} dead, ${screen.errors.length} with errors, ${screen.load_errors.length} load errors, ${screen.skipped.length} skipped`)
   for (const d of screen.dead) console.log(`  DEAD  ${d}`)
   for (const e of screen.errors) console.log(`  ERROR ${e.label}: ${e.errors.join(' | ')}`)
   for (const e of screen.load_errors) console.log(`  LOAD  ${e}`)
+}
 }
 await browser.close()
 const bad = report.screens.reduce((n, s) => n + s.dead.length + s.errors.length + s.load_errors.length, 0)

@@ -182,6 +182,7 @@ jobs:
         run: |
           echo "VAAKYA_ENGINE_TOKEN=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
           echo "BYOK_KEK=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          echo "RAZORPAY_WEBHOOK_SECRET=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
       - name: database schema (Payload push via the auth integration test)
         working-directory: web
         run: pnpm exec vitest run --config ./vitest.config.mts tests/int/auth.int.spec.ts
